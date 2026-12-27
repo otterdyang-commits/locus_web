@@ -452,6 +452,7 @@ function qyReasonText(reason) {
     case "not_verified": return "这条能力还没核实";
     case "path_missing": return "千舆没有这个工具（MCP tools/list 里找不到）";
     case "invalid_key": return "千舆 Key 被拒（类型不对或权限没开）";
+    case "credits_exhausted": return "千舆 Credits 余额不足，当前无法取得统计结果";
     case "quota": return "千舆配额用尽或被限流";
     case "too_broad": return "围栏内候选超过 10000 个（千舆上限），需缩小半径：密集城区先试 1km";
     case "async_pending": return "这项能力在千舆是异步任务（taskId 轮询），本机还没接轮询";

@@ -35,6 +35,8 @@ try{
    assert.equal(JSON.parse(await request('/_AMapService'+path+'?key=a&jscode=bad&jscode=b',200)).host,host);
  await request('/_AMapService/v3/place/text?echo=1',502);
  await request('/_AMapService//other.invalid',404);
+ assert.equal(await request('/_AMapService/v3/place/text?callback=jsonp_12_345_',200),'jsonp_12_345_({"status":"1"});');
+ await request('/_AMapService/v3/place/text?callback=invalid',502);
  globalThis.fetch=async()=>Response.json({status:'1',count:'0'});
  const result=await createAoiCounter({key:'test'}).count({center:[120,30],radius:300});
  assert.equal(result.count,0);

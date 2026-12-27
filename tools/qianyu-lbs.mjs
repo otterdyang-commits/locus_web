@@ -105,6 +105,7 @@ function classifyBiz(code, message) {
   if (n === 4075 || /超过\s*\d+\s*个|缩小范围/.test(msg)) {
     return { reason: 'too_broad', detail: msg || '围栏内候选过多，请缩小范围' };
   }
+  if (n === 2001 && /余额不足|余额耗尽/.test(msg)) return { reason: 'credits_exhausted', detail: msg };
   if (/配额|积分不足|qps|quota|限流|频次/i.test(msg)) return { reason: 'quota', detail: msg };
   /* 参数类错误先判：上游校验 categoryIds / nameKeywords 的提示里带「关键词」「Keywords」，
      会被下面的 key 正则误吞成 invalid_key（用户会以为 Key 失效，其实是参数没给对）。 */

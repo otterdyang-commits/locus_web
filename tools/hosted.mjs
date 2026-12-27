@@ -139,6 +139,16 @@ async function handle(req,res){
       const map=JSON.parse(buf).layer_id;
       if(map)session.maps.add(map);
     }
+    // Some JS API responses contain JSONP without a JavaScript MIME type.
+    // Only return a valid SDK callback wrapping re-serialized JSON.
+    const cb=sdk&&u.searchParams.get('callback');
+    if(cb){
+      const raw=buf.toString().trim().replace(/;$/, '');
+      if(!/^jsonp_[0-9_]+$/.test(cb)||!raw.startsWith(cb+'(')||!raw.endsWith(')'))return fail(res,502);
+      const data=JSON.parse(raw.slice(cb.length+1,-1));
+      res.setHeader('Content-Type','application/javascript; charset=utf-8');
+      return res.end(cb+'('+JSON.stringify(data)+');');
+    }
     res.setHeader('Content-Type',type);
     for(const [k,v] of r.headers)if(k.startsWith('x-locus-')&&!sdk)res.setHeader(k,v);
     res.end(buf);
