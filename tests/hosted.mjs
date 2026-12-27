@@ -4,7 +4,8 @@ import assert from 'node:assert/strict';
 import {once} from 'node:events';
 import {createAoiCounter} from '../tools/amap-aoi.mjs';
 const secret=()=>randomBytes(24).toString('hex');
-const env={PATH:process.env.PATH,AMAP_JS_KEY:secret(),AMAP_JS_CODE:secret(),AMAP_WEB_KEY:secret(),QIANYU_API_KEY:secret(),DEEPSEEK_API_KEY:secret(),LOCUS_INVITE:secret(),PORT:'18628'};
+const inviteA=secret(),inviteB=secret();
+const env={PATH:process.env.PATH,AMAP_JS_KEY:secret(),AMAP_JS_CODE:secret(),AMAP_WEB_KEY:secret(),QIANYU_API_KEY:secret(),DEEPSEEK_API_KEY:secret(),LOCUS_INVITE:inviteA+','+inviteB,PORT:'18628'};
 const origin='http://127.0.0.1:'+env.PORT;
 const proc=spawn(process.execPath,['--import','./tests/mock-amap.mjs','tools/hosted.mjs'],{env,stdio:['ignore','pipe','inherit']});
 let cookie='',count=0;
@@ -13,6 +14,7 @@ async function request(path,status,body,source=origin){
  assert.equal(r.status,status,path);
  const text=await r.text();
  for(const k of ['DEEPSEEK_API_KEY','AMAP_WEB_KEY','AMAP_JS_CODE','LOCUS_INVITE','QIANYU_API_KEY'])assert(!text.includes(env[k]));
+ for(const k of [inviteA,inviteB])assert(!text.includes(k));
  if(r.headers.has('set-cookie')){
    const h=r.headers.get('set-cookie');assert(h.includes('HttpOnly'));cookie=h.split(';')[0];
  }
@@ -23,8 +25,10 @@ try{
  assert(!(await request('/',200)).includes(env.AMAP_JS_KEY));
  await request('/agent/scope',401);
  await request('/session',401,{invite:'wrong'});
- await request('/session',403,{invite:env.LOCUS_INVITE},'https://other.invalid');
- await request('/session',200,{invite:env.LOCUS_INVITE});
+ await request('/session',403,{invite:inviteB},'https://other.invalid');
+ await request('/session',401,{invite:env.LOCUS_INVITE});
+ await request('/session',401,{invite:inviteA.slice(0,-1)});
+ await request('/session',200,{invite:inviteB});
  assert((await request('/',200)).includes(env.AMAP_JS_KEY));
  for(const path of ['/amap/key','/qianyu/key','/agent/reload','/v1/chat/completions','/qianyu/selfcheck'])await request(path,404,{});
  for(const path of ['/.git/config','/.env','/tools/hosted.mjs','/agent/status','/agent/map?id=x','/agent/qy-job?id=x'])await request(path,404);

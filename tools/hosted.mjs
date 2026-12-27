@@ -19,8 +19,13 @@ const local = !autoOrigin && origin === localOrigin;
 const required = ['AMAP_JS_KEY','AMAP_JS_CODE','DEEPSEEK_API_KEY','QIANYU_API_KEY','LOCUS_INVITE'];
 const missing = required.filter(k => !env[k]?.trim());
 if (missing.length) throw Error('缺少配置项 ' + missing.join(', '));
-if (!/^[\w-]{32,128}$/.test(env.LOCUS_INVITE) || !/^[\w-]+$/.test(env.AMAP_JS_KEY)
-  || new Set([...required,'AMAP_WEB_KEY'].map(k=>env[k]).filter(Boolean)).size !== required.length + Number(!!env.AMAP_WEB_KEY))
+// LOCUS_INVITE 支持逗号分隔的多个邀请码（每个 32-128 位，互不相同，且不复用其它凭据）
+const invites = String(env.LOCUS_INVITE || '').split(',').map(s => s.trim()).filter(Boolean);
+const otherCreds = [...required.filter(k => k !== 'LOCUS_INVITE').map(k => env[k]), env.AMAP_WEB_KEY].filter(Boolean);
+if (!invites.length || invites.length > 64
+  || invites.some(c => !/^[\w-]{32,128}$/.test(c))
+  || new Set([...invites, ...otherCreds]).size !== invites.length + otherCreds.length
+  || !/^[\w-]+$/.test(env.AMAP_JS_KEY))
   throw Error('请使用独立凭据和至少 32 位随机邀请码');
 if (!autoOrigin && !local && (!origin.startsWith('https://') || new URL(origin).origin !== origin))
   throw Error('LOCUS_ORIGIN 必须为 HTTPS 源地址，末尾不加斜杠');
@@ -92,8 +97,13 @@ async function handle(req,res){
   if(!post && p==='/healthz')return res.end('ok');
   if(post && p==='/session'){
     if(!take('login',90))return fail(res,429);
-    const input=Buffer.from(String((await read(req))?.invite||'')),expected=Buffer.from(env.LOCUS_INVITE);
-    if(input.length!==expected.length||!timingSafeEqual(input,expected))return fail(res,401);
+    const input=Buffer.from(String((await read(req))?.invite||''));
+    let matched=false;
+    for(const code of invites){
+      const expected=Buffer.from(code);
+      if(input.length===expected.length&&timingSafeEqual(input,expected)){matched=true;break;}
+    }
+    if(!matched)return fail(res,401);
     const id=randomBytes(32).toString('hex');
     if(sessions.size>=256)sessions.delete(sessions.keys().next().value);
     sessions.set(id,{expires:Date.now()+7200000, maps:new Set(), jobs:new Set()});
