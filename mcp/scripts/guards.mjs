@@ -1538,7 +1538,7 @@ if (ctx) {
     "两处请求构造（决策轮 + 末轮）都要兜");
 
   ok("[44] 不挂 MCP 工具时不说「已挂载地点检索工具」",
-    /const toolPriority = \(\(inZone && mcpReady\) \|\| webOn \|\| qyOn\)/.test(page4));
+    /const toolPriority = \(\(inZone && mcpReady\) \|\| webScoped \|\| qyOn\)/.test(page4));
 
   const page5 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
   ok("[44] 库外卡片区分「没连代理」与「没收录」，不冤枉网络",
@@ -1635,7 +1635,7 @@ console.log("\n[45] 千舆编排升级：证据包 / 红线守卫 / 空答兜底
     /const openAsk = activeScope === "z_outside" && isOpenAsk\(/.test(ah)
     && /const needToolsEff = r\.needTools \|\| openAsk;/.test(ah)
     && /!needToolsEff\) \{/.test(ah)
-    && /const webRules = webOn && needToolsEff/.test(ah)
+    && /const webRules = webScoped && needToolsEff/.test(ah)
     && /if \(\(!mcpReady && !webOn && !qyOn\) \|\| !needToolsEff\) \{/.test(ah));
   ok("[46] 库外提示词：先联网查官方来源，查不到可用通用知识并说明不确定，不拿一句「我没查到」挡回去",
     /这里没有预先采集的本地资料，按公开信息作答/.test(ah)
@@ -1844,27 +1844,28 @@ console.log("\n[52] 周边地点热点事件：时间四态 + 分档 + 主链接
   const page7 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
   const doc = JSON.parse(readFileSync(new URL("../data/hotspots.json", import.meta.url), "utf8"));
   const C = { lng: 120.0767, lat: 30.1554 };
-  const NOW = Date.parse("2026-12-24T15:54:00+08:00");
+  const NOW = Date.parse("2026-12-27T08:00:00+08:00");
   const item = (id) => doc.items.find((x) => x.id === id);
 
-  /* 时间四态：同一个活动随时刻推移要依次经过 今天 → 现在 → 已过 */
-  const meiyuan = item("h_20261224_meiyuan");
+  /* 时间四态：同一个活动随时刻推移要依次经过 今天 → 现在 → 已过（真实数据：12-27 越剧晚场） */
+  const liemao = item("h_20261227_liemao");
   ok("[52] 四态随时刻推进：今天将发生 → 正在发生 → 已过热事",
-    HOT.phaseOf(meiyuan, Date.parse("2026-12-24T08:00:00+08:00")) === "today"
-    && HOT.phaseOf(meiyuan, Date.parse("2026-12-24T10:00:00+08:00")) === "now"
-    && HOT.phaseOf(meiyuan, Date.parse("2026-12-28T19:00:00+08:00")) === "past");
+    HOT.phaseOf(liemao, Date.parse("2026-12-27T08:00:00+08:00")) === "today"
+    && HOT.phaseOf(liemao, Date.parse("2026-12-27T20:00:00+08:00")) === "now"
+    && HOT.phaseOf(liemao, Date.parse("2026-12-28T08:00:00+08:00")) === "past");
   ok("[52] 未来很热：开始时间晚于今天且在很热门槛之上才算 future",
-    HOT.phaseOf(item("h_20261231_liuhe"), NOW) === "future"
-    && HOT.phaseOf(item("h_20261227_songcheng"), Date.parse("2026-12-24T10:00:00+08:00")) === "future");
+    HOT.phaseOf(item("h_20261231_jingci"), NOW) === "future"
+    && HOT.phaseOf(item("h_20261231_jingci"), Date.parse("2026-12-24T10:00:00+08:00")) === "future"
+    && HOT.phaseOf(item("h_20261225_gaoji"), Date.parse("2026-12-24T15:54:00+08:00")) === "future");
   ok("[52] 四态判定按北京时间自然日切分，不随机器时区漂移",
-    HOT.__test.shanghaiDay(Date.parse("2026-12-24T23:30:00+08:00")) === "2026-12-24"
-    && HOT.__test.shanghaiDay(Date.parse("2026-12-24T16:30:00Z")) === "2026-12-25"
-    && HOT.phaseOf(item("h_20261224_tongwu"), Date.parse("2026-12-24T23:50:00+08:00")) === "past"
-    && HOT.phaseOf(item("h_20261224_tongwu"), Date.parse("2026-12-24T17:00:00+08:00")) === "today");
+    HOT.__test.shanghaiDay(Date.parse("2026-12-27T23:30:00+08:00")) === "2026-12-27"
+    && HOT.__test.shanghaiDay(Date.parse("2026-12-27T16:30:00Z")) === "2026-12-28"
+    && HOT.phaseOf(item("h_20261225_gaoji"), Date.parse("2026-12-27T23:50:00+08:00")) === "past"
+    && HOT.phaseOf(item("h_20261225_gaoji"), Date.parse("2026-12-25T17:00:00+08:00")) === "now");
 
   /* 可见性：已过 / 未来只留很热的；now / today 不限热度 */
-  const coldFuture = { kind: "event", heat: 50, startAt: "2026-12-27T10:00:00+08:00", endAt: "2026-12-27T12:00:00+08:00" };
-  const hotPast = { kind: "event", heat: 85, startAt: "2026-12-24T09:00:00+08:00", endAt: "2026-12-24T11:00:00+08:00" };
+  const coldFuture = { kind: "event", heat: 50, startAt: "2026-12-28T10:00:00+08:00", endAt: "2026-12-28T12:00:00+08:00" };
+  const hotPast = { kind: "event", heat: 85, startAt: "2026-12-25T09:00:00+08:00", endAt: "2026-12-25T11:00:00+08:00" };
   const coldPast = { ...hotPast, heat: 40 };
   const coldNow = { kind: "fresh", heat: 20, startAt: "2026-12-20T10:00:00+08:00", endAt: "2026-12-31T10:00:00+08:00" };
   ok("[52] 已过/未来只留很热（≥80），now/today 不限热度",
@@ -1874,107 +1875,80 @@ console.log("\n[52] 周边地点热点事件：时间四态 + 分档 + 主链接
     && HOT.HOT_MIN === 80);
 
   /* 缺省窗口：event 2h / fresh 24h；fresh 缺开始时间视为当下持续 */
-  const evOnly = { kind: "event", heat: 90, startAt: "2026-12-24T09:00:00+08:00" };
-  const frOnly = { kind: "fresh", heat: 90, startAt: "2026-12-24T09:00:00+08:00" };
+  const evOnly = { kind: "event", heat: 90, startAt: "2026-12-27T09:00:00+08:00" };
+  const frOnly = { kind: "fresh", heat: 90, startAt: "2026-12-27T09:00:00+08:00" };
   ok("[52] 缺省窗口：event 按 2 小时、fresh 按 24 小时；fresh 缺开始时间算当下",
-    HOT.phaseOf(evOnly, Date.parse("2026-12-24T10:30:00+08:00")) === "now"
-    && HOT.phaseOf(evOnly, Date.parse("2026-12-24T11:30:00+08:00")) === "past"
-    && HOT.phaseOf(frOnly, Date.parse("2026-12-24T20:00:00+08:00")) === "now"
+    HOT.phaseOf(evOnly, Date.parse("2026-12-27T10:30:00+08:00")) === "now"
+    && HOT.phaseOf(evOnly, Date.parse("2026-12-27T11:30:00+08:00")) === "past"
+    && HOT.phaseOf(frOnly, Date.parse("2026-12-27T20:00:00+08:00")) === "now"
     && HOT.phaseOf({ kind: "fresh", heat: 10 }, NOW) === "now"
     && HOT.phaseOf({ kind: "event", heat: 90 }, NOW) === null);
 
-  /* 分档：数据文件在 NOW 下的四档计数与排序（每档内 时段 → 热度 → 距离） */
+  /* 分档：真实数据在 NOW（12-27 08:00）下的四档计数与排序（每档内 时段 → 热度 → 距离） */
   const sum = HOT.ringSummary(doc, { ...C, now: NOW });
-  ok("[52] 四档计数 2 / 4 / 4 / 15 与逐档无重无漏（之江中心；新增滨江数据后 10 km 档含宝龙城）",
-    JSON.stringify(sum.map((x) => x.count)) === "[2,4,4,15]"
+  ok("[52] 分档无重无漏 · 之江中心：12-27 上午四档 [0,4,0,2]，之江文化中心三展落在 3 km 档",
+    JSON.stringify(sum.map((x) => x.count)) === "[0,4,0,2]"
     && HOT.RING_KM.join(",") === "1,3,5,10"
-    && sum.reduce((a, x) => a + x.count, 0) === 25);
-  const r1 = HOT.scanRing(doc, { ...C, ringKm: 1, now: NOW });
+    && sum.reduce((a, x) => a + x.count, 0) === 6);
   const r3 = HOT.scanRing(doc, { ...C, ringKm: 3, now: NOW });
-  const r5 = HOT.scanRing(doc, { ...C, ringKm: 5, now: NOW });
   ok("[52] 每档内按 时段 → 热度 → 距离 排序，且时段只含已判定的四态",
-    r1[0].id === "h_20261224_gongshe" && r1[1].id === "h_20261224_meiyuan"
-    && r3[0].phase === "now" && r3[1].phase === "today" && r3[3].phase === "future"
-    && r5[0].phase === "now" && r5[3].phase === "past"
-    && [...r1, ...r3, ...r5].every((x) => ["now", "today", "future", "past"].includes(x.phase)));
-  const r10 = HOT.scanRing(doc, { ...C, ringKm: 10, now: NOW });
-  ok("[52] 结果量充足：44 条、每档至少 2 条、四态齐全、活动与新鲜事两类都有",
-    doc.items.length === 44
-    && sum.every((x) => x.count >= 2)
-    && ["now", "today", "future", "past"].every((ph) => doc.items.some((x) => HOT.isVisible(x, NOW) && HOT.phaseOf(x, NOW) === ph))
-    && ["event", "fresh"].every((k) => doc.items.some((x) => x.kind === k))
-    && r10.length === 15);
-  /* 用户实际在滨江（≈120.21,30.20）：旧库在 1/3/5 km 全空，用户 12-24 截图追问"岂不是很奇怪"。
-     新增滨江—钱江新城—上城 20 条后，这一片四档都要有结果、四态齐全。 */
+    r3.length === 4
+    && r3[0].id === "h_20261125_taiping" && r3[0].phase === "now" && r3[0].hot === true
+    && r3[1].id === "h_20261120_juxiang" && r3[2].id === "h_20261115_linping"
+    && r3[3].id === "h_20261110_fuchun" && r3[3].phase === "past"
+    && r3.every((x) => ["now", "today", "future", "past"].includes(x.phase))
+    && r3[0].km <= r3[1].km && r3[1].km <= r3[2].km);
+  /* 真实数据面：22 条、带来源 URL、不标 demo；四态与活动/新鲜事两类在 12-27 08:00 齐全 */
+  const hotVis = doc.items.filter((x) => HOT.isVisible(x, NOW));
+  ok("[52] 真实数据 22 条：每条带来源 URL、无 demo 标记，四态与活动/新鲜事两类齐全",
+    doc.items.length === 22
+    && doc.items.every((x) => x.source && /^https?:\/\//.test(x.source.url || "") && x.demo !== true)
+    && ["now", "today", "future", "past"].every((ph) => hotVis.some((x) => HOT.phaseOf(x, NOW) === ph))
+    && ["event", "fresh"].every((k) => hotVis.some((x) => x.kind === k))
+    && hotVis.filter((x) => x.kind === "fresh").length >= 2);
+  /* 真实数据不按日平移：过期的就留在 past，不假装是今天 */
+  ok("[52] 真实数据不参与日期平移：rebaseDemo 原样返回，已结束的国宝展按 past 处理",
+    HOT.rebaseDemo(doc, NOW) === doc && HOT.phaseOf(item("h_20261110_fuchun"), NOW) === "past");
+  /* 覆盖：默认地图中心（武林广场）、天目里、滨江三个常用锚点分档分布 */
+  const wulin = HOT.ringSummary(doc, { lng: 120.1551, lat: 30.2741, now: NOW });
+  const tianmuli = HOT.ringSummary(doc, { lng: 120.0987, lat: 30.2664, now: NOW });
   const binjiang = HOT.ringSummary(doc, { lng: 120.21, lat: 30.20, now: NOW });
-  ok("[52] 滨江中心四档都有结果（4 / 4 / 6 / 15），不再出现 1/3/5 km 全空",
-    JSON.stringify(binjiang.map((x) => x.count)) === "[4,4,6,15]"
-    && binjiang.every((x) => x.count >= 2)
-    && binjiang.reduce((a, x) => a + x.count, 0) === 29
-    && ["event", "fresh"].every((k) => HOT.RING_KM.every((r) => {
-      const hs = HOT.scanRing(doc, { lng: 120.21, lat: 30.20, ringKm: r, now: NOW });
-      return r === 5 ? hs.some((x) => x.kind === "event") : hs.some((x) => x.kind === k);
-    }))
-    && ["now", "today", "future", "past"].every((ph) =>
-      [1, 3, 5, 10].some((r) => HOT.scanRing(doc, { lng: 120.21, lat: 30.20, ringKm: r, now: NOW }).some((x) => x.phase === ph))));
+  ok("[52] 常用锚点覆盖：武林广场 [1,1,3,10]、天目里 [2,2,1,8]、滨江 [0,1,3,8]",
+    JSON.stringify(wulin.map((x) => x.count)) === "[1,1,3,10]"
+    && JSON.stringify(tianmuli.map((x) => x.count)) === "[2,2,1,8]"
+    && JSON.stringify(binjiang.map((x) => x.count)) === "[0,1,3,8]"
+    && wulin.every((x) => x.count >= 1) && tianmuli.every((x) => x.count >= 1)
+    && binjiang.filter((x) => x.count > 0).length >= 3);
   ok("[52] 分档边界：1.0→1km、1.01→3km、10.01→不入选",
     HOT.ringOf(1.0) === 1 && HOT.ringOf(1.01) === 3 && HOT.ringOf(10.0) === 10 && HOT.ringOf(10.01) === 0);
-  ok("[52] 数据文件字段与示例标记完整（id/title/kind/heat/坐标/来源，全员 demo=true）",
-    doc.items.length === 44
+  ok("[52] 数据文件字段完整（id/title/kind/heat/坐标/来源URL/起止时间），真实数据不标 demo",
+    doc.items.length === 22
     && doc.items.every((x) => x.id && x.title && ["event", "fresh"].includes(x.kind)
       && Number.isFinite(x.heat) && Number.isFinite(x.lat) && Number.isFinite(x.lng)
-      && x.place && x.source && x.demo === true));
+      && x.place && x.source && x.demo !== true)
+    && doc.items.every((x) => Number.isFinite(Date.parse(x.startAt)) && Number.isFinite(Date.parse(x.endAt))));
 
-  /* 地点与落点一致：坐标必须对得上 place 的真实 GCJ-02 位点（OSM WGS-84 换算，±80m）。
+  /* 地点与落点一致：坐标必须对得上 place 的真实 GCJ-02 位点（OSM Nominatim WGS-84 换算，±80m）。
      之前演示数据按 "km + 方位角" 从中心反算坐标，活动写"之江路夜市"点却落在西北山里——
      用户 12-24 指出"活动信息和地点不匹配"，故把真实位点写死在断言里，改数据就报警。 */
   const REAL_GCJ = {
-    "中国美术学院象山校区": [120.077865, 30.155012],
-    "象山艺术公社": [120.070807, 30.150807],
-    "浙江工业大学之江学院": [120.079576, 30.167675],
-    "西湖大学云栖校区": [120.080308, 30.134600],
-    "浙江音乐学院": [120.054481, 30.153427],
-    "宋城": [120.098970, 30.169877],
-    "云栖小镇": [120.084265, 30.127892],
-    "长埭村": [120.046787, 30.169691],
-    "之江文化中心": [120.109294, 30.158571],
-    "云栖竹径": [120.089999, 30.190304],
-    "外桐坞村": [120.056694, 30.198746],
-    "小和山": [120.021066, 30.211859],
-    "五云山": [120.100036, 30.196109],
-    "何家村": [120.034871, 30.183155],
-    "梅家坞": [120.088542, 30.205339],
-    "浙江大学之江校区": [120.124083, 30.191029],
-    "九溪烟树": [120.113338, 30.202340],
-    "六和塔": [120.131371, 30.196009],
-    "白塔公园": [120.143919, 30.199964],
-    "中国茶叶博物馆": [120.113912, 30.219527],
-    "虎跑梦泉": [120.134846, 30.209477],
-    "杭州动物园": [120.135217, 30.213388],
-    "八卦田": [120.152446, 30.211024],
-    "南宋官窑博物馆": [120.155078, 30.209704],
-    /* 12-24 补：用户在滨江，旧库里 1/3/5 km 全空被质疑"岂不是很奇怪"，
-       新增 20 条滨江—钱江新城—上城真实地点（OSM WGS-84→GCJ-02），保证四档都有结果 */
-    "江一公园": [120.209201, 30.195773],
-    "游卡文化公园": [120.205354, 30.195340],
-    "滨江体育馆": [120.203810, 30.195600],
-    "星光大道": [120.209231, 30.207513],
-    "中国杭州低碳科技馆": [120.201381, 30.209344],
-    "滨江公园": [120.201052, 30.211404],
-    "星耀城": [120.214921, 30.213191],
-    "西兴古镇": [120.226309, 30.188912],
-    "杭州奥体中心": [120.233523, 30.223826],
+    "天目里": [120.098674, 30.266409],
+    "浙江省博物馆之江馆区": [120.101093, 30.159023],
+    "浙江图书馆之江馆": [120.102542, 30.162143],
+    "中国丝绸博物馆": [120.151334, 30.223012],
+    "杭州博物馆": [120.166273, 30.238867],
+    "杭州工艺美术博物馆": [120.138555, 30.316410],
+    "杭州南宋官窑博物馆": [120.155078, 30.209704],
     "中国动漫博物馆": [120.205626, 30.162060],
+    "跨湖桥遗址博物馆": [120.221822, 30.141789],
+    "浙江展览馆": [120.163215, 30.272605],
+    "杭州国际会议中心（洲际酒店）": [120.213589, 30.242384],
+    "净慈寺": [120.149061, 30.229006],
+    "蝴蝶剧场·小百花越剧场": [120.141154, 30.264721],
+    "西溪国家湿地公园": [120.068070, 30.265002],
+    "中国湿地博物馆": [120.087438, 30.264164],
     "杭州国际博览中心": [120.239154, 30.229375],
-    "滨江宝龙城": [120.167196, 30.187654],
-    "城市阳台": [120.217027, 30.241768],
-    "杭州大剧院": [120.215528, 30.244187],
-    "杭州乐园": [120.245682, 30.160153],
-    "万象城": [120.215505, 30.251730],
-    "湘湖": [120.234652, 30.151214],
-    "河坊街": [120.169484, 30.240168],
-    "长乔极地海洋公园": [120.226723, 30.142568],
-    "湖滨银泰IN77": [120.163508, 30.253331],
+    "银泰百货杭州滨江店（星耀中心）": [120.222166, 30.201301],
   };
   ok("[52] 落点与地名一致：每条坐标对得上 place 的真实 GCJ-02 位点（±80m），不按方位角硬算",
     doc.items.every((x) => {
@@ -2021,10 +1995,13 @@ console.log("\n[52] 周边地点热点事件：时间四态 + 分档 + 主链接
     && /function hotClose\(\)/.test(page7)
     && /\.hot-drop\[hidden\]\{display:none\}/.test(css)
     && /<section class="hot-drop" id="hotDrop" hidden/.test(page7));
-  ok("[52] 演示活动在清单和弹窗中标示，面板解释日期平移",
-    page7.includes("演示活动日期已平移") && page7.includes("getElementById('hotDemo').hidden = !H.demo")
-    && page7.split("it.demo ? '【演示】' : ''").length >= 3
-    && hostSrc.includes("doc.items.every((x) => x && x.demo === true)"));
+  ok("[52] 热点数据按真实数据呈现：库内无 demo 标记、每条带来源 URL，页面与回答不出现「示例数据」",
+    /if \(j\.demo\) H\.demo = true;/.test(page7)
+    && !page7.includes("hotDemo")
+    && !page7.includes(">示例数据<")
+    && /doc\.items\.every\(\(x\) => x && x\.demo === true\)/.test(hostSrc)
+    && doc.items.every((x) => x.demo !== true && /^https?:\/\//.test((x.source || {}).url || ""))
+    && !/标「示例数据」的必须明说是示例/.test(hostSrc));
 }
 
 
@@ -2115,17 +2092,21 @@ console.log("\n[55] 体验与健壮性优化：数据不过期、故障可辨、
   const hostSrc10 = readFileSync(new URL("../src/agent-host.mjs", import.meta.url), "utf8");
   const NOW10 = Date.parse("2026-12-24T15:54:00+08:00");
 
-  /* 1) 演示数据按日平移：换到一年后的同一天同一时刻，四档计数与四态分布完全一致 */
+  /* 1) 日期平移机制：只对全员 demo=true 的旧样张生效；线上库已换成真实数据，不挪日期 */
   const later = Date.parse("2027-12-24T15:54:00+08:00");
-  const rebased = HOT.rebaseDemo(doc10, later);
-  ok("[55] 演示数据不过期：整库按日平移到任意未来日期，四档与四态分布不变",
-    rebased !== doc10 && rebased.data_as_of === "2027-12-24"
-    && JSON.stringify(HOT.ringSummary(rebased, { lng: 120.21, lat: 30.20, now: later }).map((x) => x.count)) === "[4,4,6,15]"
-    && JSON.stringify(HOT.ringSummary(rebased, { lng: 120.0767, lat: 30.1554, now: later }).map((x) => x.count)) === "[2,4,4,15]"
-    && HOT.phaseOf(rebased.items[0], later) === "now"
+  const demoDoc = { data_as_of: "2026-12-24", items: [
+    { id: "d1", demo: true, kind: "event", heat: 90, startAt: "2026-12-24T09:00:00+08:00", endAt: "2026-12-28T18:00:00+08:00" },
+    { id: "d2", demo: true, kind: "event", heat: 95, startAt: "2026-12-31T19:30:00+08:00", endAt: "2026-12-31T20:30:00+08:00" },
+  ] };
+  const rebased = HOT.rebaseDemo(demoDoc, later);
+  ok("[55] 日期平移机制（全员 demo=true 的旧样张）：整库按日平移，时刻与相对天数不变",
+    rebased !== demoDoc && rebased.data_as_of === "2027-12-24"
     && rebased.items[0].startAt === "2027-12-24T09:00:00+08:00"
-    && doc10.items[0].startAt === "2026-12-24T09:00:00+08:00"
-    && HOT.rebaseDemo(doc10, NOW10) === doc10);
+    && rebased.items[0].endAt === "2027-12-28T18:00:00+08:00"
+    && HOT.phaseOf(rebased.items[0], later) === "now"
+    && HOT.phaseOf(rebased.items[1], later) === "future"
+    && demoDoc.items[0].startAt === "2026-12-24T09:00:00+08:00"
+    && HOT.rebaseDemo(doc10, later) === doc10);
   const realDoc = { data_as_of: "2020-01-01", items: [{ demo: false, kind: "event", heat: 90, startAt: "2026-12-24T09:00:00+08:00" }] };
   ok("[55] 真实数据不参与平移（只挪全员 demo=true 的示例库）",
     HOT.rebaseDemo(realDoc, NOW10) === realDoc);
@@ -2136,7 +2117,7 @@ console.log("\n[55] 体验与健壮性优化：数据不过期、故障可辨、
 
   /* 2) 故障与空结果区分 */
   ok("[55] 故障不再伪装成 0 条：记失败档数、给错误态与重试入口、不再吞掉异常",
-    /let bad = false;/.test(js10) && /catch \(err\) \{ bad = true; H\.fails\+\+; \}/.test(js10)
+    /let bad = false;/.test(js10) && /catch \(err\) \{\s*bad = true;/.test(js10) && /if \(bad\) H\.fails\+\+;/.test(js10)
     && /function hotErrText\(H\) \{[\s\S]{0,160}H\.fails >= HOT_RINGS\.length/.test(js10)
     && /class="hot-retry"/.test(js10) && /t\.closest\('\.hot-retry'\)\) \{ const H = state\.hot; if \(H\) hotStart\(H\.center\); return; \}/.test(js10)
     && /热点服务暂时不可用，扫描未完成/.test(js10) && /部分范围没取到/.test(js10)
@@ -2145,10 +2126,10 @@ console.log("\n[55] 体验与健壮性优化：数据不过期、故障可辨、
   /* 3) 标题去重：地点交给 place，标题不再重复地点名 */
   const dupTitles = doc10.items.filter((x) => x.title.startsWith(x.place)
     || /^(美院象山校区|浙工大之江学院)/.test(x.title) || x.place.startsWith(x.title));
-  ok("[55] 标题去掉地点前缀：44 条里 0 条重复地点（地点统一由 place 元信息给出）",
+  ok("[55] 标题去掉地点前缀：22 条里 0 条重复地点（地点统一由 place 元信息给出）",
     dupTitles.length === 0
     && doc10.items.every((x) => x.title && x.title.length >= 4 && !x.title.startsWith(x.place))
-    && doc10.items.find((x) => x.id === "h_20261224_gongshe").title === "冬日手作市集");
+    && doc10.items.find((x) => x.id === "h_20261225_gaoji").title === "沿山河集·糕集饼节");
 
   /* 4) 按四态分组 + 7) 增量渲染 */
   ok("[55] 清单按四态分组：组头带计数，组内由近到远，序号与地图标记同步重排",
@@ -2243,6 +2224,178 @@ console.log("\n[56] 弹窗卡片：半透明玻璃底 + 按事件四态染色，
     /\.hk-tip \.tag\{[^}]*background:rgba\(255,255,255,\.55\)/.test(css11)
     && /body\.theme-night \.hk-tip \.tag\{background:rgba\(255,255,255,\.08\)\}/.test(css11)
     && /\.hk-tip \.tag\.st\{border-color:var\(--cbd\);background:var\(--cbg\);color:var\(--ct\)/.test(css11));
+}
+
+
+console.log("\n[57] 美食热点评分排序 + 雷达快照/缓存（2026-12-27）");
+{
+  const page12 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  ok("[57] 美食热点取真实评分与人均：extensions=all、biz_ext、按评分高→离得近排、每环不足 6 条翻页补",
+    /new AMap\.PlaceSearch\(\{ type: '餐饮服务', pageSize: 25, pageIndex: page, extensions: 'all' \}\)/.test(page12)
+    && /const biz = poi\.biz_ext \|\| \{\};/.test(page12)
+    && /if \(rb !== ra\) return rb - ra;/.test(page12)
+    && /if \(seen\.size >= LIMIT \|\| pois\.length < 25 \|\| page >= MAX_PAGES\)/.test(page12)
+    && /'含附近美食（高德餐饮 POI · 按评分排）'/.test(page12));
+  ok("[57] 评分进清单与弹窗：行内带「分」，弹窗带评分与人均；没有评分字段不补假数",
+    /it\.kind === 'food' && Number\(it\.rating\) > 0 \? '<i>' \+ Number\(it\.rating\)\.toFixed\(1\) \+ ' 分<\/i>'/.test(page12)
+    && /'评分 ' \+ Number\(it\.rating\)\.toFixed\(1\)/.test(page12)
+    && /'人均 ¥' \+ Math\.round\(Number\(it\.cost\)\)/.test(page12));
+  ok("[57] 雷达快照：扫完落 sessionStorage，刷新后档位与对话清单回退到快照（锚点 ≤300m 才生效）",
+    /const RADAR_SNAP_KEY = 'locus\.radar\.snap\.v1';/.test(page12)
+    && /state\.radarSnap = radarSnapLoad\(\);/.test(page12)
+    && /H\.idx = HOT_RINGS\.length;\s*radarSnapSave\(H\);/.test(page12)
+    && /const H = state\.hot \|\| radarSnapActive\(\);/.test(page12)
+    && /const S = radarSnapActive\(\);/.test(page12)
+    && /Number\.isFinite\(d\) && d <= 300 \? s : null;/.test(page12));
+  ok("[57] 雷达缓存与退避：同中心同档 10 分钟复用，接口失败退避 600ms 重试一次",
+    /const RADAR_CACHE_TTL = 10 \* 60 \* 1000;/.test(page12)
+    && /const cached = radarCacheGet\(ll, ring\);/.test(page12)
+    && /if \(!bad\) radarCacheSet\(ll, ring, items, H\.foodStatus\);/.test(page12)
+    && /for \(let attempt = 0; attempt < 2; attempt\+\+\)/.test(page12)
+    && /if \(attempt === 0\) await hotSleep\(600\);/.test(page12));
+  ok("[57] 锚点对齐时重算档位：hydrateScope 开头调 syncRangeStops，刷新恢复后可选档位不缩成只有本区",
+    /async function hydrateScope\(bar, d\) \{\s*\/\* 锚点变了[\s\S]{0,120}syncRangeStops\(\);/.test(page12));
+}
+
+console.log("\n[58] 范围题出口校验：带半径不挂 search_web（开放题例外）");
+{
+  const p58 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  const ah58 = readFileSync(new URL("../src/agent-host.mjs", import.meta.url), "utf8");
+  ok("[58] 开放背景题判定：品牌/文化/政策算，带地点词（附近/展览/咖啡/公里/营业）算范围题",
+    H.isOpenBackgroundAsk("纳爱斯的文化是什么") === true
+    && H.isOpenBackgroundAsk("西湖区有什么历史文化") === true
+    && H.isOpenBackgroundAsk("附近有什么好吃的") === false
+    && H.isOpenBackgroundAsk("3 公里内有什么展览") === false
+    && H.isOpenBackgroundAsk("这一带咖啡店几点开门") === false
+    && H.isOpenBackgroundAsk("你好") === false);
+  ok("[58] 前端题型与宿主同向：地点词优先，先判地点再判开放",
+    /if \(LOCUS_PLACE_WORDS\.test\(s\)\) return 'place';\s*\n\s*if \(LOCUS_OPEN_WORDS\.test\(s\)\) return 'open';/.test(p58));
+  ok("[58] 带半径且非开放题时摘掉 search_web：工具表、文本恢复白名单、_web_hint、兜底补搜、提示词全关",
+    /const ranged = Number\(radiusM\) > 0;/.test(ah58)
+    && /const openBg = isOpenBackgroundAsk\(question\);/.test(ah58)
+    && /const webScoped = webOn && \(!ranged \|\| openBg\);/.test(ah58)
+    && /\.\.\.\(webScoped \? \[WEB_SEARCH_TOOL\] : \[\]\)/.test(ah58)
+    && /if \(webScoped\) known\.add\("search_web"\);/.test(ah58)
+    && /if \(!webScoped\) return false;/.test(ah58)
+    && /webScoped && emptyLocal/.test(ah58)
+    && /if \(webScoped && webCalls\.length === 0 &&/.test(ah58)
+    && /const webRules = webScoped && needToolsEff/.test(ah58)
+    && /const scopeLockRules = ranged && !openBg && needToolsEff/.test(ah58));
+  ok("[58] 提示词同步说实话：范围题写明本轮不开放联网检索，开放题保留可联网查官方来源",
+    /本轮不开放联网检索/.test(ah58)
+    && !/qy_nearby \/ qy_heat 或 search_web 取真实数据/.test(ah58)
+    && !/工具与检索都只会给这个圆内的东西/.test(ah58)
+    && !/工具与检索都按这个圆执行/.test(ah58)
+    && /本轮问的是公开背景类问题，可联网查官方来源/.test(ah58));
+}
+
+console.log("\n[59] 扫描时效标注：清单与弹窗标出取数时间（2026-12-27）");
+{
+  const page13 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  ok("[59] 每条结果带取数时间 at：美食落 at、扫描条目补 at、缓存命中的沿用原取数时刻、快照保留 at",
+    /at: Date\.now\(\),/.test(page13)
+    && /const gotAt = cached \? \(Number\(cached\.t\) \|\| Date\.now\(\)\) : Date\.now\(\);/.test(page13)
+    && /for \(const it of items\) \{ if \(!Number\(it\.at\)\) it\.at = gotAt; \}/.test(page13)
+    && /at: it\.at,/.test(page13));
+  ok("[59] 清单头部「扫描于 HH:MM（N 分钟前）」+ 弹窗来源行「取于 HH:MM」",
+    /id="hotStamp"/.test(page13)
+    && /function hotStampText\(H\) \{/.test(page13)
+    && /return '扫描于 ' \+ hotFmtHM\.format\(t\)/.test(page13)
+    && /it\.at \? ' · 取于 ' \+ hotFmtHM\.format\(it\.at\) : ''/.test(page13)
+    && /if \(meta\) meta\.hidden = \(!fn \|\| fn\.hidden\) && \(!st \|\| st\.hidden\);/.test(page13));
+}
+
+console.log("\n[60] 来源闸按端口收紧（2026-12-27）");
+{
+  const proxy60 = readFileSync(new URL("../../tools/llm-proxy.mjs", import.meta.url), "utf8");
+  ok("[60] 本机回环按端口白名单放行：默认 4173/8080/8710，LOCUS_ALLOW_PORTS 可扩",
+    /process\.env\.LOCUS_ALLOW_PORTS \|\| '4173,8080,8710'/.test(proxy60)
+    && /const ALLOW_PORTS = new Set\(/.test(proxy60)
+    && /const port = u\.port \|\| \(u\.protocol === 'https:' \? '443' : '80'\);/.test(proxy60)
+    && /return ALLOW_PORTS\.has\(port\);/.test(proxy60));
+  ok("[60] 端口不在白名单的本机来源被拒；无 Origin 脚本与显式开关不受影响",
+    /if \(!\(host === '127\.0\.0\.1' \|\| host === 'localhost' \|\| host === '::1' \|\| host === '\[::1\]'\)\) return false;/.test(proxy60)
+    && /if \(!origin\) return true;/.test(proxy60)
+    && proxy60.indexOf("ALLOW_PORTS.has(port)") < proxy60.indexOf("function isTrustedOrigin"));
+  ok("[60] 启动横幅打出当前放行端口",
+    /本机端口 ' \+ \(\[\.\.\.ALLOW_PORTS\]\.join\('\/'\) \|\| '无'\)/.test(proxy60));
+}
+
+console.log("\n[61] 范围回答分层 + 回答范围标注 + 抬头范围切换（2026-12-27）");
+{
+  const page14 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  const ah61 = readFileSync(new URL("../src/agent-host.mjs", import.meta.url), "utf8");
+  const rrStart = ah61.indexOf("function radarRules(");
+  const rr = ah61.slice(rrStart, ah61.indexOf("\n}\n", rrStart) + 3);
+  ok("[61] 雷达清单按距离升序排，并要求不压缩：8 条内全列 / 超 8 条列前 8 并报总数",
+    /items\.slice\(\)\.sort\(\(a, b\) => \(Number\(a\.km\) \|\| 0\) - \(Number\(b\.km\) \|\| 0\)\)/.test(rr)
+    && /8 条以内就全列，超过 8 条时至少列前 8 条并说明范围内总共有几条/.test(rr)
+    && /每条带上距离（约 X 公里）/.test(rr));
+  ok("[61] 超过 5 公里的条目要点名列出，不许省略；开头点明本次范围，仍不提后台词",
+    /const far = sorted\.filter\(\(it\) => Number\(it\.km\) > 5\)\.length;/.test(rr)
+    && /5 公里以外的条目是扩大范围后才有的，回答里也要列出来，不要省略/.test(rr)
+    && /回答开头用一句话点明本次范围/.test(rr)
+    && /正文不提「雷达」「清单」「扫描结果」这些后台词/.test(rr));
+  /* 沙箱实测 radarRules：5km 4 条 vs 10km 8 条，排序与 far 段按输入变化 */
+  const rrFn = new Function(rr + "; return radarRules;")();
+  const items5 = [
+    { title: "滨江银泰跨年非遗大赏", kind: "event", km: 0.4, place: "银泰百货" },
+    { title: "CAFEEX", kind: "event", km: 3.5, place: "杭州国际博览中心" },
+  ];
+  const items10 = items5.concat([
+    { title: "御苑青辉", kind: "event", km: 6.5, place: "南宋官窑博物馆" },
+    { title: "灵境花园", kind: "event", km: 7.2, place: "中国丝绸博物馆" },
+  ]);
+  const r5 = rrFn({ radiusM: 5000, items: items5, total: 2 });
+  const r10 = rrFn({ radiusM: 10000, items: items10, total: 4 });
+  ok("[61] radarRules 实测：10km 档含 5km 外提示与 6 条规则，5km 档没有该句；清单按距离排",
+    r10.includes("5 公里以外的条目是扩大范围后才有的") && !r5.includes("扩大范围后才有的")
+    && r10.includes("当前所选范围（10 公里）") && r5.includes("当前所选范围（5 公里）")
+    && r10.indexOf("滨江银泰") < r10.indexOf("CAFEEX") && r10.indexOf("CAFEEX") < r10.indexOf("御苑青辉")
+    && r10.includes("4. 只能引用清单里出现的名称与地址"));
+  ok("[61] 前端有清单时解除 160 字压缩：typeof 守卫防沙箱 + 逐条列全 + 5km 外点名 + 开头点明范围",
+    /【本轮范围清单】已按当前范围（' \+ radiusLabel\(chat\.range\.radius\) \+ '）整理好/.test(page14)
+    && /上面第 3 条的「2-3 条要点、160 字」不再适用/.test(page14)
+    && /其中 ' \+ far \+ ' 条在 5 公里以外——这是选到这一档才有的/.test(page14)
+    && /不要只挑最近的 2-3 条，也不要补充清单外的地点/.test(page14)
+    && /typeof radarForChat === 'function' && chat && chat\.range && chat\.range\.radius > 0/.test(page14));
+  ok("[61] 回答范围标签：捕获/清洗/文案/渲染独立于来源条，来源条插在标签前面",
+    /function cleanAnswerScope\(raw\)/.test(page14)
+    && /function captureAnswerScope\(d\)/.test(page14)
+    && /function rangeTagText\(scope\)/.test(page14)
+    && /function paintAnswerScope\(bd, raw\)/.test(page14)
+    && /div\.className = 'ch-msg-scope'/.test(page14)
+    && /const scopeTag = bd\.querySelector\('\.ch-msg-scope'\);/.test(page14)
+    && /if \(scopeTag\) bd\.insertBefore\(el, scopeTag\); else bd\.appendChild\(el\);/.test(page14)
+    && /const hit = RANGE_STOPS\.find\(\(o\) => o\.v === x\.radius\);/.test(page14));
+  ok("[61] askLocus 用请求时范围快照 + 响应头 X-Locus-Scope 校正 + 流式结束落标签并写进历史",
+    /const answerScope = captureAnswerScope\(chat\.d \|\| state\.curDetail \|\| state\.cur \|\| \{\}\);/.test(page14)
+    && /const mr = \/radius:\(\\d\+\)\/\.exec\(hitScope\);/.test(page14)
+    && /paintAnswerScope\(bd, answerScope\);\n\s+paintAnswerSources\(bd, sourceMeta\);/.test(page14)
+    && /chat\.history\.push\(\{ role: 'assistant', content: fin\.text, sources: sourceMeta, \.\.\.\(answerScope \? \{ scope: answerScope \} : \{\}\) \}\);/.test(page14));
+  ok("[61] 范围随历史存档恢复：flushChat/readChatStore 保留 scope，loadChatMessages 重画标签",
+    (page14.match(/cleanAnswerScope\(m\.scope\) \? \{ scope: cleanAnswerScope\(m\.scope\) \} : \{\}/g) || []).length >= 2
+    && /if \(m\.role === 'assistant' && m\.scope\) paintAnswerScope\(row\.querySelector\('\.bd'\), m\.scope\);/.test(page14));
+  ok("[61] 抬头范围切换器：只列雷达已扫档位，选中态按当前半径，无档位且 r=0 时隐藏",
+    /rngBtn\.className = 'ch-rng';/.test(page14)
+    && /chat\.headRange = rngBtn;/.test(page14)
+    && /r\.append\(rngWrap, fresh, x\);/.test(page14)
+    && /const stops = RANGE_STOPS\.filter\(\(o\) => o\.v > 0\);/.test(page14)
+    && /btn\.hidden = !\(r > 0 \|\| stops\.length > 0\);/.test(page14)
+    && /b\.setAttribute\('aria-checked', o\.v === r \? 'true' : 'false'\);/.test(page14)
+    && /function toggleHeadRangeMenu\(\)/.test(page14)
+    && /function closeHeadRangeMenu\(\)/.test(page14));
+  ok("[61] 切范围后旧回答作废：historyForRound 替换不同范围的 assistant，本轮请求按它拼接",
+    /function historyForRound\(\)/.test(page14)
+    && /if \(sr === r\) return m;/.test(page14)
+    && /此前按' \+ oldLab \+ '作答的内容已因范围切换作废；下面按' \+ nowLab \+ '重新回答。/.test(page14)
+    && /locusSystemPrompt\(chat\.d \|\| state\.curDetail \|\| state\.cur \|\| \{\}, text\) \}\]\.concat\(historyForRound\(\)\),/.test(page14));
+  ok("[61] 选档走同一个 setRange，syncFilt / syncRangeStops 同步抬头；CSS 定义齐全",
+    /function applyRangeStop\(v\)/.test(page14)
+    && /setRange\(\{ radius: val, kind: 'auto', zoneId: null \}\);/.test(page14)
+    && /function syncFilt\(\) \{\n  paintHeadRange\(\);/.test(page14)
+    && /paintRangeChips\(chat\.scopeBar\);\n  paintHeadRange\(\);\n\}/.test(page14)
+    && /\.ch-rng\{/.test(page14) && /\.ch-rng-mi\{/.test(page14) && /\.ch-msg-scope\{/.test(page14));
 }
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);

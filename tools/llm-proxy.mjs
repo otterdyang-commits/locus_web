@@ -91,9 +91,15 @@ function corsFor(req) {
 /* 默认只认本机。null 与局域网是"方便但会放大攻击面"的两种来源，
    必须显式打开才放行：
      LOCUS_ALLOW_FILE_ORIGIN=1  file:// 直开 index.html（Origin: null）
-     LOCUS_ALLOW_LAN=1          手机同 WiFi 调试（192.168.x / 10.x / 172.16-31.x） */
+     LOCUS_ALLOW_LAN=1          手机同 WiFi 调试（192.168.x / 10.x / 172.16-31.x）
+   本机回环再按端口收紧（2026-12-27）：127.0.0.1 上还坐着别的服务与网页，
+   只看 hostname 等于把「任何开在本机端口的页面」都当自己人。默认只放行本项目页面：
+     4173 独立预览（preview.sh）/ 8080 serve.sh / 8710 旧静态服务
+   其它端口要放行：LOCUS_ALLOW_PORTS=4173,3000 */
 const ALLOW_FILE_ORIGIN = process.env.LOCUS_ALLOW_FILE_ORIGIN === '1';
 const ALLOW_LAN = process.env.LOCUS_ALLOW_LAN === '1';
+const ALLOW_PORTS = new Set(String(process.env.LOCUS_ALLOW_PORTS || '4173,8080,8710')
+  .split(',').map((s) => s.trim()).filter((s) => /^\d{1,5}$/.test(s)));
 
 /* ── 第三通道凭证：检索用一个"会搜索的模型" ──
  * 主通道 DeepSeek：它的 **Anthropic 兼容端点** `/anthropic/v1/messages` 支持
@@ -202,8 +208,11 @@ function isLocalOrigin(origin) {
   if (!origin) return true;
   if (origin === 'null') return ALLOW_FILE_ORIGIN;
   try {
-    const host = new URL(origin).hostname;
-    return host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]';
+    const u = new URL(origin);
+    const host = u.hostname;
+    if (!(host === '127.0.0.1' || host === 'localhost' || host === '::1' || host === '[::1]')) return false;
+    const port = u.port || (u.protocol === 'https:' ? '443' : '80');
+    return ALLOW_PORTS.has(port);
   } catch {
     return false;
   }
@@ -701,6 +710,7 @@ server.listen(PORT, HOST, () => {
       + (qianyu.mock ? '，当前是示例数据模式' : '') + '）'
     : '未配置（QIANYU_API_KEY 或 locus-proxy.json 的 qianyuKey；配完 POST /qianyu/selfcheck 验一次）'));
   console.log('来源策略：默认仅本机 + 无 Origin 脚本'
+    + '（本机端口 ' + ([...ALLOW_PORTS].join('/') || '无') + '）'
     + (ALLOW_FILE_ORIGIN ? ' + file://(null)' : '')
     + (ALLOW_LAN ? ' + 局域网' : '')
     + '；公网域名 403，CORS 只回显给放行来源');

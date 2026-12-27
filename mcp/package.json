@@ -20,7 +20,8 @@
     "context:import": "node scripts/import-context.mjs",
     "context:check": "node scripts/import-context.mjs",
     "accept": "node scripts/accept-context.mjs",
-    "eval": "node scripts/qy-eval.mjs"
+    "eval": "node scripts/qy-eval.mjs",
+    "check": "node ../tools/check.mjs"
   },
   "engines": {
     "node": ">=20"

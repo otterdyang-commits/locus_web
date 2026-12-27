@@ -11,7 +11,8 @@ cd amap-explorer/mcp    # 本目录位于 locus-web 仓库内
 npm install          # 已装过可跳过
 npm run try          # ① 纯逻辑层冒烟，不装依赖也能跑
 node scripts/smoke-mcp.mjs   # ② 走真实 MCP 协议，握手 + 调工具
-npm run guards       # ④ 全库回归守卫：路由 + 数据 + 热点 + 前端契约（608 条）
+npm run guards       # ④ 全库回归守卫：路由 + 数据 + 热点 + 前端契约（634 条）
+npm run check        # ④+ 一把过：内联 JS 语法 + CSS 括号 + .mjs 语法 + 守卫（tools/check.mjs）
 npm run inspect      # ③ 图形化调试面板（浏览器里逐个点工具）
 npm run knowledge:import -- <交付目录>          # 外部采集包入库，干跑（加 --write 才写盘）
 ```
@@ -27,14 +28,14 @@ data/            知识库与热点数据，改这里就等于改数据
   event.json     活动
   org.json       单位/主办方
   academic.json  学术扩展（教师 / 单位 / 论文 / 奖项 / 问答卡）
-  hotspots.json  周边地点热点事件（演示库：44 个真实地点，按日平移防过期）
+  hotspots.json  周边地点热点事件（杭州真实展映/活动 22 条，每条带 source.url，不设 demo、不按日平移）
   place-context/ 地点知识证据库（claims / evidence / sources / entities …）
 src/
   store.mjs      加载 + 索引 + 地名归一化/模糊匹配 + 区域解析与归属聚合
   tools.mjs      MCP 工具的纯函数实现（可单测，不依赖 MCP）
   server.mjs     MCP 协议包装 + stdio 传输
   agent-host.mjs MCP Host：预路由 + 作用域注入 + 工具轮循环 + SSE（给 llm-proxy 用）
-  hotspots.mjs   热点纯函数：四态相位 / 分档 / 可见性 / 演示数据按日平移
+  hotspots.mjs   热点纯函数：四态相位 / 分档 / 可见性 / 旧 demo 样张按日平移（兼容兜底）
   place-model.mjs 地点卡三层模型规则
   context.mjs    地点知识（place-context）查询
   academic.mjs   学术扩展查询
@@ -42,7 +43,7 @@ src/
 docs/
   ARCHITECTURE.md 架构与实施文档（分层契约、改造清单、验收、回滚；含历史记录）
 scripts/
-  guards.mjs     全库回归守卫（608 条，npm run guards）
+  guards.mjs     全库回归守卫（634 条，npm run guards）
   qy-eval.mjs    千舆端到端评测
   import-*.mjs   采集包入库（知识 / 学术 / 地点知识）
   apply-coords.mjs 坐标回填写库

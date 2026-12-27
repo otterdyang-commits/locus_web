@@ -1415,6 +1415,41 @@
   }
   .ch-r{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
 
+  /* 抬头范围切换器：当前回答范围常显可点（2026-12-27）。
+     底部胶囊是同一份状态的另一个入口；这里离回答最近，改完立刻能看到每条的标签跟着记。 */
+  .ch-rng-wrap{position:relative;flex:none;margin-right:4px}
+  .ch-rng{
+    display:inline-flex;align-items:center;gap:4px;height:26px;padding:0 8px 0 6px;
+    border:1px solid var(--line);border-radius:999px;background:var(--surface-2);
+    font-family:inherit;font-size:12px;line-height:1;color:var(--ink-2);
+    font-variant-numeric:tabular-nums;
+    transition:border-color .13s,background .13s,color .13s;
+  }
+  .ch-rng:hover{border-color:var(--ink-4);background:var(--surface);color:var(--ink)}
+  .ch-rng[data-on="1"]{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent-fg);font-weight:600}
+  .ch-rng svg{flex:none}
+  .ch-rng .cf-caret{transition:transform .15s}
+  .ch-rng-wrap.open .ch-rng .cf-caret{transform:rotate(180deg)}
+  .ch-rng-menu{
+    position:absolute;top:calc(100% + 6px);right:0;z-index:40;
+    min-width:148px;padding:5px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:0 14px 30px -16px rgba(27,31,26,.34), var(--shadow-sm);
+    animation:menuIn .14s ease-out;
+  }
+  .ch-rng-menu[hidden]{display:none}
+  .ch-rng-mi{
+    width:100%;display:flex;align-items:center;gap:7px;
+    padding:7px 8px;border:0;border-radius:var(--r-sm);background:none;
+    font-family:inherit;font-size:12.5px;color:var(--ink-2);text-align:left;
+    transition:background .12s,color .12s;
+  }
+  .ch-rng-mi:hover{background:var(--surface-3);color:var(--ink)}
+  .ch-rng-mi[aria-checked="true"]{background:var(--accent-soft);color:var(--accent-fg);font-weight:600}
+  .ch-rng-mi .ck{margin-left:auto;opacity:0;display:inline-flex}
+  .ch-rng-mi[aria-checked="true"] .ck{opacity:1}
+  .ch-rng-note{padding:6px 8px;font-size:11px;line-height:1.55;color:var(--ink-3)}
+
   /* 折叠态摘要条：唯一能告诉用户「上面还有对话」的入口 ----------
      原来这里是工具栏右侧一颗裸 ⌄，夹在「模型 ▾」和「发送 ↑」中间。
      三个问题挨在一起：同排两个向下箭头含义不同；箭头朝下而展开的内容在上方；
@@ -1602,6 +1637,17 @@
   .ch-src .ch-poi-n{display:inline-flex;align-items:center;gap:4px;color:var(--ink-3);font-weight:600}
   .ch-src .ch-poi-n i{width:6px;height:6px;border-radius:50%;background:var(--accent);flex:none}
   .ch-src .ch-src-sep{margin:0 6px;color:var(--ink-4)}
+
+  /* 答案范围标签：每条助手回答下方标出这一轮实际用的范围（2026-12-27）。
+     切换范围后旧回答仍按原范围标着，回看时不会把 5 公里的答案当成 10 公里的。 */
+  .ch-msg-scope{
+    display:flex;width:fit-content;max-width:100%;align-items:center;gap:4px;
+    margin:8px 0 0;padding:2px 7px 2px 6px;
+    border:1px solid var(--line);border-radius:var(--r-sm);
+    background:var(--surface-2);color:var(--ink-3);
+    font-size:11px;line-height:1.55;font-variant-numeric:tabular-nums;
+  }
+  .ch-msg-scope svg{flex:none;color:var(--ink-4)}
 
   /* 千舆异步任务条（等时圈 / 按天客流）：回答下方的进行中状态，完成后变成可点回看的入口 */
   .ch-qj{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0}
@@ -2654,7 +2700,7 @@ body.theme-night .hint{background:rgba(20,30,40,.94)}
       </div>
       <div class="hot-body" id="hotBody">
         <div class="hot-meta" id="hotMeta" hidden>
-          <span class="hot-demo" id="hotDemo" hidden>演示活动日期已平移，请勿据此出行</span>
+          <span class="hot-demo" id="hotStamp" hidden></span>
           <span class="hot-demo" id="hotFoodNote" hidden></span>
         </div>
         <div class="hot-lg" aria-hidden="true">
@@ -6249,7 +6295,8 @@ function readChatStore(key) {
     msgs: o.msgs.filter((m) => m && (m.role === 'user' || m.role === 'assistant') &&
       typeof m.content === 'string' && m.content.length <= CHAT_MAX_CHARS)
       .map((m) => ({ role: m.role, content: m.content,
-        ...(m.role === 'assistant' && m.sources ? { sources: cleanAnswerSources(m.sources) } : {}) })),
+        ...(m.role === 'assistant' && m.sources ? { sources: cleanAnswerSources(m.sources) } : {}),
+        ...(m.role === 'assistant' && cleanAnswerScope(m.scope) ? { scope: cleanAnswerScope(m.scope) } : {}) })),
   };
 }
 
@@ -6271,7 +6318,8 @@ function flushChat() {
     .filter((m) => m && (m.role === 'user' || m.role === 'assistant') && typeof m.content === 'string')
     .slice(-CHAT_MAX_MSGS)
     .map((m) => ({ role: m.role, content: m.content.slice(0, CHAT_MAX_CHARS),
-      ...(m.role === 'assistant' && m.sources ? { sources: cleanAnswerSources(m.sources) } : {}) }));
+      ...(m.role === 'assistant' && m.sources ? { sources: cleanAnswerSources(m.sources) } : {}),
+      ...(m.role === 'assistant' && cleanAnswerScope(m.scope) ? { scope: cleanAnswerScope(m.scope) } : {}) }));
   if (!msgs.length) return;
   LS.set(chat.key, JSON.stringify({ v: 1, ts: Date.now(), msgs }));
   touchChatIndex(chat.key);
@@ -6296,6 +6344,7 @@ function loadChatMessages(d, msgs) {
   if (saved && saved.msgs.length) {
     saved.msgs.forEach((m) => {
       const row = chatMsg(m.role === 'assistant' ? 'ai' : 'me', m.content);
+      if (m.role === 'assistant' && m.scope) paintAnswerScope(row.querySelector('.bd'), m.scope);
       if (m.role === 'assistant' && m.sources) paintAnswerSources(row.querySelector('.bd'), m.sources);
       box.appendChild(row);
     });
@@ -6609,7 +6658,9 @@ const RANGE_STOPS = [
    引用 HOT_RINGS 一律放在函数体内：它在 [HOT] 段才声明，顶层求值会撞 TDZ。 */
 function radarOkRings() {
   const H = state.hot;
-  return H && Array.isArray(H.okRings) ? H.okRings.slice() : [];
+  if (H) return Array.isArray(H.okRings) ? H.okRings.slice() : [];
+  const S = radarSnapActive();
+  return S && Array.isArray(S.okRings) ? S.okRings.slice() : [];
 }
 /* 雷达已扫过的最大档（米）。没开扫 / 全档失败 = 0，此时对话没有可选半径层。 */
 function radarMaxM() {
@@ -6626,7 +6677,8 @@ function radarMaxM() {
    只上报当前所选半径内的条目；圆心必须与对话锚点一致（我的位置 = 雷达圆心），
    对不上就不发，免得把别处扫到的东西塞进这个范围。 */
 function radarForChat() {
-  const H = state.hot;
+  /* 实时扫描在就用实时；刷新后 state.hot 没了，回退到同标签页的雷达快照。 */
+  const H = state.hot || radarSnapActive();
   if (!H || !Array.isArray(H.items)) return null;
   const c = H.center;
   if (!Array.isArray(c) || c.length < 2) return null;
@@ -6680,6 +6732,7 @@ function syncRangeStops() {
   }
   syncRangeSliders();
   paintRangeChips(chat.scopeBar);
+  paintHeadRange();
 }
 
 function radiusLabel(v) {
@@ -6846,6 +6899,97 @@ function syncRangeSliders() {
   });
 }
 
+/* 抬头范围控件（2026-12-27）：常显当前回答范围，点开直接切雷达扫过的档位。
+   状态源只有 chat.range，和底部胶囊/滑块/地图圆圈共用同一个 setRange，
+   不另存一份，避免两处显示各说各话。 */
+function paintHeadRange() {
+  const btn = chat.headRange;
+  if (!btn) return;
+  const r = Math.max(0, Number(chat.range && chat.range.radius) || 0);
+  const stops = RANGE_STOPS.filter((o) => o.v > 0);
+  btn.hidden = !(r > 0 || stops.length > 0);
+  btn.dataset.on = r > 0 ? '1' : '0';
+  const tx = btn.querySelector('.tx');
+  if (tx) tx.textContent = r > 0 ? radiusLabel(r) : '范围';
+  const anchor = filtAreaName() || '当前定位点';
+  btn.title = r > 0
+    ? '本次回答范围：以' + anchor + '为中心、' + radiusLabel(r) + '。点击切换范围'
+    : '选择回答范围（先点雷达扫描解锁档位）';
+  btn.setAttribute('aria-label', btn.title);
+  if (chat.headRangeMenu && !chat.headRangeMenu.hidden) paintHeadRangeMenu();
+}
+
+function paintHeadRangeMenu() {
+  const menu = chat.headRangeMenu;
+  if (!menu) return;
+  const r = Math.max(0, Number(chat.range && chat.range.radius) || 0);
+  const stops = RANGE_STOPS.filter((o) => o.v > 0);
+  menu.innerHTML = '';
+  if (!stops.length) {
+    const p = document.createElement('div');
+    p.className = 'ch-rng-note';
+    p.textContent = '先点雷达扫描，扫到哪档就能选到哪档';
+    menu.appendChild(p);
+    return;
+  }
+  stops.forEach((o) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'ch-rng-mi';
+    b.setAttribute('role', 'menuitemradio');
+    b.setAttribute('aria-checked', o.v === r ? 'true' : 'false');
+    b.textContent = o.label;
+    const ck = document.createElement('span');
+    ck.className = 'ck';
+    ck.innerHTML = svgIcon('<path d="M20 6L9 17l-5-5"/>', 12, 'stroke-width="2.4"');
+    b.appendChild(ck);
+    b.addEventListener('click', (e) => {
+      e.stopPropagation();
+      applyRangeStop(o.v);
+      closeHeadRangeMenu();
+    });
+    menu.appendChild(b);
+  });
+}
+
+function toggleHeadRangeMenu() {
+  const menu = chat.headRangeMenu;
+  if (!menu) return;
+  if (!menu.hidden) { closeHeadRangeMenu(); return; }
+  paintHeadRangeMenu();
+  menu.hidden = false;
+  if (chat.headRangeWrap) chat.headRangeWrap.classList.add('open');
+  if (chat.headRange) chat.headRange.setAttribute('aria-expanded', 'true');
+  if (chat.headRangeOff) document.removeEventListener('click', chat.headRangeOff, true);
+  if (chat.headRangeEsc) document.removeEventListener('keydown', chat.headRangeEsc);
+  chat.headRangeOff = (ev) => {
+    if (chat.headRangeWrap && chat.headRangeWrap.contains(ev.target)) return;
+    closeHeadRangeMenu();
+  };
+  chat.headRangeEsc = (ev) => { if (ev.key === 'Escape') closeHeadRangeMenu(); };
+  document.addEventListener('click', chat.headRangeOff, true);
+  document.addEventListener('keydown', chat.headRangeEsc);
+}
+
+function closeHeadRangeMenu() {
+  const menu = chat.headRangeMenu;
+  if (menu) menu.hidden = true;
+  if (chat.headRangeWrap) chat.headRangeWrap.classList.remove('open');
+  if (chat.headRange) chat.headRange.setAttribute('aria-expanded', 'false');
+  if (chat.headRangeOff) { document.removeEventListener('click', chat.headRangeOff, true); chat.headRangeOff = null; }
+  if (chat.headRangeEsc) { document.removeEventListener('keydown', chat.headRangeEsc); chat.headRangeEsc = null; }
+}
+
+/* 选档：和滑块松手同一套落点（半径走 kind:'auto'、清掉指定区域），只允许雷达扫过的档位。 */
+function applyRangeStop(v) {
+  const val = Number(v) || 0;
+  if (!(val > 0)) return;
+  const d = chat.d || state.curDetail || state.cur;
+  if (!d) { toast('先有定位点，圈才有圆心'); return; }
+  if (chat.range.radius === val) return;
+  setRange({ radius: val, kind: 'auto', zoneId: null });
+}
+
 /* 改范围的唯一入口：胶囊、菜单、信息卡里的那排按钮都走这里。
    一次调用同时管三处——胶囊文案、地图叠层、写进提问的约束。
    只改文案不动图，等于让界面说谎：说好 1 公里，图上什么都没有。 */
@@ -7006,6 +7150,7 @@ function filtAreaName() {
 }
 
 function syncFilt() {
+  paintHeadRange();
   if (!chat.filtTx) return;
   const area = filtAreaName();
   const r = chat.range.radius;
@@ -7383,6 +7528,57 @@ function chatScroll(force) {
   chat.stick = true;
 }
 
+/* 每条助手回答实际使用的范围（2026-12-27）：切换范围后旧回答仍标着它当时的范围，
+   回看时不会把 5 公里档的答案当成 10 公里档的。 */
+function cleanAnswerScope(raw) {
+  if (!raw || typeof raw !== 'object') return null;
+  const r = Math.round(Number(raw.radius) || 0);
+  if (!(r > 0) || r > 50000) return null;
+  return { radius: r, anchor: String(raw.anchor || '').slice(0, 40) };
+}
+/* 范围切换后，旧回答不再随本轮上下文发给模型（2026-12-27）：
+   实测切到 5 公里后，模型会把上一轮 10 公里档的回答整段复述出来（历史里那份 10 条清单在），
+   回答口径就"没跟着切"。范围不一致的 assistant 消息在请求里换成一行作废声明；
+   同一范围的追问原样保留。 */
+function historyForRound() {
+  const r = (chat.range && chat.range.radius) || 0;
+  return (chat.history || []).map((m) => {
+    if (!m || m.role !== 'assistant' || !m.scope) return m;
+    const sr = Number(m.scope.radius) || 0;
+    if (sr === r) return m;
+    const oldLab = sr > 0
+      ? ((RANGE_STOPS.find((o) => o.v === sr) || {}).label || ((sr / 1000) + ' 公里内'))
+      : '原范围';
+    const nowLab = r > 0 ? radiusLabel(r) : '当前范围';
+    return { role: 'assistant', content: '（此前按' + oldLab + '作答的内容已因范围切换作废；下面按' + nowLab + '重新回答。）' };
+  });
+}
+function captureAnswerScope(d) {
+  const r = (chat.range && chat.range.radius) || 0;
+  if (!(r > 0)) return null;
+  const pd = d || chat.d || state.curDetail || state.cur || {};
+  return { radius: Math.round(r), anchor: String(pd.name || pd.zoneName || '').slice(0, 40) };
+}
+function rangeTagText(scope) {
+  const x = cleanAnswerScope(scope);
+  if (!x) return '';
+  const hit = RANGE_STOPS.find((o) => o.v === x.radius);
+  const lab = hit ? hit.label : ((x.radius / 1000) + ' 公里内');
+  return '回答范围 · ' + (x.anchor ? x.anchor + ' · ' : '') + lab;
+}
+function paintAnswerScope(bd, raw) {
+  if (!bd) return;
+  bd.querySelectorAll('.ch-msg-scope').forEach((n) => n.remove());
+  const x = cleanAnswerScope(raw);
+  if (!x) return;
+  const div = document.createElement('div');
+  div.className = 'ch-msg-scope';
+  div.innerHTML = svgIcon('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>', 11, 'stroke-width="2"');
+  div.append(rangeTagText(x));
+  div.title = '这条回答使用的地图范围；切换范围后旧回答仍按当时范围标注';
+  bd.appendChild(div);
+}
+
 /* 回答末尾的来源条。
    三通道作答以后，"这句是库里的还是网上抄的"必须一眼能分——
    分不清的代价不是难看，是用户把网络上的过期信息当成 Locus 的事实。
@@ -7479,7 +7675,8 @@ function paintAnswerSources(bd, raw) {
     + (source.placeModel ? ' 土地公区域摘要已加入本轮上下文。' : '')
     + (localN ? ' 地点资料检索 ' + localN + ' 次。' : '')
     + (source.asOf ? ' 地点资料更新至 ' + source.asOf + '，具体记录时间以正文说明为准。' : '');
-  bd.appendChild(el);
+  const scopeTag = bd.querySelector('.ch-msg-scope');
+  if (scopeTag) bd.insertBefore(el, scopeTag); else bd.appendChild(el);
 }
 
 function chatTyping() {
@@ -7979,7 +8176,30 @@ function buildChatShell(d) {
     collapseChatPanel();
   });
 
-  r.append(fresh, x);
+  /* 回答范围切换器：放在右侧操作区最左，与收起/新对话同一组。 */
+  const rngWrap = document.createElement('div');
+  rngWrap.className = 'ch-rng-wrap';
+  const rngBtn = document.createElement('button');
+  rngBtn.type = 'button';
+  rngBtn.className = 'ch-rng';
+  rngBtn.setAttribute('aria-haspopup', 'menu');
+  rngBtn.setAttribute('aria-expanded', 'false');
+  rngBtn.hidden = true;
+  rngBtn.innerHTML = svgIcon('<circle cx="12" cy="12" r="7"/><circle cx="12" cy="12" r="2.2" fill="currentColor" stroke="none"/>', 12, 'stroke-width="2"')
+    + '<span class="tx"></span>'
+    + svgIcon('<path d="M6 9l6 6 6-6"/>', 10, 'stroke-width="2"');
+  rngBtn.lastElementChild.setAttribute('class', 'cf-caret');
+  const rngMenu = document.createElement('div');
+  rngMenu.className = 'ch-rng-menu';
+  rngMenu.setAttribute('role', 'menu');
+  rngMenu.hidden = true;
+  rngWrap.append(rngBtn, rngMenu);
+  chat.headRange = rngBtn;
+  chat.headRangeMenu = rngMenu;
+  chat.headRangeWrap = rngWrap;
+  rngBtn.addEventListener('click', (e) => { e.stopPropagation(); toggleHeadRangeMenu(); });
+
+  r.append(rngWrap, fresh, x);
   head.append(back, who, r);
 
   /* 地点与范围共用一个入口，可更换地点、查看当前地点或调整回答范围。 */
@@ -8718,6 +8938,20 @@ function locusSystemPrompt(d, q) {
         + '用户问到范围外就明说「这超出了当前 ' + (r > 0 ? radiusLabel(r) : '区域') + ' 范围」，并提示可把范围调大。'
         + '开放题（企业 / 机构 / 品牌 / 常识）不受这个范围限制。');
     }
+    /* 有雷达清单时解除「2-3 条要点 / 160 字」的压缩（2026-12-27）：
+       10 公里档扫到的条目是 5 公里档的数倍，压成三条会让两档回答看起来一样。
+       用 typeof 守卫：守卫脚本会把本函数抽到沙箱里跑（无 radarForChat）。 */
+    const rf = (typeof radarForChat === 'function' && chat && chat.range && chat.range.radius > 0)
+      ? radarForChat() : null;
+    if (rf && rf.items && rf.items.length) {
+      const far = rf.items.filter((x) => x.km > 5).length;
+      lines.push('',
+        '【本轮范围清单】已按当前范围（' + radiusLabel(chat.range.radius) + '）整理好 ' + rf.items.length + ' 条结果，随本轮提问一起附上。',
+        '有这份清单时，上面第 3 条的「2-3 条要点、160 字」不再适用：按距离从近到远把清单里与问题相关的条目都列出来（最多 8 条），每条写明约多少公里；'
+        + '不要只挑最近的 2-3 条，也不要补充清单外的地点。'
+        + (far ? '其中 ' + far + ' 条在 5 公里以外——这是选到这一档才有的，回答里也要列出来，不要省略。' : '')
+        + '开头用一句话点明范围（例如「以' + (filtAreaName() || '你的位置') + '为中心、' + radiusLabel(chat.range.radius) + '…」）。');
+    }
   } else if (kind === 'plain') {
     lines.push(
       '【本轮题型】简单寒暄或应答，不是查资料的问题。',
@@ -9092,6 +9326,8 @@ function paintZoneSelection(on, force) {
 }
 
 async function hydrateScope(bar, d) {
+  /* 锚点变了 / 刷新恢复后重新对齐对话范围档位：实时雷达优先，其次同标签页雷达快照。 */
+  syncRangeStops();
   /* 只有本机 Agent 端点才有作用域语义；云函数透传模式不显示这一条，避免给出假承诺 */
   if (!agentToolsOn() || !agentBaseUrl()) { bar.hidden = true; return; }
   let zone = null;
@@ -9193,7 +9429,7 @@ async function askLocus(text) {
     temperature: 0.3,
     /* 传原始问题给前端 system：开放题不该继续被地点题的紧凑约束压住。
        用 text 而不是 sendText，附件包装的文字不影响题型判定。 */
-    messages: [{ role: 'system', content: locusSystemPrompt(chat.d || state.curDetail || state.cur || {}, text) }].concat(chat.history),
+    messages: [{ role: 'system', content: locusSystemPrompt(chat.d || state.curDetail || state.cur || {}, text) }].concat(historyForRound()),
   };
   /* 作用域由 Host 强制注入工具参数，模型改不了；
      这里只报"用户选中的是哪儿"，不解释、不让模型自己判断 */
@@ -9248,6 +9484,9 @@ async function askLocus(text) {
   const headers = { 'Content-Type': 'application/json' };
   if (AI.key()) headers.Authorization = 'Bearer ' + AI.key();
 
+  /* 本轮回答的范围快照（2026-12-27）：流式结束后标在这条回答下，并随历史存档。 */
+  const answerScope = captureAnswerScope(chat.d || state.curDetail || state.cur || {});
+
   let acc = '';
   let bd = null;
   /* 回答图层：服务端在 [DONE] 之前塞一帧 {"locus_map":{id,...}}，只放元信息。
@@ -9295,6 +9534,12 @@ async function askLocus(text) {
     const hitScope = res.headers.get('X-Locus-Scope') || '';
     if (hitScope) {
       document.documentElement.dataset.locusScope = hitScope;
+      /* 以服务端实际执行的半径为准：两端口径若漂了，标签跟着真实值走 */
+      const mr = /radius:(\d+)/.exec(hitScope);
+      if (answerScope && mr) {
+        const sr = Math.round(Number(mr[1]) || 0);
+        if (sr > 0 && sr <= 50000) answerScope.radius = sr;
+      }
       const want = (chat.range && chat.range.radius > 0)
         ? ((chat.scopeId && chat.scopeId !== 'z_outside' ? 'zone' : 'point') + '+radius:' + chat.range.radius)
         : ((chat.scopeId && chat.scopeId !== 'z_outside') ? 'zone:0'
@@ -9350,9 +9595,10 @@ async function askLocus(text) {
          什么都没查的闲聊不需要"来源"——那反而像在给一句"你好"找背书。 */
       /* 回答完成这一刻把范围 POI 总量一起记进来源元信息，存档恢复后前缀不丢 */
       sourceMeta.poiCount = currentAoiPoiTotal();
+      paintAnswerScope(bd, answerScope);
       paintAnswerSources(bd, sourceMeta);
       if (qyTrace && qyTrace.some((x) => x && x.j)) attachQyJobs(bd, qyTrace);
-      chat.history.push({ role: 'assistant', content: fin.text, sources: sourceMeta });
+      chat.history.push({ role: 'assistant', content: fin.text, sources: sourceMeta, ...(answerScope ? { scope: answerScope } : {}) });
       flushChat();
       if (mapMeta) loadAgentLayer(mapMeta);
     }
@@ -10267,7 +10513,70 @@ const HOT_PHASE = { now: '正在发生', today: '今天将发生', future: '未�
 const hotFmtHM = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', hour: '2-digit', minute: '2-digit', hour12: false });
 const hotFmtMD = new Intl.DateTimeFormat('zh-CN', { timeZone: 'Asia/Shanghai', month: 'numeric', day: 'numeric' });
 const hotDayKey = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Shanghai', year: 'numeric', month: '2-digit', day: '2-digit' });
+const RADAR_SNAP_KEY = 'locus.radar.snap.v1';
+const RADAR_CACHE_KEY = 'locus.radar.cache.v1';
+const RADAR_SNAP_TTL = 6 * 3600 * 1000;
+const RADAR_CACHE_TTL = 10 * 60 * 1000;
+/* 雷达快照 + 档位缓存（2026-12-27）。
+   快照：这一轮扫完的结果（圆心、已扫档位、条目）。刷新后对话不该失忆——实时 state.hot 没了，
+   但同标签页里上次扫到的清单还在；radarForChat / syncRangeStops 优先用实时，没有再用快照。
+   快照必须与当前对话锚点一致（≤300 m）才生效，换了地点不拿旧地方的清单冒充。
+   缓存：同中心同档 10 分钟内查过就直接复用（重扫、刷新后不再重复打 /agent/hotscan 与高德 POI）。 */
+function radarCacheKey(c) { return Math.round(Number(c[0]) * 1e4) / 1e4 + ',' + Math.round(Number(c[1]) * 1e4) / 1e4; }
+function radarSnapLoad() {
+  try {
+    const raw = sessionStorage.getItem(RADAR_SNAP_KEY);
+    if (!raw) return null;
+    const s = JSON.parse(raw);
+    if (!s || s.v !== 1 || !Array.isArray(s.items) || !Array.isArray(s.okRings) || !Array.isArray(s.center)) return null;
+    if (!(Date.now() - Number(s.scannedAt) < RADAR_SNAP_TTL)) return null;
+    return s;
+  } catch (e) { return null; }
+}
+function radarSnapSave(H) {
+  if (!H || !H.done || !Array.isArray(H.center)) return;
+  try {
+    state.radarSnap = {
+      v: 1, center: H.center.slice(0, 2), okRings: H.okRings.slice(), scannedAt: Date.now(),
+      items: H.items.map((it) => ({
+        title: it.title, kind: it.kind, phase: it.phase, km: it.km, place: it.place,
+        lng: it.lng, lat: it.lat, heat: it.heat, rating: it.rating, cost: it.cost, source: it.source,
+        at: it.at,
+      })),
+    };
+    sessionStorage.setItem(RADAR_SNAP_KEY, JSON.stringify(state.radarSnap));
+  } catch (e) {}
+}
+function radarAnchorLL() {
+  const pd = chat.d || state.curDetail || state.cur;
+  const ll = pd && (pd.location || pd.ll);
+  return Array.isArray(ll) && ll.length >= 2 ? [Number(ll[0]), Number(ll[1])] : null;
+}
+function radarSnapActive() {
+  const s = state.radarSnap;
+  if (!s || !Array.isArray(s.items) || !Array.isArray(s.center)) return null;
+  const a = radarAnchorLL();
+  if (!a || !Number.isFinite(a[0]) || !Number.isFinite(a[1])) return null;
+  const d = hotDistM([Number(s.center[0]), Number(s.center[1])], a);
+  return Number.isFinite(d) && d <= 300 ? s : null;
+}
+function radarCacheAll() {
+  try { const raw = sessionStorage.getItem(RADAR_CACHE_KEY); const o = raw ? JSON.parse(raw) : null; return o && typeof o === 'object' ? o : {}; } catch (e) { return {}; }
+}
+function radarCacheGet(center, ring) {
+  const hit = radarCacheAll()[radarCacheKey(center) + '|' + ring];
+  if (!hit || !Array.isArray(hit.items) || !(Date.now() - Number(hit.t) < RADAR_CACHE_TTL)) return null;
+  return hit;
+}
+function radarCacheSet(center, ring, items, foodStatus) {
+  try {
+    const all = radarCacheAll();
+    all[radarCacheKey(center) + '|' + ring] = { t: Date.now(), items, foodStatus: foodStatus || '' };
+    sessionStorage.setItem(RADAR_CACHE_KEY, JSON.stringify(all));
+  } catch (e) {}
+}
 state.hot = null;
+state.radarSnap = radarSnapLoad();
 /* 页面加载时就把档位收成「未扫」态，避免滑块先显示旧 6 档再跳一下。
    这里 HOT_RINGS 已声明，调同步函数不会撞 TDZ。 */
 syncRangeStops();
@@ -10278,6 +10587,17 @@ function hotWhen(it) {
   if (!Number.isFinite(t)) return '';
   const sameDay = hotDayKey.format(t) === hotDayKey.format(Date.now());
   return (sameDay ? '' : hotFmtMD.format(t) + ' ') + hotFmtHM.format(t);
+}
+/* 扫描时效（2026-12-27）：清单与弹窗要能看出数据是什么时候取的。
+   雷达缓存 10 分钟、快照 6 小时内都会把旧结果拿出来用，不标时间等于假装刚扫完。 */
+function hotStampText(H) {
+  if (!H || !Array.isArray(H.items) || !H.items.length) return '';
+  let t = 0;
+  for (const it of H.items) { const a = Number(it && it.at) || 0; if (a > t) t = a; }
+  if (!t) return '';
+  const mins = Math.max(0, Math.round((Date.now() - t) / 60000));
+  const ago = mins >= 60 ? (Math.round(mins / 6) / 10) + ' 小时' : mins + ' 分钟';
+  return '扫描于 ' + hotFmtHM.format(t) + (mins >= 1 ? '（' + ago + '前）' : '');
 }
 function hotStateText(it) {
   /* 美食是长期存在的店，不是"正在发生"的事件；状态位写它自己的名字。 */
@@ -10468,10 +10788,12 @@ function hotPaintRings(H) {
   /* 不再渲染分档环块（用户 12-24 要求去掉）；扫描进度只留地图雷达与清单，这里只同步头部状态 */
   const sum = document.getElementById('hotSum');
   if (sum) sum.textContent = H.items.length ? ('共 ' + H.items.length + ' 条') : '';
-  document.getElementById('hotDemo').hidden = !H.demo;
+  const st = document.getElementById('hotStamp');
+  const stTxt = hotStampText(H);
+  if (st) { st.hidden = !stTxt; st.textContent = stTxt; }
   const fn = document.getElementById('hotFoodNote');
   if (fn) {
-    const txt = H.foodStatus === 'ok' ? '含附近美食（高德餐饮 POI）'
+    const txt = H.foodStatus === 'ok' ? '含附近美食（高德餐饮 POI · 按评分排）'
       : H.foodStatus === 'no_key' ? '美食热点需先连接地图 Key'
       : H.foodStatus === 'error' ? '美食热点这次没取到'
       : (H.foodStatus === 'empty' ? '这几圈没有餐饮 POI' : '');
@@ -10479,7 +10801,7 @@ function hotPaintRings(H) {
     fn.textContent = txt;
   }
   const meta = document.getElementById('hotMeta');
-  if (meta) meta.hidden = !H.demo && (!fn || fn.hidden);
+  if (meta) meta.hidden = (!fn || fn.hidden) && (!st || st.hidden);
   const pb = document.getElementById('hotPause');
   if (pb) pb.textContent = H.done ? '重扫' : (H.paused ? '继续' : '暂停');
   const mini = document.getElementById('hotRadar');
@@ -10496,7 +10818,11 @@ function hotTipHtml(it) {
     + '<span class="tag">' + hotKindName(it) + '</span></div>'
     + '<h4>' + (it.demo ? '【演示】' : '') + escapeHtml(it.title) + '</h4>'
     + '<p>' + (when ? when + '<br>' : '') + escapeHtml(it.place || '') + ' · 约 ' + it.km + ' km</p>'
+    + (it.kind === 'food' && (Number(it.rating) > 0 || Number(it.cost) > 0)
+      ? '<p>' + [Number(it.rating) > 0 ? '评分 ' + Number(it.rating).toFixed(1) : '', Number(it.cost) > 0 ? '人均 ¥' + Math.round(Number(it.cost)) : ''].filter(Boolean).join(' · ') + '</p>'
+      : '')
     + '<span class="src">' + (it.source && it.source.name ? '来源：' + escapeHtml(it.source.name) + (it.source.date ? ' · ' + escapeHtml(it.source.date) : '') : '')
+    + (it.at ? ' · 取于 ' + hotFmtHM.format(it.at) : '')
     + '</span></div>';
 }
 const HOT_ORDER = ['now', 'today', 'future', 'past'];
@@ -10546,7 +10872,9 @@ function hotRowHtml(it, idx, num) {
     + '<span class="hk-meta">'
     + '<i class="hk-st">' + hotStateText(it) + '</i>'
     + '<i class="hk-kd' + (it.kind === 'fresh' ? ' fresh' : (it.kind === 'food' ? ' food' : '')) + '"><span class="hk-shape"></span>' + hotKindName(it) + '</i>'
-    + (when ? '<i>' + when + '</i>' : '') + '<i>' + it.km + ' km</i><i>' + escapeHtml(it.place || '') + '</i>'
+    + (when ? '<i>' + when + '</i>' : '')
+    + (it.kind === 'food' && Number(it.rating) > 0 ? '<i>' + Number(it.rating).toFixed(1) + ' 分</i>' : '')
+    + '<i>' + it.km + ' km</i><i>' + escapeHtml(it.place || '') + '</i>'
     + '</span></span></button>';
 }
 function hotRenderList(H) {
@@ -10679,47 +11007,73 @@ function hotDistM(a, b) {
   const h = Math.sin(dLat / 2) ** 2 + Math.cos(a[1] * t) * Math.cos(b[1] * t) * Math.sin(dLng / 2) ** 2;
   return 2 * R * Math.asin(Math.sqrt(h));
 }
+/* 附近美食热点（2026-12-27 评分排序 + 翻页取样）。
+   数据源不变：页面已经为地图加载的高德 Web端(JS API) Key + AMap.PlaceSearch 周边检索（真实餐饮 POI）。
+   改了两个毛病：
+   ① 原实现 extensions:'base' 只有店名地址，按距离取最近几家，「热点」其实是「最近的店」；
+      现在 extensions:'all' 取 biz_ext 的评分 / 人均价，本环内按「评分高 → 离得近」排。
+   ② searchNearBy 按距离排序，第 1 页 25 条基本全落在圆心附近，外环（3/5/10 km）被内环挤空；
+      现在本环不足 6 条就接着翻页（最多 3 页、结果见底就停），把外环的店捞出来。
+   仍然不编：没有评分字段就排在后面、不补假数；不写营业状态、排队、评价数。 */
 function hotFoodScan(center, ring, prevRing) {
   return new Promise((resolve) => {
     if (!state.map || typeof AMap === 'undefined' || typeof AMap.PlaceSearch !== 'function') {
       resolve({ items: [], status: 'no_key' }); return;
     }
+    const lo = prevRing * 1000, hi = ring * 1000;
+    const LIMIT = 6, MAX_PAGES = 3;
     let done = false;
-    const finish = (out) => { if (!done) { done = true; resolve(out); } };
-    const timer = setTimeout(() => finish({ items: [], status: 'error' }), 4200);
-    try {
-      const ps = new AMap.PlaceSearch({ type: '餐饮服务', pageSize: 25, pageIndex: 1, extensions: 'base' });
-      ps.searchNearBy('', center, Math.min(50000, ring * 1000), (status, result) => {
-        clearTimeout(timer);
-        const pois = result && result.poiList && Array.isArray(result.poiList.pois) ? result.poiList.pois : null;
-        if (status !== 'complete' || !pois) { finish({ items: [], status: 'error' }); return; }
-        const lo = prevRing * 1000, hi = ring * 1000, items = [];
-        for (const poi of pois) {
-          const loc = poi.location;
-          if (!loc) continue;
-          const lng = typeof loc.getLng === 'function' ? loc.getLng() : Number(String(loc).split(',')[0]);
-          const lat = typeof loc.getLat === 'function' ? loc.getLat() : Number(String(loc).split(',')[1]);
-          if (!Number.isFinite(lng) || !Number.isFinite(lat)) continue;
-          const dm = Number(poi.distance);
-          const d = Number.isFinite(dm) && dm > 0 ? dm : hotDistM(center, [lng, lat]);
-          if (!(d > lo && d <= hi)) continue;
-          items.push({
-            id: 'food_' + (poi.id || lng.toFixed(5) + '_' + lat.toFixed(5)),
-            title: poi.name || '餐饮', kind: 'food', phase: 'now',
-            hot: false, heat: 0, startAt: null, endAt: null,
-            place: poi.address || poi.cityname || '',
-            lng, lat, km: Math.round(d / 100) / 10, ringKm: ring,
-            source: { name: '高德地图 POI', date: hotDayKey.format(Date.now()) },
-            demo: false,
-          });
-        }
-        items.sort((a, b) => a.km - b.km);
-        finish({ items: items.slice(0, 6), status: items.length ? 'ok' : 'empty' });
-      });
-    } catch (e) { clearTimeout(timer); finish({ items: [], status: 'error' }); }
+    const seen = new Map();
+    const finish = (status) => {
+      if (done) return; done = true;
+      const items = [...seen.values()].sort((a, b) => {
+        const ra = Number(a.rating) || 0, rb = Number(b.rating) || 0;
+        if (rb !== ra) return rb - ra;
+        return a.km - b.km;
+      }).slice(0, LIMIT);
+      resolve({ items, status: items.length ? 'ok' : (status || 'empty') });
+    };
+    const timer = setTimeout(() => finish('error'), 5200);
+    const step = (page) => {
+      try {
+        const ps = new AMap.PlaceSearch({ type: '餐饮服务', pageSize: 25, pageIndex: page, extensions: 'all' });
+        ps.searchNearBy('', center, hi, (status, result) => {
+          if (done) return;
+          const pois = result && result.poiList && Array.isArray(result.poiList.pois) ? result.poiList.pois : null;
+          if (status !== 'complete' || !pois) { clearTimeout(timer); finish(seen.size ? 'ok' : 'error'); return; }
+          for (const poi of pois) {
+            const loc = poi.location;
+            if (!loc) continue;
+            const lng = typeof loc.getLng === 'function' ? loc.getLng() : Number(String(loc).split(',')[0]);
+            const lat = typeof loc.getLat === 'function' ? loc.getLat() : Number(String(loc).split(',')[1]);
+            if (!Number.isFinite(lng) || !Number.isFinite(lat)) continue;
+            const dm = Number(poi.distance);
+            const d = Number.isFinite(dm) && dm > 0 ? dm : hotDistM(center, [lng, lat]);
+            if (!(d > lo && d <= hi)) continue;
+            const id = 'food_' + (poi.id || lng.toFixed(5) + '_' + lat.toFixed(5));
+            if (seen.has(id)) continue;
+            const biz = poi.biz_ext || {};
+            const rating = Number(biz.rating), cost = Number(biz.cost);
+            seen.set(id, {
+              id, title: poi.name || '餐饮', kind: 'food', phase: 'now',
+              hot: false, heat: 0, startAt: null, endAt: null,
+              place: poi.address || poi.cityname || '',
+              lng, lat, km: Math.round(d / 100) / 10, ringKm: ring,
+              rating: Number.isFinite(rating) && rating > 0 ? Math.round(rating * 10) / 10 : 0,
+              cost: Number.isFinite(cost) && cost > 0 ? Math.round(cost) : 0,
+              source: { name: '高德地图 POI', date: hotDayKey.format(Date.now()) },
+              at: Date.now(),
+              demo: false,
+            });
+          }
+          if (seen.size >= LIMIT || pois.length < 25 || page >= MAX_PAGES) { clearTimeout(timer); finish('ok'); return; }
+          step(page + 1);
+        });
+      } catch (e) { clearTimeout(timer); finish(seen.size ? 'ok' : 'error'); }
+    };
+    step(1);
   });
 }
-
 function hotStart(ll) {
   if (!Array.isArray(ll) || !Number.isFinite(ll[0]) || !Number.isFinite(ll[1])) return;
   /* 重扫时先把上一轮清单留作快照（置灰不可点），第一条新结果落地或扫完即替换 */
@@ -10752,30 +11106,51 @@ function hotStart(ll) {
       await hotGate(H);
       if (state.hot !== H) return;
       const ring = HOT_RINGS[i];
-      /* 美食与事件并行取，不拉长雷达节奏（扇形本来就要转够 1.2s）。 */
-      const foodP = hotFoodScan(ll, ring, HOT_RINGS[i - 1] || 0);
       const t0 = Date.now();
       H.idx = i;
       hotPaintRings(H);
       hotRingFocus(H);
       hotSweepOn(H, ring);
+      /* 同中心同档 10 分钟内查过 → 直接用缓存，不再打接口、不再扣高德配额。 */
+      const cached = radarCacheGet(ll, ring);
       let items = [];
       let bad = false;
-      try {
-        const u = base + '/agent/hotscan?lng=' + encodeURIComponent(ll[0]) + '&lat=' + encodeURIComponent(ll[1]) + '&ring=' + ring;
-        const r = await fetch(u);
-        if (!r.ok) throw new Error('http ' + r.status);
-        const j = await r.json();
-        if (Array.isArray(j.items)) items = j.items;
-        if (j.demo) H.demo = true;
-        hotPaintRings(H);
-      } catch (err) { bad = true; H.fails++; }
-      const food = await foodP;
-      if (state.hot !== H) return;
-      if (Array.isArray(food.items)) items = items.concat(food.items);
-      /* 只要有一档取到真实餐饮 POI，整轮就标 ok，不被后面空档覆盖成 empty。 */
-      if (food.items && food.items.length) H.foodStatus = 'ok';
-      else if (H.foodStatus !== 'ok') H.foodStatus = food.status || 'error';
+      if (cached) {
+        items = cached.items.map((x) => Object.assign({}, x));
+        if (cached.foodStatus) H.foodStatus = cached.foodStatus;
+        else if (items.some((x) => x.kind === 'food')) H.foodStatus = 'ok';
+      } else {
+        /* 美食与事件并行取，不拉长雷达节奏（扇形本来就要转够 1.2s）。 */
+        const foodP = hotFoodScan(ll, ring, HOT_RINGS[i - 1] || 0);
+        /* 接口偶发失败退避 600ms 再试一次，两次都失败才记 bad。 */
+        for (let attempt = 0; attempt < 2; attempt++) {
+          try {
+            const u = base + '/agent/hotscan?lng=' + encodeURIComponent(ll[0]) + '&lat=' + encodeURIComponent(ll[1]) + '&ring=' + ring;
+            const r = await fetch(u);
+            if (!r.ok) throw new Error('http ' + r.status);
+            const j = await r.json();
+            if (Array.isArray(j.items)) items = j.items;
+            if (j.demo) H.demo = true;
+            bad = false;
+            break;
+          } catch (err) {
+            bad = true;
+            if (attempt === 0) await hotSleep(600);
+          }
+        }
+        if (state.hot !== H) return;
+        if (bad) H.fails++;
+        const food = await foodP;
+        if (state.hot !== H) return;
+        if (Array.isArray(food.items)) items = items.concat(food.items);
+        /* 只要有一档取到真实餐饮 POI，整轮就标 ok，不被后面空档覆盖成 empty。 */
+        if (food.items && food.items.length) H.foodStatus = 'ok';
+        else if (H.foodStatus !== 'ok') H.foodStatus = food.status || 'error';
+        if (!bad) radarCacheSet(ll, ring, items, H.foodStatus);
+      }
+      /* 取数时间落到每条上（缓存命中的沿用原取数时刻），清单与弹窗据此标「扫描于」 */
+      const gotAt = cached ? (Number(cached.t) || Date.now()) : Date.now();
+      for (const it of items) { if (!Number(it.at)) it.at = gotAt; }
       hotPaintRings(H);
       if (state.hot !== H) return;
       /* 雷达扫过这一档：扇形至少转够 ~1.2s 再落点，节奏来自扫描本身而不是空等 */
@@ -10799,6 +11174,7 @@ function hotStart(ll) {
     }
     H.done = true;
     H.idx = HOT_RINGS.length;
+    radarSnapSave(H);
     hotSweepOff(H);
     hotPaintRings(H);
     hotRingFocus(H);

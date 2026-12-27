@@ -86,7 +86,8 @@ AMAP_WEB_KEY=你的Web服务Key node tools/llm-proxy.mjs
 | 来源 | 默认 | 说明 |
 |---|---|---|
 | 无 `Origin` | ✅ | curl、脚本、桌面端；浏览器跨源 fetch 一定会带 Origin |
-| `localhost` / `127.0.0.1` / `::1` | ✅ | `./serve.sh` 或 `bash tools/up.sh` 起的 8080 |
+| `localhost` / `127.0.0.1` / `::1` 且端口在 **4173 / 8080 / 8710** | ✅ | 只放行本项目页面的端口；本机其它端口的页面不算自己人 |
+| 本机回环的其它端口（如 `:9999`） | ❌ 403 | 2026-12-27 起按端口收紧；要放行用 `LOCUS_ALLOW_PORTS` |
 | `null`（`file://` / sandbox iframe） | ❌ 403 | **默认拒绝**：任何网页都能用 `<iframe sandbox>` 或 `data:` 造出 null Origin |
 | `192.168.x` / `10.x` / `172.16-31.x` | ❌ 403 | **默认拒绝**：同一 WiFi 里任何设备上的网页都算这个来源 |
 | 公网域名 | ❌ 403 | 返回 `{"error":"origin_denied"}` |
@@ -96,9 +97,10 @@ AMAP_WEB_KEY=你的Web服务Key node tools/llm-proxy.mjs
 ```bash
 LOCUS_ALLOW_FILE_ORIGIN=1 node tools/llm-proxy.mjs   # 允许 file:// 直开 index.html
 LOCUS_ALLOW_LAN=1 node tools/llm-proxy.mjs           # 允许手机同 WiFi 调试
+LOCUS_ALLOW_PORTS=4173,3000,5173 node tools/llm-proxy.mjs   # 本机放行端口白名单（默认 4173,8080,8710）
 ```
 
-两个开关互不影响，启动横幅会打印当前策略（例如 `来源策略：默认仅本机 + 无 Origin 脚本 + 局域网`）。
+三个开关互不影响，启动横幅会打印当前策略与放行端口（例如 `来源策略：默认仅本机 + 无 Origin 脚本（本机端口 4173/8080/8710）`）。
 被拒的来源**连 `Access-Control-Allow-Origin` 头都拿不到**，浏览器直接把响应拦在门外；
 放行来源回显具体 Origin 并带 `Vary: Origin`。
 

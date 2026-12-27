@@ -540,6 +540,20 @@ export function questionRadius(question) {
   return Math.round(Number(value) * (/公里|千米|km/i.test(unit) ? 1000 : 1));
 }
 
+/* 「公开背景类」开放题：企业/机构/品牌/人物/政策/常识等，不受半径与片区边界限制。
+   与前端 LOCUS_OPEN_WORDS / LOCUS_PLACE_WORDS 同向：地点词优先——只要句子里
+   有「附近 / 展览 / 咖啡 / 公里 / 开放时间」这类地点线索，就算范围题。
+   用途只有一个：带半径的提问里，只有这类题还允许挂 search_web（见 webScoped）。
+   以前带半径时也挂着 search_web，联网结果不认这个圆，会把圈外的店和活动带进回答。 */
+const OPEN_BG_WORDS = /企业|集团|公司|机构|品牌|创始|董事长|总裁|成立|上市|主营|业务|产品|文化|理念|宗旨|使命|愿景|价值观|宏愿|官网|官方网站|官方|是什么|什么是|为什么|来历|历史|背景|政策|是谁|介绍|简介|如何理解|常识|科普/;
+const PLACE_ASK_WORDS = /附近|周边|周围|这一带|范围内|公里|米内|半径|圈内|店铺|门店|咖啡|餐厅|超市|酒店|业态|人流|客流|热度|营业|开门|关门|几点|开放时间|活动|讲座|展览|怎么走|怎么去|路线|地铁|公交|步行|驾车|停车|地址|在哪|门牌|多少家|有几家|密度|排队|价格|人气|放大|缩小|定位|图层|卫星|路况|主题|第\s*\d+\s*个|结果|坐标/;
+export function isOpenBackgroundAsk(question) {
+  const q = String(question ?? "").trim();
+  if (q.length < 2 || SMALL_TALK.test(q)) return false;
+  if (PLACE_ASK_WORDS.test(q)) return false;
+  return OPEN_BG_WORDS.test(q);
+}
+
 function route(question) {
   const q = String(question ?? "");
   const hitActivity = ACTIVITY_WORDS.filter((w) => q.includes(w));
@@ -874,10 +888,16 @@ function todayInShanghai() {
    模型仍会按"选中的那个区域"作答，于是"玉泉校区 + 3 公里"实际上退化成"只看玉泉校区"。
    所以半径必须进 scopeBlock，并且把"圆"和"区域轮廓"明确区分开——
    区域是行政/校园边界，圆是以锚点为心的范围层，二者的答法不一样。 */
-function systemPrompt({ scopeId = null, scopeLabel = null, radiusM = null } = {}) {
+function systemPrompt({ scopeId = null, scopeLabel = null, radiusM = null, openBg = false } = {}) {
   const { date, weekday } = todayInShanghai();
   const rTxt = radiusM ? radiusM + " 米" : "";
   const anchor = scopeLabel ?? "当前地点";
+  /* 范围题的联网闸（与 runAgent 里的 webScoped 同一口径）：
+     带半径时 search_web 不再注入，提示词也必须说实话，不然模型会以为自己能联网，
+     编一个「我查了网上」或者干脆说「联网结果里圈内没有」。公开背景类开放题例外。 */
+  const hardLine = openBg
+    ? "- 这是硬边界：地点类问题工具只按这个圆执行，圆外的点位一律不答、不列进推荐；本轮问的是公开背景类问题，可联网查官方来源。"
+    : "- 这是硬边界：范围工具只按这个圆执行，本轮不开放联网检索；圆外的点位一律不答、不列进推荐。";
   /* z_outside 是「判定落点」而不是「可选范围」：它表示用户点的位置不在库内。
      以前它和普通作用域共用下面那段提示词（"只回答这个范围内…范围外直接说不在范围内"），
      结果模型把"库里没有"答成"我答不了"，还让用户自己回地图去搜——
@@ -889,9 +909,9 @@ function systemPrompt({ scopeId = null, scopeLabel = null, radiusM = null } = {}
 你服务的范围 = 以「${anchor}」为中心、半径 ${rTxt} 的圆（图上已把这个圆画出来了）。
 - 圆内的店铺、业态、人流、活动可以直接答。
 - 圆外的问题不在范围内：明说"这超出了当前 ${rTxt} 半径"，不要拿范围外的信息凑答案。
-- 这是硬边界：工具与检索都只会给这个圆内的东西，圆外的点位一律不答、不列进推荐。
+${hardLine}
   用户明确要圆外的信息时，回一句"这超出了当前 ${rTxt} 范围"并说明可以把范围层调大（上限是雷达扫描过的档位），不要偷偷放宽。
-- 涉及时效的事（店名、营业时间、当日活动、店铺数量），先调 qy_nearby / qy_heat 或 search_web 取真实数据，再回答。
+- 涉及时效的事（店名、营业时间、当日活动、店铺数量），先调 qy_nearby / qy_heat 取真实数据，再回答。
 - 企业、机构、品牌、常识类问题不受这个半径限制，按公开信息回答：先联网查官方来源，查不到可给稳妥的通用回答并说明不确定的部分，尽量给出官网等官方链接。
 - 凡是数量、密度、业态结构的回答，必须写明口径「以${anchor}为中心、${rTxt}内」；
   千舆因范围过宽而自动缩小半径时，写实际用的半径，不要写用户问的那个。
@@ -913,7 +933,9 @@ function systemPrompt({ scopeId = null, scopeLabel = null, radiusM = null } = {}
 - 只答这个圆内的地点与活动。落在圆外的，哪怕还属于「${anchor}」或同一个区，也一律不答。
 - 数量 / 业态 / 人流类问题，统计口径就是这个圆，回答必须写明「以${anchor}为中心、${rTxt}内」。
 - 用户明确要圆外的信息时：回一句"这超出了当前 ${rTxt} 范围"，并告诉他可以把范围层调大（如 5 公里）或关掉。
-- 这是硬边界，不是偏好：工具与检索都按这个圆执行，圆外的一律不答、不列进清单、不拿来凑答案；可调的档位上限就是雷达已经扫过的范围。
+${openBg
+  ? "- 这是硬边界，不是偏好：地点类问题工具只按这个圆执行，圆外的一律不答、不列进清单、不拿来凑答案；本轮问的是公开背景类问题，可联网查官方来源。"
+  : "- 这是硬边界，不是偏好：范围工具只按这个圆执行，本轮不开放联网检索；圆外的一律不答、不列进清单、不拿来凑答案；可调的档位上限就是雷达已经扫过的范围。"}
 - 工具调用会被自动限定在该范围，你不需要也不应该自己填 scope 参数。
 
 例外——工具结果里带 related_elsewhere 时：可以用一句话如实告知"范围内没有，但范围外还有 X"，
@@ -1012,22 +1034,31 @@ function parseRadar(raw, radiusCapM) {
 function radarRules({ radiusM, items, total }) {
   const label = radiusM >= 1000 ? (radiusM / 1000) + " 公里" : radiusM + " 米";
   const kindName = { food: "美食", fresh: "新鲜事", event: "活动/热点" };
-  const rows = items.map((it, i) =>
+  /* 清单按距离从近到远排（2026-12-27）：模型按序念就能自然覆盖远的一档，
+     不用自己在 10 公里档里重新排一遍，也避免把 5–10 公里的条目挤掉。 */
+  const sorted = items.slice().sort((a, b) => (Number(a.km) || 0) - (Number(b.km) || 0));
+  const rows = sorted.map((it, i) =>
     (i + 1) + ". [" + kindName[it.kind] + "] " + it.title +
     (it.place ? "（" + it.place + "）" : "") + " · 约 " + it.km + " 公里"
   );
   const more = total > rows.length ? "，另有 " + (total - rows.length) + " 条更远的未列出" : "";
+  const far = sorted.filter((it) => Number(it.km) > 5).length;
   return "\n\n【雷达扫描结果 · 必须优先使用】" +
     "本机热点雷达已经在以当前位置为中心、当前所选范围（" + label + "）内扫过一遍。" +
     (rows.length
       ? "当前范围内扫到 " + rows.length + " 条" + more + "：\n" + rows.join("\n")
       : "当前范围内没有扫到条目。") +
     "\n使用规则：" +
-    "\n1. 用户问「附近有什么好玩的 / 好吃的 / 周边有什么」这类问题时，直接从上面清单里挑相关的答——这些就是已经查到的结果；" +
+    "\n1. 用户问「附近有什么好玩的 / 好吃的 / 周边有什么 / 今天有什么活动」这类问题时，直接从上面清单里按距离从近到远挑相关的答——这些就是已经查到的结果；" +
     "不要再说「取不到店名」「查不到具体点位」「没法查周边」。清单为空时才如实说这一档没扫到。" +
-    "\n2. 只能引用清单里出现的名称与地址，清单没有的店不要编、不要用常识补，也不要把范围外的地方列进来。" +
-    "\n3. 标「美食」的只有店名、地址、距离，不含营业时间、排队、热度、评分——问到这些就说没有实时数据，不要编。" +
-    "\n4. 正文不提「雷达」「清单」「扫描结果」这些后台词，直接自然地讲地点。";
+    "\n2. 相关条目要列出来，不要只挑最近的两三条：8 条以内就全列，超过 8 条时至少列前 8 条并说明范围内总共有几条；每条带上距离（约 X 公里）。" +
+    (far > 0
+      ? "当前范围超过 5 公里，清单里 5 公里以外的条目是扩大范围后才有的，回答里也要列出来，不要省略或用「还有别的」一笔带过。"
+      : "") +
+    "\n3. 回答开头用一句话点明本次范围（例如「以你的位置为中心、" + label + "内…」），让用户看得清这是按多大范围答的。" +
+    "\n4. 只能引用清单里出现的名称与地址，清单没有的店不要编、不要用常识补，也不要把范围外的地方列进来。" +
+    "\n5. 标「美食」的只有店名、地址、距离，不含营业时间、排队、热度、评分——问到这些就说没有实时数据，不要编。" +
+    "\n6. 正文不提「雷达」「清单」「扫描结果」这些后台词，直接自然地讲地点。";
 }
 
 function log(...args) {
@@ -1715,6 +1746,14 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
       res.setHeader("X-Locus-Radar", String(radar.items.length));
       log("radar items=" + radar.items.length + "/" + radar.total + " radius=" + radar.radiusM);
     }
+    /* 出口校验（范围硬边界的最后一道闸）：
+       带半径的范围题只认本地范围工具（千舆按圆裁剪）与雷达清单，不再挂 search_web——
+       联网结果不认这个圆，会把圈外的店、活动、名额带进回答（还会被拼成「附近」推荐）。
+       例外只有「公开背景类开放题」（企业/机构/品牌/人物/政策/常识），它们本来就不受半径限制。 */
+    const ranged = Number(radiusM) > 0;
+    const openBg = isOpenBackgroundAsk(question);
+    const webScoped = webOn && (!ranged || openBg);
+    log("scope web lock. ranged=" + ranged + " openBg=" + openBg + " webScoped=" + webScoped);
     /* 服务范围的机器可读形态，随响应头回给前端与调试：
        point=只有锚点 / zone=区域轮廓 / point+radius 与 zone+radius=叠加了范围层。
        前端据此渲染"当前服务范围"条，不用自己再拼一套语义。 */
@@ -1742,17 +1781,17 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
     const anchorLabel = (activeScope === "z_outside" && placeCtx?.name)
       ? String(placeCtx.name)
       : (scopeLabel ?? "当前地点");
-    let basePrompt = systemPrompt({ scopeId: activeScope, scopeLabel: anchorLabel, radiusM });
+    let basePrompt = systemPrompt({ scopeId: activeScope, scopeLabel: anchorLabel, radiusM, openBg });
     /* 本次连不上工具，但问题本身是查数据的：模型会照着提示词里的工具规则
        去"假装调用"，把 <tool_call>/DSML 写进正文。这条硬性告知能治本。 */
-    if (!mcpReady && !webOn && !qyOn && needToolsEff) {
+    if (!mcpReady && !webScoped && !qyOn && needToolsEff) {
       basePrompt += "\n\n【工具状态】本轮查询工具不可用，没有任何工具可以调用。" +
         "不要输出任何工具调用标记（如 <tool_call>、<|DSML|>）；" +
         "直接用你已有的信息回答，查不到的数据就明说查不到、不要猜。";
     }
     /* 库外不挂 MCP 工具，"本轮已挂载地点检索工具"这句话就只有库内成立。
        说错的话模型会去找一把不存在的工具，然后编一个"库里没有收录"。 */
-    const toolPriority = ((inZone && mcpReady) || webOn || qyOn) && needToolsEff
+    const toolPriority = ((inZone && mcpReady) || webScoped || qyOn) && needToolsEff
       ? "\n\n【工具优先 · 最高优先级】" +
         "本轮已挂载地点检索工具，这条规则覆盖上面所有关于篇幅和回答方式的限制。" +
         "凡是涉及具体地点、开放时间、活动这类事实的问题，必须先调用工具取回数据再回答；" +
@@ -1799,7 +1838,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
         "value.start_at 才是事实发生时间——把抓取日说成「信息更新时间」是错报。"
       : "";
     /* 联网补充规则与地点资料共同定义证据流程。 */
-    const webRules = webOn && needToolsEff
+    const webRules = webScoped && needToolsEff
       ? "\n\n【地点资料与联网作答规则】" +
         "本轮可结合土地公背景、按需地点工具与 search_web 联网检索。" +
         "① 具体地点事实（开放时间、地址、电话、设施、规则、景观）先检索地点工具；土地公摘要只作导航和背景，不能代替细节检索。" +
@@ -1813,6 +1852,14 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
         "⑦ 年份写全：看到 2025 年的活动就写「2025 年」，不要写成会被读成今年的「12月19日」；活动已结束就提醒“活动已结束，如要参加后续场次请留意官方公告”。" +
         "⑧ 不要用「要不要我查一下」把决定权推回用户：该查就直接查完再答。只有判断这个问题完全不需要外部信息时，才不查、也不必问。" +
         "⑨ 查到的信息直接融入回答，不解释它来自哪里、是否经过核验。"
+      : "";
+    /* 带半径的非开放题：search_web 已被摘掉，这里必须说透，否则模型会假设联网还在、
+       或者把「没有联网结果」说成「这一带没有」，也可能凭记忆写圈外的地名。 */
+    const scopeLockRules = ranged && !openBg && needToolsEff
+      ? "\n\n【本轮不联网 · 范围硬边界】这是以锚点为圆心的范围题，本轮没有联网检索工具。" +
+        "只能用范围工具（已按这个圆裁剪）与随请求附带的范围内条目作答；" +
+        "圈外的地点、活动、店铺、名额一律不写，也不要凭记忆补全或推断圈外信息。" +
+        "范围内查不到时直接说「这个范围里我没查到」，不要拿圈外的信息凑答案，也不要建议用户自己去网上搜。"
       : "";
     /* 页面选了「附近 3km」，半径就该由页面说了算，不是模型每次自己猜。
        模型仍可覆盖（用户明确说"5 公里"时该听用户的），所以这里是默认值而不是强制。
@@ -1897,6 +1944,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
           academicRules +
           contextRules +
           webRules +
+          scopeLockRules +
           qyRules + uiCtxRules + PLACE_MODEL_RULES + (radar ? radarRules(radar) : ""),
       },
       ...(placeModel ? [{
@@ -2375,7 +2423,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
     /* 联网补证：工具环与纯对话两条路都要用，抽成一处，避免两份文案走偏。
        补进来的内容一律当作外部证据；正文不提来源/联网/核验，冲突时按时间与权威判断。 */
     async function fillWebEvidence(target) {
-      if (!webOn) return false;
+      if (!webScoped) return false;
       trace.push("search_web");
       try {
         const ev = await webSearch.search({
@@ -2417,7 +2465,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
     }
 
     if ((!mcpReady && !webOn && !qyOn) || !needToolsEff) {
-      log("plain. mcp=" + mcpReady + " web=" + webOn + " route=" + r.reason + (openAsk ? " openAsk" : ""));
+      log("plain. mcp=" + mcpReady + " web=" + webOn + (webScoped ? "" : " locked") + " route=" + r.reason + (openAsk ? " openAsk" : ""));
       /* 路由是按词表判的，词表没命中就走了这条快捷路（实测「附近有什么好吃的」没挂工具）。
          未收录区域里这条路最容易答成"我查不到"，所以在这里也补一次联网。 */
       if (scopeEmpty && (hasOffCampusIntent(question) || isTimeSensitive(question))) {
@@ -2476,7 +2524,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
        库外该走的通道是联网与千舆实测，两者照旧挂。 */
     const tools = [
       ...(inZone ? toOpenAITools(mcpTools) : []),
-      ...(webOn ? [WEB_SEARCH_TOOL] : []),
+      ...(webScoped ? [WEB_SEARCH_TOOL] : []),
       ...(qyOn ? QY_TOOLS : []),
     ];
     const trace = [];
@@ -2519,7 +2567,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
       let fromText = false;
       if (calls.length === 0 && !isFinal && hasToolMarkup(text0)) {
         const known = new Set(mcpTools.map((t) => t.name));
-        if (webOn) known.add("search_web");
+        if (webScoped) known.add("search_web");
         if (qyOn) QY_TOOL_NAMES.forEach((n) => known.add(n));
         const usable = parseTextToolCalls(text0).filter((c) => known.has(c.name));
         if (usable.length) {
@@ -2679,7 +2727,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
         const emptyLocal = isEmptyToolResult(result);
         if (emptyLocal) sawEmptyLocal = true;
         const payloadOut =
-          webOn && emptyLocal
+          webScoped && emptyLocal
             ? {
               ...result,
               _web_hint:
@@ -2702,7 +2750,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
          ③ 问题指向校外（附近/周边/校外）——库内只覆盖院墙以里，
             正确答案必然有一部分在外面，不能指望模型每次都自觉去补。
        代价是一次 6–10 秒的检索，收益是"今天玉泉有什么""附近有什么"不会答半截。 */
-    if (webOn && webCalls.length === 0 &&
+    if (webScoped && webCalls.length === 0 &&
         (scopeEmpty || (sawEmptyLocal && isTimeSensitive(question)) || hasOffCampusIntent(question))) {
       await fillWebEvidence(messages);
     }
@@ -2861,6 +2909,7 @@ export const __test = {
   isTimeSensitive,
   hasOffCampusIntent,
   isOpenAsk,
+  isOpenBackgroundAsk,
   webSitesHeader,
   WEB_SEARCH_TOOL,
   QY_TOOLS,

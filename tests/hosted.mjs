@@ -30,7 +30,10 @@ try{
  for(const path of ['/.git/config','/.env','/tools/hosted.mjs','/agent/status','/agent/map?id=x','/agent/qy-job?id=x'])await request(path,404);
  await request('/v1/agent/chat',400,{messages:[]});
  await request('/agent/scope',200);
- assert(JSON.parse(await request('/agent/hotscan?lng=120.124075&lat=30.265205&ring=10',200)).demo);
+ const scan=JSON.parse(await request('/agent/hotscan?lng=120.124075&lat=30.265205&ring=10',200));
+ assert.equal(scan.demo,false);
+ assert.equal(scan.ringKm,10);
+ assert(scan.items.every(item=>!item.demo && item.source?.url?.startsWith('http')));
  for(const [path,host] of [['/v4/map/styles','webapi.amap.com'],['/v3/place/text','restapi.amap.com']])
    assert.equal(JSON.parse(await request('/_AMapService'+path+'?key=a&jscode=bad&jscode=b',200)).host,host);
  await request('/_AMapService/v3/place/text?echo=1',502);
