@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN"><head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Locus · 杭州身边探索</title>
+<link rel="stylesheet" href="style.css">
+</head><body>
+<header><strong><i></i>Locus</strong><span>杭州 · 公开体验版</span><a href="https://github.com/otterdyang-commits/locus_web">完整项目 ↗</a></header>
+<main>
+<aside>
+<div class="eyebrow">HANGZHOU　/　杭州</div>
+<h1>此时此地，<br>有什么值得去？</h1>
+<div id="radar" aria-hidden="true"><span>北</span><b></b><div id="points"></div></div>
+<div class="line"><select id="place" aria-label="自选探索中心"></select><button id="locate">◎ 我的定位</button></div>
+<p id="hint" role="status">在杭州选择探索中心，或使用我的位置。定位仅在本机计算，距离为直线估算。</p>
+</aside>
+<section>
+<nav><button id="activity" class="on">周边活动</button><button id="service">场地服务</button></nav>
+<input type="search" placeholder="搜索活动、地点，如「天目里」" aria-label="搜索" id="search">
+<div id="filters">
+<div class="row" id="range"><label>范围</label></div>
+<div class="row" id="period"><label>时间</label></div></div>
+<p id="info"></p><div id="results" aria-live="polite"></div>
+</section></main>
+<footer>公开体验版 · 位置与时间筛选在浏览器中完成。活动资料更新至 2026-12-27，场地资料更新至 2026-11-30。展期内可能有闭馆日，出发前请核对公告。完整地图与 AI 问答需另行部署后端。</footer>
+<script type="module" src="app.js"></script></body></html>
