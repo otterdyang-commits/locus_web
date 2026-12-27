@@ -3222,7 +3222,7 @@ const state = {
   satLayer: null,
   trafficLayer: null,
   roadNetLayer: null,
-  themeId: 'apple',
+  themeId: 'distant',
   resultMarkers: [],
   /* 回答图层：[S14] 千舆查出来的点位，和本地搜索的 resultMarkers 分开存。
      两套编号（搜索结果 1..N、回答点位 1..M）混在一个数组里，用户问"第 3 个是哪家"就没法答。
@@ -4364,13 +4364,19 @@ function initServices() {
 }
 
 /* [S09] 底图外观 ---------- */
+/* 默认底图＝远山黛；首次打开、或存储里没有有效记录时都落在它上面 */
+const DEFAULT_THEME_ID = 'distant';
+const THEME_LS_KEY = 'amap_theme_v2'; // v2：换默认后旧的 'apple' 记录不再压住新默认
+function defaultTheme() {
+  return THEMES.find((t) => t.id === DEFAULT_THEME_ID) || THEMES[0];
+}
 function currentTheme() {
   let id = state.themeId;
   try {
-    const saved = LS.get('amap_theme');
+    const saved = LS.get(THEME_LS_KEY);
     if (saved) id = saved;
   } catch (e) { /* 隐私模式忽略 */ }
-  return THEMES.find((t) => t.id === id) || THEMES[0];
+  return THEMES.find((t) => t.id === id) || defaultTheme();
 }
 
 /* 缩略图：同一块虚构街区，按各套配色重绘，作为配色示意 */
@@ -4448,9 +4454,9 @@ function initAppearance() {
 }
 
 function applyTheme(id, opts) {
-  const t = THEMES.find((x) => x.id === id) || THEMES[0];
+  const t = THEMES.find((x) => x.id === id) || defaultTheme();
   state.themeId = t.id;
-  LS.set('amap_theme', t.id);
+  LS.set(THEME_LS_KEY, t.id);
   // UI 色阶跟着地图主题走：极夜蓝把浮层一并切到深色
   document.body.classList.toggle('theme-night', t.id === 'night');
 
