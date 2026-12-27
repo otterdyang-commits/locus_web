@@ -14,3 +14,6 @@ contest/
 .env
 .env.*
 *.local.env
+
+# 公网托管部署的本机密钥文件（仅随部署目录上传，不入库）
+hosted.env

@@ -8,18 +8,34 @@ import { fileURLToPath } from 'node:url';
 
 const env = process.env;
 const port = Number(env.PORT || 8088);
-const origin = env.LOCUS_ORIGIN || 'http://127.0.0.1:' + port;
-const local = origin === 'http://127.0.0.1:' + port;
+const localOrigin = 'http://127.0.0.1:' + port;
+const wantOrigin = (env.LOCUS_ORIGIN || '').trim();
+// auto：平台域名部署前未知，按每个请求的 Host + X-Forwarded-Proto 推导源地址。
+const autoOrigin = wantOrigin === 'auto';
+// 平台反向代理会把 Host 改写为 127.0.0.1，固定 LOCUS_ORIGIN 时需放行回环 Host（只影响 Host 校验，Origin 仍必须精确匹配）。
+const trustProxy = env.LOCUS_TRUST_PROXY === '1';
+const origin = autoOrigin ? '' : (wantOrigin || localOrigin);
+const local = !autoOrigin && origin === localOrigin;
 const required = ['AMAP_JS_KEY','AMAP_JS_CODE','DEEPSEEK_API_KEY','QIANYU_API_KEY','LOCUS_INVITE'];
 const missing = required.filter(k => !env[k]?.trim());
 if (missing.length) throw Error('缺少配置项 ' + missing.join(', '));
 if (!/^[\w-]{32,128}$/.test(env.LOCUS_INVITE) || !/^[\w-]+$/.test(env.AMAP_JS_KEY)
   || new Set([...required,'AMAP_WEB_KEY'].map(k=>env[k]).filter(Boolean)).size !== required.length + Number(!!env.AMAP_WEB_KEY))
   throw Error('请使用独立凭据和至少 32 位随机邀请码');
-if (!local && (!origin.startsWith('https://') || new URL(origin).origin !== origin))
+if (!autoOrigin && !local && (!origin.startsWith('https://') || new URL(origin).origin !== origin))
   throw Error('LOCUS_ORIGIN 必须为 HTTPS 源地址，末尾不加斜杠');
-const host = env.LOCUS_BIND || '127.0.0.1';
+const host = env.LOCUS_BIND || (autoOrigin ? '0.0.0.0' : '127.0.0.1');
 if (local && host !== '127.0.0.1') throw Error('本机验证只允许回环地址');
+function originOf(req) {
+  if (!autoOrigin) return origin;
+  const h = String(req.headers['x-forwarded-host'] || req.headers.host || '').split(',')[0].trim().toLowerCase();
+  if (!/^[a-z0-9.-]+(:\d+)?$/.test(h)) return '';
+  const loop = /^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(h);
+  const p = String(req.headers['x-forwarded-proto'] || '').split(',')[0].trim().toLowerCase() || (loop ? 'http' : 'https');
+  if (!/^https?$/.test(p) || (p === 'https' && !loop && !h)) return '';
+  const o = p + '://' + h;
+  try { return new URL(o).origin === o ? o : ''; } catch { return ''; }
+}
 const html = readFileSync(new URL('../index.html',import.meta.url),'utf8')
  .replace('<!-- LOCUS_RUNTIME -->','<script>window.LOCUS_HOSTED='+JSON.stringify(env.AMAP_JS_KEY)+'</script>'+
  '<style>#btnDiag,#gate .set-sec:not(#srcSection),.ch-model,.ch-set,.sc-reload,#btnReconnect{display:none!important}</style>');
@@ -40,7 +56,6 @@ const entry=readFileSync(new URL('./invite.html',import.meta.url));
 const routes=new Set(['GET /agent/scope','GET /agent/scope/resolve','GET /agent/map',
  'GET /agent/qy-job','GET /agent/hotscan','POST /v1/agent/chat','POST /amap/aoi/count']);
 const sessions = new Map();
-const cookie = local ? 'locus' : '__Host-locus';
 const budgets=new Map();
 function take(name,n,ms=60000){
   const now=Date.now();
@@ -63,7 +78,13 @@ async function handle(req,res){
   res.setHeader('X-Content-Type-Options','nosniff');
   res.setHeader('X-Frame-Options','DENY');
   res.setHeader('X-Robots-Tag','noindex, nofollow');
-  if(req.headers.host!==new URL(origin).host)return fail(res,403);
+  const origin=originOf(req);
+  if(!origin)return fail(res,403);
+  const hostHead=String(req.headers.host||'').toLowerCase();
+  const hostLoop=/^(127\.0\.0\.1|localhost|\[::1\])(:\d+)?$/.test(hostHead);
+  if(hostHead!==new URL(origin).host && !(trustProxy && hostLoop))return fail(res,403);
+  const loop=origin===localOrigin;
+  const cookie=loop?'locus':'__Host-locus';
   const u=new URL(req.url,origin),p=u.pathname,post=req.method==='POST';
   if(u.origin!==origin || !['GET','POST'].includes(req.method) ||
     (req.headers['sec-fetch-site'] && !['same-origin','none'].includes(req.headers['sec-fetch-site']) && p!=='/') ||
@@ -76,7 +97,7 @@ async function handle(req,res){
     const id=randomBytes(32).toString('hex');
     if(sessions.size>=256)sessions.delete(sessions.keys().next().value);
     sessions.set(id,{expires:Date.now()+7200000, maps:new Set(), jobs:new Set()});
-    res.setHeader('Set-Cookie',cookie+'='+id+'; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax'+(local?'':'; Secure'));
+    res.setHeader('Set-Cookie',cookie+'='+id+'; Path=/; Max-Age=7200; HttpOnly; SameSite=Lax'+(loop?'':'; Secure'));
     return res.end('ok');
   }
   const id=(req.headers.cookie||'').split(/;\s*/).find(x=>x.startsWith(cookie+'='))?.slice(cookie.length+1);
@@ -155,4 +176,4 @@ async function handle(req,res){
   }finally{if(chat)active--}
 }
 http.createServer((req,res)=>handle(req,res).catch(()=>{if(!res.headersSent)fail(res,502);else res.destroy()}))
- .listen(port,host,()=>console.log('Locus is ready at '+origin));
+ .listen(port,host,()=>console.log('Locus is ready at '+(origin||('auto :'+port))));
