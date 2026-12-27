@@ -22,7 +22,7 @@ const host = env.LOCUS_BIND || '127.0.0.1';
 if (local && host !== '127.0.0.1') throw Error('本机验证只允许回环地址');
 const html = readFileSync(new URL('../index.html',import.meta.url),'utf8')
  .replace('<!-- LOCUS_RUNTIME -->','<script>window.LOCUS_HOSTED='+JSON.stringify(env.AMAP_JS_KEY)+'</script>'+
- '<style>#btnSettings,#btnDiag,#gate,.ch-model,.ch-set,.sc-reload,#btnReconnect{display:none!important}</style>');
+ '<style>#btnDiag,#gate .set-sec:not(#srcSection),.ch-model,.ch-set,.sc-reload,#btnReconnect{display:none!important}</style>');
 const bridge=randomBytes(32).toString('hex');
 const workerEnv = { LOCUS_BRIDGE:bridge, LOCUS_PORT:'0', LOCUS_QIANYU_MOCK:'0' };
 for (const k of ['PATH','NODE_EXTRA_CA_CERTS','DEEPSEEK_API_KEY','QIANYU_API_KEY','AMAP_WEB_KEY'])

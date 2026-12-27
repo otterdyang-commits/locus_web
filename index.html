@@ -3367,11 +3367,9 @@ const AMAP_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC
    现在它兼任设置（地点来源、Key），是个随时进出的普通面板——
    标题、说明、可关闭性都随「有没有连上地图」切换。 */
 function showGate(msg) {
-  if (window.LOCUS_HOSTED) {
-    if (!state.ready) {
-      el.connectEmpty.hidden = false;
-      el.connectEmpty.textContent = '地图连接失败，请检查网络并刷新页面，或联系演示方检查域名配置。';
-    }
+  if (window.LOCUS_HOSTED && !state.ready) {
+    el.connectEmpty.hidden = false;
+    el.connectEmpty.textContent = '地图连接失败，请检查网络并刷新页面，或联系演示方检查域名配置。';
     return;
   }
   const ready = Boolean(state.ready);
@@ -3387,7 +3385,7 @@ function showGate(msg) {
   /* 没连地图时卡片标题已经叫「连接地图」，第一段小标题再说一遍就是重复 */
   if (el.setHConn) el.setHConn.hidden = !ready;
   if (el.gateDesc) {
-    el.gateDesc.textContent = ready
+    el.gateDesc.textContent = window.LOCUS_HOSTED ? '选择地图和助手使用的地点。偏好保存在当前浏览器。' : ready
       ? '管理连接与地点来源。改动即刻生效，只保存在本机浏览器。'
       : '首次使用需要一组高德 Web端 (JS API) Key。连接后即可搜索地点并查看地图。';
   }
@@ -3415,6 +3413,7 @@ function hideGate() {
   el.gate.hidden = true;
   document.body.classList.toggle('no-map', !state.ready);
   el.connectEmpty.hidden = state.ready;
+  if (state.ready && !state.pois.length) { paintModeEmpty(); return; }
   if (!state.pois.length) {
     renderEmpty(
       state.ready ? '还没有结果' : '还没连上地图',
@@ -10127,6 +10126,7 @@ function locateMe(onStatus) {
           adcode,
           districtName,
         };
+        if (state.mode !== modeAtCall || state.origin !== result.position) return;
         anchorMyLocation(detail);
       });
 
@@ -11576,6 +11576,7 @@ if (el.btnDiag) {
 el.btnSettings.addEventListener('click', () => {
   toggleNotify(false);
   toggleAccount(false);
+  if (window.LOCUS_HOSTED) { showGate(); return; }
   el.keyInput.value = LS.get(MAP_SERVICE.keyStorage, '');
   el.secInput.value = LS.get('amap_sec', '');
   el.gateErr.hidden = true;
@@ -11586,6 +11587,7 @@ el.btnSettings.addEventListener('click', () => {
    它不再是"不填 Key 就别想走"的闸门，抓着人不放只会让人以为卡住了。 */
 if (el.btnGateClose) el.btnGateClose.addEventListener('click', () => hideGate());
 el.btnReconnect.addEventListener('click', () => {
+  if (window.LOCUS_HOSTED) { showGate(); return; }
   el.keyInput.value = LS.get(MAP_SERVICE.keyStorage, '');
   el.secInput.value = LS.get('amap_sec', '');
   el.gateErr.hidden = true;
@@ -11691,6 +11693,7 @@ document.addEventListener('keydown', (e) => {
 
 /* [S35] 启动与 Key 连接 ---------------- */
 el.btnConnect.addEventListener('click', async () => {
+  if (window.LOCUS_HOSTED) return;
   const key = el.keyInput.value.trim();
   const sec = el.secInput.value.trim();
   if (!key) { showErr('先填 API Key'); return; }
