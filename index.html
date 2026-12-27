@@ -1,6 +1,7 @@
 <!DOCTYPE html>
 <html lang="zh-CN">
 <head>
+<!-- LOCUS_RUNTIME -->
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>Locus · 空间情境智能体</title>
@@ -3366,6 +3367,13 @@ const AMAP_ICON = 'data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAAC
    现在它兼任设置（地点来源、Key），是个随时进出的普通面板——
    标题、说明、可关闭性都随「有没有连上地图」切换。 */
 function showGate(msg) {
+  if (window.LOCUS_HOSTED) {
+    if (!state.ready) {
+      el.connectEmpty.hidden = false;
+      el.connectEmpty.textContent = '地图连接失败，请检查网络并刷新页面，或联系演示方检查域名配置。';
+    }
+    return;
+  }
   const ready = Boolean(state.ready);
   el.gate.hidden = false;
   el.gate.style.display = 'grid';
@@ -3433,7 +3441,8 @@ function loadAMapScript(key, sec, ver) {
     // 带个一次性参数把它顶掉。只在用户点「强制重试」时才有 _r。
     const bust = new URLSearchParams(location.search).get('_r') || '';
     const s = document.createElement('script');
-    if (sec) window._AMapSecurityConfig = { securityJsCode: sec };
+    if (window.LOCUS_HOSTED) window._AMapSecurityConfig = { serviceHost: location.origin + "/_AMapService" };
+    else if (sec) window._AMapSecurityConfig = { securityJsCode: sec };
     s.src = MAP_SERVICE.sdkUrl + '?v=' + encodeURIComponent(ver) +
             '&key=' + encodeURIComponent(key) +
             '&plugin=' + plugins +
@@ -4020,12 +4029,12 @@ async function boot() {
     }
   } catch (e) { /* 隐私模式下读不了 localStorage，忽略 */ }
   const qs = new URLSearchParams(location.search);
-  const key = qs.get('key') || LS.get(MAP_SERVICE.keyStorage, '') || CONFIG.key;
-  const sec = qs.get('sec') || LS.get('amap_sec', '') || CONFIG.sec;
+  const key = window.LOCUS_HOSTED || qs.get('key') || LS.get(MAP_SERVICE.keyStorage, '') || CONFIG.key;
+  const sec = window.LOCUS_HOSTED ? '' : qs.get('sec') || LS.get('amap_sec', '') || CONFIG.sec;
 
   // 手动指定优先，默认 2.0。2.0 在拿不到 WebGL 时会自己降级成 img 瓦片，
   // 所以「没有 WebGL」不等于「画不出来」，不自动换版本。
-  const sdk = LS.get('amap_sdk') === '1.4' ? '1.4.15' : '2.0';
+  const sdk = !window.LOCUS_HOSTED && LS.get('amap_sdk') === '1.4' ? '1.4.15' : '2.0';
 
   /* 外观与 Key 无关，必须在连接之前就绪：以前 renderThemes 挂在 initServices 里，
      没 Key 时面板能打开但里面是空的，点下去当然"没反应"。 */
@@ -6121,9 +6130,9 @@ function locusSvg(size) {
 const aiStore = LS.scoped('locus_');
 
 const AI = {
-  base() { return aiStore.get('base', 'http://127.0.0.1:8788/v1'); },
-  model() { return aiStore.get('model', 'deepseek-chat'); },
-  key() { return aiStore.get('key', ''); },
+  base() { if (window.LOCUS_HOSTED) return location.origin + '/v1'; return aiStore.get('base', 'http://127.0.0.1:8788/v1'); },
+  model() { if (window.LOCUS_HOSTED) return 'deepseek-chat'; return aiStore.get('model', 'deepseek-chat'); },
+  key() { if (window.LOCUS_HOSTED) return ''; return aiStore.get('key', ''); },
 };
 // 头部只放厂商名，尾部元信息放具体模型
 const chat = {
@@ -6605,6 +6614,10 @@ function radarOkRings() {
 }
 /* 雷达已扫过的最大档（米）。没开扫 / 全档失败 = 0，此时对话没有可选半径层。 */
 function radarMaxM() {
+  const pd = chat.d || state.curDetail || state.cur;
+  const ll = pd && (pd.location || pd.ll);
+  if (!Array.isArray(ll) || !Array.isArray(state.hot?.center) ||
+      !(hotDistM(state.hot.center, ll) <= 300)) return 0;
   const rings = radarOkRings();
   return rings.length ? Math.max.apply(null, rings) * 1000 : 0;
 }
@@ -6626,11 +6639,11 @@ function radarForChat() {
   const ll = pd && (pd.location || pd.ll);
   if (Array.isArray(ll) && ll.length >= 2) {
     const d = hotDistM(c0, [Number(ll[0]), Number(ll[1])]);
-    if (Number.isFinite(d) && d > 300) return null;
-  }
+    if (!Number.isFinite(d) || d > 300) return null;
+  } else return null;
   const items = [];
   for (const it of H.items) {
-    if (!it || !it.title) continue;
+    if (!it || it.demo || !it.title) continue;
     const km = Number(it.km);
     if (!Number.isFinite(km) || km < 0 || km * 1000 > lim + 1) continue;
     items.push({
@@ -6642,7 +6655,7 @@ function radarForChat() {
   }
   items.sort((a, b) => a.km - b.km);
   const rings = radarOkRings();
-  if (!items.length && !rings.length) return null;
+  if (!items.length) return null;
   return { rings, radius_m: lim, items: items.slice(0, 60) };
 }
 
@@ -7729,7 +7742,7 @@ async function aoiCountProxy(body) {
     });
     if (!r.ok) return { ok: false, reason: 'proxy_http_' + r.status };
     const j = await r.json();
-    if (j && j.ok && j.count) return { ok: true, count: j.count, mode: j.mode || 'circle', at: Date.now() };
+    if (j && j.ok && Number.isFinite(j.count) && j.count >= 0) return { ok: true, count: j.count, mode: j.mode || 'circle', at: Date.now() };
     /* 为什么没数要带出来：没配 Key / Key 类型不对 / 配额用完，
        三种原因的修法完全不同，压成一句"没取到"等于什么都没说 */
     return { ok: false, reason: (j && j.reason) || 'upstream_failed' };
@@ -7863,14 +7876,16 @@ function paintHeadPoi(d) {
        「● 157 poi | 参考来源…」还要用这个数，只是抬头不再重复摆一遍。
        抬头只在数字缺席时留一个「未配 Key」的修复入口。 */
     const why = !c ? chat.poiWhy : null;
-    if (why && POI_WHY[why]) {
+    if (why && window.LOCUS_HOSTED) {
+      seg.push('<span role="status">区域总量暂不可用</span>');
+    } else if (why && POI_WHY[why]) {
       seg.push('<button type="button" class="hp" data-why="' + why + '" title="' + POI_WHY[why].d + '">'
         + POI_WHY[why].t + '</button>');
     }
     box.innerHTML = seg.join('<span class="mk">·</span>');
     box.dataset.why = why && POI_WHY[why] ? why : '';
     /* 抬头放不下口径说明，落在这里：鼠标悬停能问清「这个数是哪来的」 */
-    box.title = c
+    box.title = c || window.LOCUS_HOSTED
       ? ''
       /* 数字缺席时把缺席的原因也写出来，否则抬头少一段数字没人能判断是坏了还是没配 */
       : (why && POI_WHY[why] ? POI_WHY[why].d
@@ -8425,7 +8440,7 @@ function buildChatShell(d) {
       probeAoiKey().then((j) => {
         const d0 = chat.d || state.curDetail || state.cur;
         const z0 = chat.scopeInfo && chat.scopeInfo.zone;
-        if (j && j.ok && j.count) {
+        if (j && j.ok && Number.isFinite(j.count) && j.count >= 0) {
           /* 探到的数直接进缓存：抬头重画时走命中，不再多问一次高德 */
           poiCacheSet(poiKeyOf(d0, z0), { count: j.count, mode: j.mode || 'circle', at: Date.now() });
           chat.poiKey = null;
@@ -8737,6 +8752,7 @@ function agentToolsOn() {
 }
 
 function aiEndpoint() {
+  if (window.LOCUS_HOSTED) return location.origin + '/v1/agent/chat';
   const base = AI.base().replace(/\/+$/, '');
   if (agentToolsOn() && /\/v1$/.test(base) && /\/\/(127\.0\.0\.1|localhost)(:\d+)?(\/|$)/i.test(base)) {
     return base + '/agent/chat';
@@ -11695,7 +11711,7 @@ el.btnConnect.addEventListener('click', async () => {
     return;
   }
 
-  const sdk = LS.get('amap_sdk') === '1.4' ? '1.4.15' : '2.0';
+  const sdk = !window.LOCUS_HOSTED && LS.get('amap_sdk') === '1.4' ? '1.4.15' : '2.0';
   state.key = key;
   state.sec = sec;
   state.sdk = sdk;
@@ -11750,7 +11766,7 @@ const FEATURES = {
 
 const ENH = { weather: '', poi2Text: '' };
 
-function enhKey() { return state.key || LS.get(MAP_SERVICE.keyStorage, ''); }
+function enhKey() { if (window.LOCUS_HOSTED) return ''; return state.key || LS.get(MAP_SERVICE.keyStorage, ''); }
 
 /* 统一 REST 出口：3.5s 超时、静默失败。
    网络超时属于请求生命周期，不走 later()/pollLater() 的 UI 延时登记

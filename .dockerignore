@@ -1,0 +1,12 @@
+**
+!index.html
+!mcp/
+!mcp/package*.json
+!mcp/src/
+!mcp/src/**
+!mcp/data/
+!mcp/data/**
+!tools/
+!tools/*.mjs
+!tools/invite.html
+!tools/qianyu-caps.json

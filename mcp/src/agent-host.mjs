@@ -531,6 +531,14 @@ export function isOpenAsk(question) {
   return !SMALL_TALK.test(q);
 }
 
+export function questionRadius(question) {
+  const text = String(question || "").split("【附件")[0];
+  const matches = [...text.matchAll(/(\d+(?:\.\d+)?)\s*(公里|千米|km|米|m)(?![a-z²])/gi)];
+  if (matches.length !== 1) return 0; // 多段距离交给工具逐次解析
+  const [, value, unit] = matches[0];
+  return Math.round(Number(value) * (/公里|千米|km/i.test(unit) ? 1000 : 1));
+}
+
 function route(question) {
   const q = String(question ?? "");
   const hitActivity = ACTIVITY_WORDS.filter((w) => q.includes(w));
@@ -986,7 +994,7 @@ function parseRadar(raw, radiusCapM) {
     : [];
   const items = [];
   for (const it of Array.isArray(raw.items) ? raw.items.slice(0, 120) : []) {
-    if (!it || typeof it !== "object") continue;
+    if (!it || it.demo || typeof it !== "object") continue;
     const title = clean(it.title, 80);
     if (!title) continue;
     const km = Number(it.km);
@@ -2010,21 +2018,13 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
          模型不一定把这个数传进参数（实测问「1 公里内」它常常不传 radius_m），
          所以宿主自己从原话读一次，读不到才退回模型参数。
          「平方公里」不算距离，用后行断言排除。 */
-      const saidRadius = (() => {
-        const m = String(question || "").match(/(?<!平方)(\d+(?:\.\d+)?)\s*(公里|千米|km|米|m)/i);
-        if (!m) return 0;
-        const n = Number(m[1]);
-        if (!Number.isFinite(n) || n <= 0) return 0;
-        return /公里|千米|km/i.test(m[2]) ? Math.round(n * 1000) : Math.round(n);
-      })();
-      const askedRadius = Number(args.radius_m) > 0
-        ? Math.round(Number(args.radius_m))
-        : saidRadius;
+      const saidRadius = questionRadius(question);
+      const askedRadius = saidRadius || (radiusM ? 0 : Math.max(0, Math.round(Number(args.radius_m) || 0)));
       /* 没有范围层、锚点又有真实轮廓 → 用多边形围栏。
          圆只是退路：圆心一处、半径一刀，边缘的店会被圈外掉。
          但「用户明确给了距离」时不能用轮廓——那是两种口径（轮廓 3 家 vs 1 公里 23 家）。 */
       const hasPoly = Boolean(anchorArea && anchorArea.polygon);
-      const userSaidDistance = /(公里|千米|半径|米)/.test(String(question || ""));
+      const userSaidDistance = saidRadius > 0;
       /* 模型的"显式半径"只在两种情况下采信：
          ① 用户原话里真的给了距离（"1 公里内""500 米内"）；
          ② 锚点没有轮廓，只能用圆近似。
@@ -2039,7 +2039,7 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
         ? Math.min(scanMaxM || 10000, anchorArea.radius_m || 10000)
         : null;
       const radiusBasis = explicitRadius
-        ? "model"
+        ? (saidRadius ? "question" : "model")
         : (radiusM ? "range_layer" : (usePoly ? "anchor_polygon" : (anchorR ? "anchor_boundary" : "fallback")));
       /* 工具的查询半径同样不能越过雷达已扫的档位：模型在参数里写 10000 也不生效。
          explicitRadius 的判定式保留原样（守卫锁的是"模型自造半径不许顶掉锚点轮廓"），
@@ -2129,7 +2129,8 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
             if (usePoly) {
               r = await qianyu.nearby({ polygon: anchorArea.polygon, keywords: kw });
             } else {
-              nearAois = zonesIntersectingCircle(center, usedRadius);
+              // 明确指定半径时只计圆内，不把边缘相交的整片园区算进来。
+              nearAois = saidRadius ? [] : zonesIntersectingCircle(center, usedRadius);
               /* 圆 + 相交片区并集：千舆一次只能吃一个围栏，所以分开查、按 poiId 合并。
                  没有相交片区时退回单次圆查询，省一轮往返。 */
               r = nearAois.length

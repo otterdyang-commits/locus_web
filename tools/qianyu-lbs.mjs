@@ -287,7 +287,7 @@ export function createQianyuClient(opts = {}) {
     const req = { area };
     if (kw) req.nameKeywords = kw;
     if (categoryIds) req.categoryIds = String(categoryIds);
-    const place = poly ? 'poly:' + poly.length + ':' + poly.slice(0, 20) : loc + '|' + r;
+    const place = poly ? 'poly:' + poly : loc + '|' + r;
     const ck = 'poi|' + place + '|' + kw + '|' + categoryIds;
     const neg = NEG.get(ck);
     if (neg && Date.now() - neg.at < NEG_TTL) return { ...neg.data, cached_failure: true };
@@ -312,7 +312,10 @@ export function createQianyuClient(opts = {}) {
       return t;
     }
     const d = t.data || {};
-    const recs = Array.isArray(d.records) ? d.records : [];
+    if (!Array.isArray(d.records) || d.records.some(rec => !/^\d+$/.test(String(rec?.poiCount)))) {
+      return { ok: false, reason: 'upstream', detail: '统计字段缺失或格式异常' };
+    }
+    const recs = d.records;
     let total = 0;
     const records = recs.map((rec) => {
       const n = Number(rec.poiCount) || 0;
@@ -330,6 +333,7 @@ export function createQianyuClient(opts = {}) {
       keywords: kw || keywords || '',
       ...(categoryIds ? { category_ids: String(categoryIds) } : {}),
     };
+    out.as_of = t.as_of;
     cacheSet(ck, out, 86400e3);
     return { ok: true, ...out, as_of: t.as_of };
   }

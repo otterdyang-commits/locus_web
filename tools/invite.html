@@ -1,0 +1,21 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer"><title>Locus 评审体验</title>
+<style>body{margin:15vh auto;width:min(86%,480px);font:17px/1.7 system-ui;color:#173953;background:#f5f8fc}b{letter-spacing:3px;color:#096961}h1{margin:.5em 0}input,button{padding:12px;font:inherit;box-sizing:border-box;width:100%;border:1px solid #ccd8e2;border-radius:10px;margin:6px 0}button{background:#10695f;color:white;cursor:pointer}small{color:#526579}</style>
+<b>LOCUS</b><h1>身边空间情境智能体</h1><p id="note">请使用完整评审链接，或填写演示邀请码。</p>
+<form><input type="password" aria-label="演示邀请码" required autocomplete="off" placeholder="演示邀请码"><button>进入地图</button></form>
+<small>无需填写高德或模型密钥。可拒绝定位并手动选择地点。查询会将地点和问题发送给相关服务，请勿输入敏感信息。</small>
+<script>
+const form=document.querySelector('form'),note=document.querySelector('#note');
+const invite=new URLSearchParams(location.hash.slice(1)).get('invite');
+history.replaceState(null,'','/');
+async function enter(code){
+  note.textContent='正在验证邀请…';
+  try{
+    const r=await fetch('/session',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({invite:code})});
+    if(r.ok){location.replace('/');return}
+  }catch{}
+  note.textContent='邀请未通过，请检查链接或联系演示方。';
+}
+form.onsubmit=e=>{e.preventDefault();enter(form.querySelector('input').value)};
+if(invite)enter(invite);
+</script></html>

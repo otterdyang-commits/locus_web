@@ -79,9 +79,7 @@ export function clearAmapKey() {
 function cacheKeyOf(body) {
   const ring = Array.isArray(body.ring) ? body.ring : null;
   if (ring && ring.length >= 3) {
-    /* 取首尾与质心做指纹：同一块面重复问不该重复打高德 */
-    const mid = ring[Math.floor(ring.length / 2)];
-    return 'r:' + ring.length + ':' + ring[0].join(',') + ':' + mid.join(',');
+    return 'r:' + JSON.stringify([ring,body.center,body.radius]);
   }
   if (Array.isArray(body.center) && body.center.length === 2) {
     return 'c:' + Number(body.center[0]).toFixed(4) + ',' + Number(body.center[1]).toFixed(4)
@@ -112,8 +110,8 @@ export function createAoiCounter({ key, timeoutMs = 6000 } = {}) {
       /* 失败原因要带出来：Key 类型不对和「网络抖了一下」是两件事，
          都压成一句 upstream_failed，用户只能猜。 */
       if (!j || String(j.status) !== '1') return { n: null, info: (j && (j.info || j.infocode)) || 'UNKNOWN' };
-      const n = parseInt(j.count, 10);
-      return { n: Number.isFinite(n) && n > 0 ? n : null, info: 'OK' };
+      const n = /^\d+$/.test(String(j.count)) ? Number(j.count) : NaN;
+      return { n: Number.isInteger(n) && n >= 0 ? n : null, info: 'OK' };
     } catch (e) {
       return { n: null, info: e && e.name === 'AbortError' ? 'TIMEOUT' : 'NETWORK' };
     } finally {
@@ -142,9 +140,9 @@ export function createAoiCounter({ key, timeoutMs = 6000 } = {}) {
         const poly = ring.map((p) => p[0] + ',' + p[1]).join(';');
         const got = await call('v3/place/polygon', { polygon: poly });
         info = got.info;
-        if (got.n) { count = got.n; mode = 'polygon'; }
+        if (got.n != null) { count = got.n; mode = 'polygon'; }
       }
-      if (!count && Array.isArray(body.center) && body.center.length === 2) {
+      if (count == null && Array.isArray(body.center) && body.center.length === 2) {
         const radius = Math.min(50000, Math.round(Number(body.radius) || 300));
         const got = await call('v3/place/around', {
           location: body.center[0] + ',' + body.center[1],
@@ -152,9 +150,9 @@ export function createAoiCounter({ key, timeoutMs = 6000 } = {}) {
         });
         /* 面那次已经说明 Key 不行的话，别被后面圈的 OK 覆盖成正常 */
         if (!info || info === 'OK' || info === 'UNKNOWN') info = got.info;
-        if (got.n) { count = got.n; mode = 'circle'; }
+        if (got.n != null) { count = got.n; mode = 'circle'; }
       }
-      if (!count) {
+      if (count == null) {
         const t = String(info || '');
         const badKey = /INVALID_USER_KEY|INVALID_USER_SCODE|USER_KEY|SERVICE_NOT_AVAILABLE|INVALID_USER_DOMAIN|INVALID_USER_IP/i.test(t);
         const quota = /OVER_LIMIT|DAILY_QUERY/i.test(t);

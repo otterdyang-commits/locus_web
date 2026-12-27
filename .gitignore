@@ -10,3 +10,7 @@ logs/
 
 # 比赛提交材料（约 4.5 MB 的文档/打包件，只留在本机运行目录，不入库）
 contest/
+
+.env
+.env.*
+*.local.env

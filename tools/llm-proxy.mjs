@@ -115,6 +115,9 @@ function readSearchCredential() {
 
   const find = (re) => list.find((x) => re.test(x.vendor ?? '') && x.apiKey);
 
+  if (want === 'deepseek' && process.env.DEEPSEEK_API_KEY) {
+    return { provider: 'deepseek', apiKey: process.env.DEEPSEEK_API_KEY, model: process.env.LOCUS_WEBSEARCH_MODEL || 'deepseek-chat' };
+  }
   if (want === 'kimi' && process.env.MOONSHOT_API_KEY) {
     return { provider: 'kimi', apiKey: process.env.MOONSHOT_API_KEY, model: process.env.LOCUS_WEBSEARCH_MODEL || 'kimi-k3' };
   }
@@ -225,6 +228,9 @@ function isTrustedOrigin(origin) {
 }
 
 const server = http.createServer(async (req, res) => {
+  if (process.env.LOCUS_BRIDGE && req.headers['x-locus-bridge'] !== process.env.LOCUS_BRIDGE) {
+    res.writeHead(403); res.end(); return;
+  }
   const url = new URL(req.url, 'http://' + HOST + ':' + PORT);
 
   if (req.method === 'OPTIONS') {
@@ -681,6 +687,7 @@ const server = http.createServer(async (req, res) => {
 });
 
 server.listen(PORT, HOST, () => {
+  process.send?.({ port: server.address().port, agent: Boolean(agentHost) });
   console.log('Locus LLM 代理已启动  http://' + HOST + ':' + PORT + '/v1/chat/completions');
   console.log('凭证来源：' + CRED.from + '（本机读取，前端不可见）');
   console.log('上游：' + new URL(CRED.upstream).host + new URL(CRED.upstream).pathname);
