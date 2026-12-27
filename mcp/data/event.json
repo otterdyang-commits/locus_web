@@ -1,0 +1,167 @@
+{
+  "schema_version": "0.1.0",
+  "data_as_of": "2026-11-27",
+  "note": "活动表。start_at 一律 ISO 8601 带 +08:00；只有日期没有时刻的，time_precision 记 day 且 end_at 同日期。venue_id 为 null 时必有 venue_name_raw。",
+  "items": [
+    {
+      "id": "e_20261128_discrete_geo",
+      "title": "离散几何与人工智能学术研讨会",
+      "organizer_org_id": "o_math",
+      "venue_id": null,
+      "venue_name_raw": "欧亚美酒店一楼西湖厅",
+      "campus": "off_campus",
+      "start_at": "2026-11-28T09:00:00+08:00",
+      "end_at": null,
+      "time_precision": "minute",
+      "recurrence": null,
+      "public": true,
+      "tags": ["学术会议", "数学", "人工智能"],
+      "source": {
+        "title": "数学科学学院 学术活动",
+        "url": "http://www.math.zju.edu.cn/2026/1127/c88064a3231959/page.htm",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "校外场地，结束时间官方未公示。"
+    },
+    {
+      "id": "e_20261127_nanji",
+      "title": "书香浙大·开卷有益报告会｜叶瑛：第33次南极科考——国家战略和科学问题",
+      "organizer_org_id": "o_zju",
+      "venue_id": null,
+      "venue_name_raw": "紫金港校区 图书馆农医馆二楼报告厅",
+      "campus": "zijingang",
+      "start_at": "2026-11-27T14:00:00+08:00",
+      "end_at": null,
+      "time_precision": "minute",
+      "recurrence": null,
+      "public": true,
+      "tags": ["讲座", "极地科考", "阅读"],
+      "source": {
+        "title": "浙江大学 讲座论坛",
+        "url": "https://www.zju.edu.cn/2026/1124/c79823a3230513/page.htm",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": null
+    },
+    {
+      "id": "e_20261126_shakespeare",
+      "title": "海外名师大讲堂（227）莎士比亚的婚姻（观）",
+      "organizer_org_id": "o_zju",
+      "venue_id": null,
+      "venue_name_raw": "紫金港校区 东五-102 青荷吧",
+      "campus": "zijingang",
+      "start_at": "2026-11-26T15:00:00+08:00",
+      "end_at": null,
+      "time_precision": "minute",
+      "recurrence": null,
+      "public": true,
+      "tags": ["讲座", "文学", "海外名师"],
+      "source": {
+        "title": "浙江大学 讲座论坛",
+        "url": "https://www.zju.edu.cn/2026/1123/c79823a3230165/page.htm",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": null
+    },
+    {
+      "id": "e_20261125_opt_youth",
+      "title": "共青团浙江大学光电科学与工程学院第六次代表大会",
+      "organizer_org_id": "o_opt",
+      "venue_id": null,
+      "venue_name_raw": "玉泉校区（具体场地未公示）",
+      "campus": "yuquan",
+      "start_at": "2026-11-25",
+      "end_at": "2026-11-25",
+      "time_precision": "day",
+      "recurrence": null,
+      "public": false,
+      "tags": ["团代会", "学院事务"],
+      "source": {
+        "title": "光电学院 公众号",
+        "url": "https://mp.weixin.qq.com/s/3EWKwcY5JaqIjoUKW_Z8sw",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "代表制会议，不对外开放报名。"
+    },
+    {
+      "id": "e_20261124_volleyball",
+      "title": "光电学院男排夺「三好杯」排球赛三连冠",
+      "organizer_org_id": "o_opt",
+      "venue_id": "v_yq_tiyuguan",
+      "venue_name_raw": "玉泉校区体育场馆",
+      "campus": "yuquan",
+      "start_at": "2026-11-24",
+      "end_at": "2026-11-24",
+      "time_precision": "day",
+      "recurrence": null,
+      "public": true,
+      "tags": ["体育赛事", "三好杯", "排球"],
+      "source": {
+        "title": "光电学院 公众号",
+        "url": "https://mp.weixin.qq.com/s/c_fPnLY_TKCO2ruO9aNyBg",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "报道日期为 11/24，赛事具体日期以公众号原文为准。"
+    },
+    {
+      "id": "e_20261119_isee_photo",
+      "title": "信电学院「最美证件照」求职服务",
+      "organizer_org_id": "o_isee",
+      "venue_id": null,
+      "venue_name_raw": "玉泉校区（具体场地未公示）",
+      "campus": "yuquan",
+      "start_at": "2026-11-19",
+      "end_at": "2026-11-19",
+      "time_precision": "day",
+      "recurrence": null,
+      "public": true,
+      "tags": ["求职", "学生服务", "证件照"],
+      "source": {
+        "title": "信电学院 新闻（2026-11-24 报道）",
+        "url": "http://www.isee.zju.edu.cn/2026/1124/c80651a3230642/page.htm",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "举办于 11/19，报道于 11/24。"
+    },
+    {
+      "id": "e_20261120_isee_huawei",
+      "title": "信电学院本科生走进华为杭州研究所",
+      "organizer_org_id": "o_isee",
+      "venue_id": null,
+      "venue_name_raw": "华为杭州研究所（校外）",
+      "campus": "off_campus",
+      "start_at": "2026-11-20",
+      "end_at": "2026-11-20",
+      "time_precision": "day",
+      "recurrence": null,
+      "public": false,
+      "tags": ["企业走访", "就业", "信电"],
+      "source": {
+        "title": "信电学院 新闻（2026-11-21 报道）",
+        "url": "http://www.isee.zju.edu.cn/2026/1121/c80651a3229950/page.htm",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "报名制，已结束。"
+    },
+    {
+      "id": "e_control_weekly_2026w48",
+      "title": "控制学院事务周：奖教金申报 / 本科毕设开题 / 优博遴选",
+      "organizer_org_id": "o_cse",
+      "venue_id": null,
+      "venue_name_raw": "控制学院楼内会议室",
+      "campus": "yuquan",
+      "start_at": "2026-11-25",
+      "end_at": "2026-11-27",
+      "time_precision": "day",
+      "recurrence": null,
+      "public": false,
+      "tags": ["申报", "答辩", "学院事务"],
+      "source": {
+        "title": "控制学院 通知公告",
+        "url": "http://www.cse.zju.edu.cn/",
+        "retrieved_at": "2026-11-27"
+      },
+      "note": "非公开事务节点，占用学院会议室但不对外开放。"
+    }
+  ]
+}

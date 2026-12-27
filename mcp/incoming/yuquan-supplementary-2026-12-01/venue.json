@@ -1,0 +1,1409 @@
+{
+  "schema_version": "1.1",
+  "data_as_of": "2026-11-30",
+  "note": "玉泉校区补充场所批次（30 条）：来自 place-context 的 x_ 实体，别名与类别按 docs/SUPPLEMENTARY-ALIASES-DRAFT.md 定稿。生活区（x_yq_living）不在此批：它是片区不是点位，归 zone 层。",
+  "items": [
+    {
+      "id": "v_yq_main_gate",
+      "name": "玉泉校区正大门",
+      "aliases": [
+        "正大门",
+        "玉泉正门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区正大门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "正门",
+        "出入口",
+        "地标",
+        "集合"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区主入口，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段与校外人员入校登记方式未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_electrical",
+      "name": "电机工程实验楼",
+      "aliases": [
+        "电机楼",
+        "电机实验楼",
+        "电机工程楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 电机工程实验楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "电气",
+        "电机"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_zetong",
+      "name": "则通楼",
+      "aliases": [
+        "则通"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 则通楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内院系归属与开放规则未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内所属院系未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_li_dasan",
+      "name": "李达三能源楼",
+      "aliases": [
+        "李达三",
+        "能源楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 李达三能源楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "能源",
+        "动力"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列能源方向科研楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cryogenics",
+      "name": "低温楼",
+      "aliases": [
+        "低温"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 低温楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "低温",
+        "制冷"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列低温方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hydraulics",
+      "name": "液压楼",
+      "aliases": [
+        "液压"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 液压楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "液压",
+        "流体"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列液压方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_math",
+      "name": "永谦数学大楼",
+      "aliases": [
+        "数学大楼",
+        "永谦数学"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 永谦数学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学院楼",
+        "数学",
+        "教学楼",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列数学学科楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_ouyang",
+      "name": "欧阳纯美楼",
+      "aliases": [
+        "欧阳纯美"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 欧阳纯美楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内院系归属未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内所属院系未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_business",
+      "name": "邵逸夫工商管理楼",
+      "aliases": [
+        "工商管理楼",
+        "管院大楼",
+        "邵逸夫工商楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 邵逸夫工商管理楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学院楼",
+        "管理",
+        "MBA",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列管理学院楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_polymer",
+      "name": "高分子大楼",
+      "aliases": [
+        "高分子"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 高分子大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "高分子",
+        "材料"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列高分子方向科研楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hightech",
+      "name": "高科技楼",
+      "aliases": [
+        "高科技"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 高科技楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "办公"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。用途细分未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内单位与用途未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_thermal",
+      "name": "热能实验室楼",
+      "aliases": [
+        "热能楼",
+        "热能实验室"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 热能实验室楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "热能",
+        "燃烧"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列热能方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_zhiyuan",
+      "name": "智泉大楼",
+      "aliases": [
+        "智泉"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 智泉大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "办公"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内单位未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内单位与用途未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_science_engineering",
+      "name": "科工楼",
+      "aliases": [
+        "科工"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 科工楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "工程"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_biomed_old",
+      "name": "生仪楼",
+      "aliases": [
+        "生仪"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 生仪楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "生仪",
+        "生物医学工程",
+        "仪器"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列生仪方向科研楼；与「周亦卿科技楼」是两处，勿混。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_industry_office",
+      "name": "产业办公楼",
+      "aliases": [
+        "产业楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "office_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 产业办公楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "办公",
+        "产业",
+        "企业"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列产业办公用房。入驻单位未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "入驻单位与是否对外开放未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hospital",
+      "name": "校医院",
+      "aliases": [
+        "浙大校医院",
+        "玉泉校医院"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "medical",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 校医院",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "12:00"
+          },
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "13:30",
+            "close": "17:00"
+          }
+        ],
+        "note": "周一至周五 08:00–12:00、13:30–17:00 常规门诊；周六白天加班门诊、周日白天加强急诊，17:00 后夜门诊及急诊；法定节假日另告。科室安排需分日核对。"
+      },
+      "tags": [
+        "校医院",
+        "医疗",
+        "门诊",
+        "急诊"
+      ],
+      "source": {
+        "title": "浙江大学校医院：医院介绍",
+        "url": "https://zdyy.zju.edu.cn/37594/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_hospital_intro"
+      ],
+      "visibility": "public",
+      "note": "校医院玉泉医疗点。公开电话 0571-87952104；急诊 0571-87953120 / 0571-87951434。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "各科室具体开诊日未逐科核实。",
+        "法定节假日门诊安排未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_international",
+      "name": "竺可桢国际教育大楼",
+      "aliases": [
+        "竺可桢大楼",
+        "国际教育大楼",
+        "竺可桢"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 竺可桢国际教育大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "国际教育",
+        "培训",
+        "会议"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列国际教育用途楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_north_gate",
+      "name": "玉泉校区北门",
+      "aliases": [
+        "北门",
+        "玉泉北门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区北门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "北门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区北侧校门，官方平面图图例所列。北门内即邮递服务站。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_xinqiao_gate",
+      "name": "玉泉校区新桥门",
+      "aliases": [
+        "新桥门",
+        "玉泉新桥门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区新桥门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区校门，官方平面图图例所列；门内有新桥门足球场。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_xiaoqiao_gate",
+      "name": "玉泉校区小桥门",
+      "aliases": [
+        "小桥门",
+        "玉泉小桥门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区小桥门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区校门，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_south_gate",
+      "name": "玉泉校区南门",
+      "aliases": [
+        "南门",
+        "玉泉南门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区南门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区南侧校门，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_post",
+      "name": "玉泉校区北门邮递服务站",
+      "aliases": [
+        "北门邮局",
+        "邮递服务站",
+        "邮局"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区北门邮递服务站",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:30",
+            "close": "19:00"
+          }
+        ],
+        "note": "人工服务 08:30–19:00，自助服务 24 小时；节假日与临时变更另核。"
+      },
+      "tags": [
+        "邮政",
+        "快递",
+        "寄件",
+        "取件",
+        "服务窗口"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：邮政服务",
+        "url": "https://zulg.zju.edu.cn/guide/post.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_post"
+      ],
+      "visibility": "public",
+      "note": "位于玉泉校区北门。公开电话 0571-87953100。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "节假日服务时间未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_campus_card",
+      "name": "玉泉校区校园卡服务部",
+      "aliases": [
+        "校园卡服务部",
+        "校园卡中心",
+        "校园卡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区校园卡服务部",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行服务时段。"
+      },
+      "tags": [
+        "校园卡",
+        "办卡",
+        "充值",
+        "服务窗口"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于民族餐厅北面。公开电话 0571-87951505。服务时段未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "服务窗口开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_office",
+      "name": "玉泉校区行政楼",
+      "aliases": [
+        "行政楼",
+        "玉泉行政楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "office_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区行政楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "行政办公时间与访客规则未核实；会议室仅向校内正式组织经审核开放。"
+      },
+      "tags": [
+        "办公",
+        "行政",
+        "办事"
+      ],
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_faq"
+      ],
+      "visibility": "public",
+      "note": "校区行政办公用房。会议室规则：仅向校内正式组织经审核开放，需场馆申请，禁止吸烟和用餐（FAQ 未标日期，现行规则需复核）。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "行政办公时间与访客登记规则未核实。",
+        "会议室申请规则未标注生效日期。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_yong_square",
+      "name": "玉泉校区永谦广场",
+      "aliases": [
+        "永谦广场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "plaza",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区永谦广场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "室外公共场所，办活动需申请：校内师生经校务服务网「室外公共场所活动申请」（事项 Z1764）。"
+      },
+      "tags": [
+        "广场",
+        "户外",
+        "活动",
+        "集会"
+      ],
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_faq"
+      ],
+      "visibility": "public",
+      "note": "室外广场。外单位原则上不得开展推广营销，合作单位确需服务师生须经校内部门代申请。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "日常开放是否有围挡或临时占用未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_yong",
+      "name": "麦思威永谦活动中心店",
+      "aliases": [
+        "麦思威永谦店",
+        "永谦咖啡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威永谦活动中心店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "10:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "09:00",
+            "close": "19:00"
+          }
+        ],
+        "note": "工作日 10:00–20:00；周末及节假日 09:00–19:00。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于永谦学生活动中心，麦思威咖啡门店。节假日按休息日时段。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_j4",
+      "name": "麦思威教四店",
+      "aliases": [
+        "麦思威教四",
+        "教四咖啡",
+        "麦思威教四店"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威教四店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "18:50"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "note": "工作日 08:00–18:50；周末及节假日 08:00–17:00。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于第四教学楼一楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_cs",
+      "name": "麦思威计算机学院店",
+      "aliases": [
+        "麦思威计算机店",
+        "计算机学院咖啡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威计算机学院店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "服务页标注维修改造中，不能据旧时段推断正在营业。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于曹光彪楼一楼。服务页标维修改造中，营业状态待核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "是否已恢复营业未核实；恢复日期未知。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_bus",
+      "name": "玉泉校区校际交通服务",
+      "aliases": [
+        "校际班车",
+        "校车",
+        "班车"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区校际交通服务",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "班车时刻与实时路径未核实；本科生活动乘车按院系预约码在浙大钉预约，未预约乘坐受末站余座等限制。"
+      },
+      "tags": [
+        "班车",
+        "校车",
+        "交通",
+        "通勤"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：交通服务",
+        "url": "https://zulg.zju.edu.cn/guide/traffic.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_transit"
+      ],
+      "visibility": "public",
+      "note": "只保留官方交通服务入口：浙大后勤公众号或浙江大学综合服务网班车查询。2026-11-30 时刻表未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "当前班车时刻表未核实。",
+        "校外访客能否乘车未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    }
+  ]
+}

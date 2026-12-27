@@ -1,0 +1,32 @@
+{
+  "name": "locus-mcp",
+  "version": "0.1.0",
+  "description": "Locus 本地 MCP 能力包：玉泉场地/活动/学术/地点知识 + Agent Host",
+  "type": "module",
+  "private": true,
+  "bin": {
+    "locus-mcp": "src/server.mjs"
+  },
+  "scripts": {
+    "start": "node src/server.mjs",
+    "try": "node scripts/try-tools.mjs",
+    "inspect": "npx --yes @modelcontextprotocol/inspector node src/server.mjs",
+    "guards": "node scripts/guards.mjs",
+    "coords:apply": "node scripts/apply-coords.mjs",
+    "knowledge:import": "node scripts/import-knowledge.mjs",
+    "academic:import": "node scripts/import-academic.mjs",
+    "academic:check": "node scripts/import-academic.mjs",
+    "smoke": "node scripts/smoke-mcp.mjs",
+    "context:import": "node scripts/import-context.mjs",
+    "context:check": "node scripts/import-context.mjs",
+    "accept": "node scripts/accept-context.mjs",
+    "eval": "node scripts/qy-eval.mjs"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "^1.20.0",
+    "zod": "^3.23.8"
+  }
+}

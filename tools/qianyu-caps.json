@@ -1,0 +1,57 @@
+{
+  "schema_version": 2,
+  "base": "https://aicloud.amap.com/rest/api/qianyu/",
+  "endpoint": "mcp",
+  "transport": "mcp-http",
+  "source": "tools/list @ 2026-12-02：服务端暴露 24 个工具，此处只列本项目用得到的。工具名与入参由服务端 schema 给出，不做路径猜测。",
+  "notes": [
+    "鉴权：请求头 key: <千舆 Key>；Body 为 JSON-RPC 2.0（method = tools/list | tools/call）。",
+    "业务失败码在 result.content[0].text 的 JSON 里（code≠0），HTTP 仍是 200。",
+    "code 4075 = 围栏内候选超过 10000，须缩小半径或减少统计维度，不是故障。",
+    "isochrone / grid_traffic_stats / crowd_* 是异步任务（taskId + get_task_status），本机尚未接轮询。"
+  ],
+  "items": [
+    {
+      "id": "geo",
+      "tool": "geo",
+      "purpose": "地址 → 高德 GCJ-02 坐标。鉴权探针也用它：这条通，说明 Key 与网络都通。",
+      "verified": true,
+      "sync": true
+    },
+    {
+      "id": "poi_stats",
+      "tool": "poi_category_stats",
+      "purpose": "围栏内 POI 分类/关键词计数与明细（「3km 内有多少家咖啡馆」靠它）。圆形半径 100–10000m。",
+      "verified": true,
+      "sync": true
+    },
+    {
+      "id": "text_search",
+      "tool": "text_search",
+      "purpose": "关键词地点检索（城市级，用于「这个品牌在这座城市有哪些点」）。",
+      "verified": true,
+      "sync": true
+    },
+    {
+      "id": "isochrone",
+      "tool": "isochrone",
+      "purpose": "等时圈边界（异步：taskId → get_task_status → get_task_result）。",
+      "verified": true,
+      "sync": false
+    },
+    {
+      "id": "grid_traffic",
+      "tool": "grid_traffic_stats",
+      "purpose": "网格客流 / 常驻规模 / 工作日节假日对比（异步）。",
+      "verified": true,
+      "sync": false
+    },
+    {
+      "id": "crowd_profile",
+      "tool": "crowd_aggregate_profile",
+      "purpose": "多地点人群并集画像（异步，隐私阈值由服务端判定）。",
+      "verified": true,
+      "sync": false
+    }
+  ]
+}

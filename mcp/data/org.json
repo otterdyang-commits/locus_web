@@ -1,0 +1,440 @@
+{
+  "schema_version": "1.1",
+  "data_as_of": "2026-11-30",
+  "note": "单位/主办方表。campus 表示当前办学主体所在校区；有些学院在玉泉与紫金港都有活动，以 building_venue_id 为准。",
+  "items": [
+    {
+      "id": "o_cs",
+      "name": "浙江大学计算机科学与技术学院",
+      "short_name": "计算机学院",
+      "aliases": [
+        "浙大计算机学院",
+        "CS",
+        "计算机学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_cgb",
+      "website": "https://www.cs.zju.edu.cn/",
+      "verified": "official_site_footer",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory",
+        "s_cs2026"
+      ],
+      "presence_scope": "documented_partial_presence",
+      "current_address_verified": false,
+      "note": "2026年采购公告证明计算机学院与曹光彪主楼展陈项目关联，非全院独占",
+      "evidence_ids": [
+        "ev_0257",
+        "ev_0262"
+      ]
+    },
+    {
+      "id": "o_isee",
+      "name": "浙江大学信息与电子工程学院",
+      "short_name": "信电学院",
+      "aliases": [
+        "浙大信电学院",
+        "ISEE",
+        "信电学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_j1",
+      "website": "https://www.isee.zju.edu.cn/",
+      "verified": "official_news_2026_11",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory",
+        "s_j1_2025"
+      ],
+      "presence_scope": "documented_partial_presence",
+      "current_address_verified": false,
+      "note": "2025装修工程证明信电学院有本楼使用空间，2026全院驻地范围未核",
+      "evidence_ids": [
+        "ev_0259",
+        "ev_0261"
+      ]
+    },
+    {
+      "id": "o_opt",
+      "name": "浙江大学光电科学与工程学院",
+      "short_name": "光电学院",
+      "aliases": [
+        "浙大光电学院",
+        "OPT",
+        "光电学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_j3",
+      "website": "https://opt.zju.edu.cn/",
+      "verified": "official_event_page",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "identity_verified_current_full_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": "机构名称经官方目录确认；campus为null不表示机构不在玉泉，而是不将分散驻地压成一个校区。",
+      "evidence_ids": [
+        "ev_0258"
+      ]
+    },
+    {
+      "id": "o_cse",
+      "name": "浙江大学控制科学与工程学院",
+      "short_name": "控制学院",
+      "aliases": [
+        "浙大控制学院",
+        "CSE",
+        "控制学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": null,
+      "building_note": "工控类楼群，具体楼号待学院官网「联系我们」核实",
+      "website": "https://cse.zju.edu.cn/",
+      "verified": "official_notice_only",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "identity_verified_current_full_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": "机构名称经官方目录确认；campus为null不表示机构不在玉泉，而是不将分散驻地压成一个校区。",
+      "evidence_ids": [
+        "ev_0253"
+      ]
+    },
+    {
+      "id": "o_math",
+      "name": "浙江大学数学科学学院",
+      "short_name": "数学学院",
+      "aliases": [
+        "浙大数学学院"
+      ],
+      "campus": "zijingang",
+      "building_venue_id": null,
+      "building_note": "紫金港海纳苑 2 幢，不在玉泉",
+      "website": "http://www.math.zju.edu.cn/",
+      "verified": "official_activity_page"
+    },
+    {
+      "id": "o_zju",
+      "name": "浙江大学",
+      "short_name": "浙大",
+      "aliases": [
+        "浙大",
+        "校方"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://www.zju.edu.cn/",
+      "verified": "official_lecture_page",
+      "source": {
+        "title": "浙江大学：联系方式",
+        "url": "https://www.zju.edu.cn/550/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_location"
+      ],
+      "presence_scope": "service_operator",
+      "current_address_verified": false,
+      "evidence_ids": [
+        "ev_0248"
+      ]
+    },
+    {
+      "id": "o_zju_library",
+      "name": "浙江大学图书馆",
+      "short_name": "浙大图书馆",
+      "aliases": [
+        "浙大图书馆"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_library",
+      "website": "https://libweb.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学图书馆：玉泉分馆导览",
+        "url": "https://libweb.zju.edu.cn/56683/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_lib_intro"
+      ],
+      "presence_scope": "yuquan_branch_not_entire_organization",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0249"
+      ]
+    },
+    {
+      "id": "o_zju_logistics",
+      "name": "浙江大学后勤集团",
+      "short_name": "浙大后勤",
+      "aliases": [
+        "浙大后勤"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://zulg.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_dining"
+      ],
+      "presence_scope": "service_operator",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0250"
+      ]
+    },
+    {
+      "id": "o_zju_sports",
+      "name": "浙江大学公共体育与艺术部",
+      "short_name": "体艺部",
+      "aliases": [
+        "体艺部"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://www.tyys.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_sports"
+      ],
+      "presence_scope": "service_publisher",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0251"
+      ]
+    },
+    {
+      "id": "o_zju_hospital",
+      "name": "浙江大学校医院",
+      "short_name": "校医院",
+      "aliases": [
+        "校医院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": null,
+      "website": "https://zdyy.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学校医院：医院介绍",
+        "url": "https://zdyy.zju.edu.cn/37594/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_hospital_intro"
+      ],
+      "presence_scope": "yuquan_medical_point_not_whole_hospital",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0252"
+      ]
+    },
+    {
+      "id": "o_bme",
+      "name": "浙江大学生物医学工程与仪器科学学院",
+      "short_name": "生仪学院",
+      "aliases": [
+        "生仪学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_biomed",
+      "website": "https://www.cbeis.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory",
+        "s_org_directory"
+      ],
+      "presence_scope": "documented_partial_presence",
+      "current_address_verified": false,
+      "note": "官方目录列生物医学工程和仪器学系办公地址玉泉周亦卿楼，未标更新时间",
+      "evidence_ids": [
+        "ev_0254",
+        "ev_0263"
+      ]
+    },
+    {
+      "id": "o_ee",
+      "name": "浙江大学电气工程学院",
+      "short_name": "电气学院",
+      "aliases": [
+        "电气学院"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://ee.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "identity_verified_current_full_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": "机构名称经官方目录确认；campus为null不表示机构不在玉泉，而是不将分散驻地压成一个校区。",
+      "evidence_ids": [
+        "ev_0255"
+      ]
+    },
+    {
+      "id": "o_energy",
+      "name": "浙江大学能源工程学院",
+      "short_name": "能源学院",
+      "aliases": [
+        "能源学院"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://www.doe.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "identity_verified_current_full_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": "机构名称经官方目录确认；campus为null不表示机构不在玉泉，而是不将分散驻地压成一个校区。",
+      "evidence_ids": [
+        "ev_0256"
+      ]
+    },
+    {
+      "id": "o_iczu",
+      "name": "浙江大学国际教育学院",
+      "short_name": "国际教育学院",
+      "aliases": [
+        "国际教育学院"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://iczu.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学国际教育学院：联系我们",
+        "url": "https://iczu.zju.edu.cn/lxwm_62704/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_iczu"
+      ],
+      "presence_scope": "identity_verified_current_full_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": "机构名称经官方目录确认；campus为null不表示机构不在玉泉，而是不将分散驻地压成一个校区。",
+      "evidence_ids": [
+        "ev_0260"
+      ]
+    },
+    {
+      "id": "o_aeronautics",
+      "name": "浙江大学航空航天学院",
+      "short_name": "航空航天学院",
+      "aliases": [
+        "航空航天学院"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_j5",
+      "website": "https://saa.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "directory_department_office",
+      "current_address_verified": false,
+      "note": "官方目录航空航天系、工程力学系列玉泉教五；未知更新时间，需学期复核。",
+      "evidence_ids": [
+        "ev_0264"
+      ]
+    },
+    {
+      "id": "o_polymer",
+      "name": "浙江大学高分子科学与工程学系",
+      "short_name": "高分子系",
+      "aliases": [
+        "高分子系"
+      ],
+      "campus": null,
+      "building_venue_id": null,
+      "website": "https://polymer.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学：学院（系）目录",
+        "url": "https://www.zju.edu.cn/599/listm.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_org_directory"
+      ],
+      "presence_scope": "identity_only_current_campus_unconfirmed",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0265"
+      ]
+    },
+    {
+      "id": "o_union",
+      "name": "浙江大学工会",
+      "short_name": "浙大工会",
+      "aliases": [
+        "浙大工会"
+      ],
+      "campus": "yuquan",
+      "building_venue_id": "v_yq_faculty_activity",
+      "website": "https://zdgh.zju.edu.cn/",
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_faq"
+      ],
+      "presence_scope": "faculty_activity_service_operator",
+      "current_address_verified": false,
+      "note": null,
+      "evidence_ids": [
+        "ev_0266"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5460 @@
+{
+  "schema_version": "1.1",
+  "data_as_of": "2026-11-30",
+  "note": "场地表。coord 为 null 表示尚未落坐标，必须离线用高德 Geocoding 批量补齐后再上导航类功能，不要手填估算值。",
+  "items": [
+    {
+      "id": "v_yq_yongqian",
+      "name": "浙江大学永谦学生活动中心",
+      "aliases": [
+        "永谦活动中心",
+        "永谦",
+        "永谦剧场",
+        "学生活动中心",
+        "永谦B座"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "activity_center",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B023B18954",
+      "amap_search_hint": "浙江大学玉泉校区 浙江大学永谦学生活动中心",
+      "coord": {
+        "lng": 120.124075,
+        "lat": 30.265205,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "floors": [
+        {
+          "level": 1,
+          "functions": [
+            "学生活动空间",
+            "琴房",
+            "研究生艺术团排练厅",
+            "就业咨询室",
+            "面试间"
+          ]
+        },
+        {
+          "level": 2,
+          "functions": [
+            "会议培训",
+            "舞蹈排练室"
+          ]
+        },
+        {
+          "level": 3,
+          "functions": [
+            "多功能厅"
+          ]
+        }
+      ],
+      "capacity": {
+        "theater_seats": 1100,
+        "building_area_sqm": 7000
+      },
+      "access": {
+        "mode": "scheduled",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "晚会",
+        "演唱会",
+        "社团",
+        "讲座",
+        "招聘",
+        "琴房",
+        "练琴",
+        "排练",
+        "舞蹈",
+        "剧场",
+        "就业",
+        "学生活动"
+      ],
+      "source": {
+        "title": "浙江大学官方发布：永谦学生活动中心升级（澎湃号）",
+        "url": "https://www.thepaper.cn/newsDetail_forward_31827118",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "升级改造于 2025 年完成；地图上另收录「永谦学生活动中心-A 座」（知泉路）。",
+      "coord_source": {
+        "method": "public_amap_poi_page_and_prior_jsapi_consistency",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区永谦学生活动中心",
+        "distance_to_zone_center_m": 240,
+        "source_id": "s_amap_yong",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_amap_yong",
+        "s_location",
+        "s_yong"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0066"
+        ],
+        "practical": [
+          "ev_0068"
+        ]
+      },
+      "official_map_legend_no": 39,
+      "rooms": [
+        "琴房",
+        "舞蹈排练空间",
+        "就业咨询与面试空间"
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "玉泉校区集学生文化活动与就业服务于一体的活动中心，2025年完成升级改造。",
+      "history": [
+        {
+          "year": 2025,
+          "date": "2025-10",
+          "type": "renovation",
+          "event": "改造升级后的活动中心重新面向师生提供活动与服务空间。",
+          "people": [],
+          "source": {
+            "title": "浙江大学官方发布：永谦学生活动中心升级（澎湃号）",
+            "url": "https://www.thepaper.cn/newsDetail_forward_31827118",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0069"
+          ]
+        },
+        {
+          "year": 1997,
+          "type": "founding",
+          "event": "百年校庆之际，校友汤永谦与姚文琴捐赠建设活动中心。",
+          "people": [
+            "汤永谦",
+            "姚文琴"
+          ],
+          "source": {
+            "title": "浙江大学官方发布：永谦学生活动中心升级（澎湃号）",
+            "url": "https://www.thepaper.cn/newsDetail_forward_31827118",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0071"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {
+        "facilities": [
+          "琴房",
+          "舞蹈排练空间",
+          "就业服务空间"
+        ],
+        "rules": [
+          "报道说明琴房可线上预约；具体资格、入口、收费和当前余量需向运营方确认。"
+        ],
+        "good_for": [
+          "练琴",
+          "排练",
+          "参加已确认的文艺或就业活动"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "各区域开放时间不同，不能把整栋楼设为“无活动不开放”。",
+        "琴房预约入口、当前规则与是否面向校外访客尚未核实。",
+        "B108的12月8日招聘宣讲仅获得平台转载，原就业网页读取失败。",
+        "剧场具体楼层和准确座位数没有在本轮来源中确认；不沿用旧库1100座。",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 scheduled"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_library",
+      "name": "浙江大学图书馆玉泉分馆",
+      "aliases": [
+        "图书馆",
+        "玉泉分馆",
+        "浙大图书馆玉泉分馆",
+        "玉泉图书馆",
+        "玉泉校区图书馆"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "library",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B023B189IL",
+      "amap_search_hint": "浙江大学玉泉校区 浙江大学图书馆玉泉分馆",
+      "coord": {
+        "lng": 120.120241,
+        "lat": 30.263007,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "capacity": {
+        "building_area_sqm": 25542,
+        "volumes": 1700000,
+        "seats": 1100
+      },
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "流通借阅大厅（200）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:30",
+            "close": "17:30"
+          },
+          {
+            "label": "自修室（301）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "07:00",
+            "close": "22:30"
+          },
+          {
+            "label": "教师研究生阅览室（300）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:30",
+            "close": "17:30"
+          },
+          {
+            "label": "理工科参考书阅览室（401）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:30",
+            "close": "21:50"
+          },
+          {
+            "label": "查收查引取件服务点（411，上午）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:30",
+            "close": "12:00"
+          },
+          {
+            "label": "查收查引取件服务点（411，下午）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "13:30",
+            "close": "17:30"
+          },
+          {
+            "label": "报刊阅览室（501）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:30",
+            "close": "21:50"
+          }
+        ],
+        "note": "常规分区开放时间，寒暑假和法定假日另行通知。校园准入与入馆资格需分别满足；300室和411取件点周末不开放。"
+      },
+      "tags": [
+        "自习",
+        "讲座",
+        "展览",
+        "借阅",
+        "图书馆",
+        "借书",
+        "阅览",
+        "座位预约"
+      ],
+      "source": {
+        "title": "浙江大学图书馆：玉泉分馆导览",
+        "url": "https://libweb.zju.edu.cn/56683/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "hours 为总馆参考时段，玉泉分馆精确时段需在官网切换分馆查询。",
+      "coord_source": {
+        "method": "amap-jsapi-place-search",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区图书馆",
+        "distance_to_zone_center_m": 518
+      },
+      "source_ids": [
+        "s_archive",
+        "s_hours",
+        "s_lib_intro",
+        "s_lib_rules",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0057"
+        ],
+        "practical.rules": [
+          "ev_0058"
+        ],
+        "practical.pitfalls": [
+          "ev_0059"
+        ],
+        "practical.good_for": [
+          "ev_0060"
+        ]
+      },
+      "official_map_legend_no": 25,
+      "rooms": [
+        "200流通借阅大厅",
+        "300教师研究生阅览室",
+        "301自修室",
+        "401理工科参考书阅览室",
+        "411查收查引取件服务点",
+        "501报刊阅览室"
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "玉泉校区的理工学科图书馆；不同阅览空间实行不同开放时段。",
+      "history": [
+        {
+          "year": 1982,
+          "date": "1982-04",
+          "type": "founding",
+          "event": "玉泉图书馆正式投入使用。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：全宗指南（校舍建设史）",
+            "url": "https://acv.zju.edu.cn/site/bggk_qzzn.html",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0061"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "借书须先具备已开通的图书馆功能，并激活借书权限。",
+          "其他未自动开通人员须按官方开通办法办理，不因获准进校就自动获得借书资格。",
+          "普通图书可按馆方借还规则办理外借。"
+        ],
+        "pitfalls": [
+          "校园获准进入不等于获得图书馆入馆资格。",
+          "不能把主阅览区22:30的结束时刻套用到所有房间。"
+        ],
+        "good_for": [
+          "阅读",
+          "查资料",
+          "自习"
+        ]
+      },
+      "user_priorities": [
+        "今天哪个阅览区几点关门",
+        "校外访客能不能入馆",
+        "如何预约座位",
+        "哪里能借书",
+        "流通借阅大厅在哪个房间"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "是否有2026年11月30日当天的临时闭馆通知，尚未取得实时确认。",
+        "最新座位数量、占用和预约余量未核实。",
+        "简介称1982年落成开放；档案馆写1982年4月正式使用，已有更细时间出处。",
+        "coord_status 本批未核实（提出 pending），沿用库中原值 verified"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_tiyuguan",
+      "name": "浙江大学玉泉校区邵逸夫体育馆",
+      "aliases": [
+        "体育馆",
+        "邵体",
+        "邵逸夫体育馆健身房",
+        "邵逸夫体育馆",
+        "玉泉体育馆"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B023B19B4E",
+      "amap_search_hint": "浙江大学玉泉校区 浙江大学玉泉校区邵逸夫体育馆",
+      "coord": {
+        "lng": 120.123342,
+        "lat": 30.264511,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "access": {
+        "mode": "reservation",
+        "hours": [],
+        "reservation": {
+          "channel": "浙江大学公共体育与艺术部场馆中心",
+          "phone": "0571-88206667",
+          "lead_workdays": 10
+        },
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "健身",
+        "球类",
+        "校运会",
+        "训练",
+        "体育馆",
+        "篮球",
+        "室内运动"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "1990 年建成。",
+      "coord_source": {
+        "method": "public_amap_poi_page_and_prior_jsapi_consistency",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区邵逸夫体育馆",
+        "distance_to_zone_center_m": 244,
+        "source_id": "s_amap_gym",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_amap_gym",
+        "s_archive_1990",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0081"
+        ]
+      },
+      "official_map_legend_no": 38,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网地图列示的玉泉校区室内体育场馆；预约资格和当天可用项目需另查。",
+      "history": [
+        {
+          "year": 1990,
+          "date": "1990-10-16",
+          "type": "event",
+          "event": "玉泉校区邵逸夫体育馆举行落成典礼。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：1990年大事记",
+            "url": "https://acv.zju.edu.cn/site/ztby_dsj_view.html?content=&currow=120&pagesize=10&searchday=&searchmonth=&searchyear=",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0082"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "旧库建成年份1990不能直接作为施工完成时间；档案馆明确1990-10-16举行落成典礼，已按事件单独记录。",
+        "不能将团体借用提前10个工作日的旧规则视为每名个人运动都要提前10日。",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 reservation"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_track",
+      "name": "玉泉校区田径场",
+      "aliases": [
+        "田径场",
+        "操场",
+        "体育场",
+        "玉泉田径场",
+        "玉泉操场",
+        "玉泉跑道"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B0L27ZJDBE",
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区田径场",
+      "coord": {
+        "lng": 120.124417,
+        "lat": 30.263428,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "access": {
+        "mode": "reservation",
+        "hours": [],
+        "reservation": {
+          "channel": "浙江大学公共体育与艺术部",
+          "phone": "0571-88206667",
+          "lead_workdays": 10
+        },
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "跑步",
+        "夜跑",
+        "校运会",
+        "田径",
+        "操场"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "具体开放起止时刻官方未公示，勿臆造。",
+      "coord_source": {
+        "method": "amap-jsapi-place-search",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区田径场",
+        "distance_to_zone_center_m": 114
+      },
+      "source_ids": [
+        "s_location",
+        "s_map",
+        "s_sports"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0083"
+        ]
+      },
+      "official_map_legend_no": 37,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "history": [
+        {
+          "year": 1999,
+          "type": "founding",
+          "event": "体艺部场馆介绍将玉泉田径场建成时间记为1999年。",
+          "people": [],
+          "source": {
+            "title": "浙江大学体艺部：场馆介绍",
+            "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0185"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "coord_status 本批未核实（提出 pending），沿用库中原值 verified",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 reservation"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_pool",
+      "name": "浙江大学玉泉校区游泳池",
+      "aliases": [
+        "游泳池",
+        "泳池",
+        "玉泉游泳池",
+        "玉泉室外游泳池",
+        "浙大玉泉泳池"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "pool",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B0FFFDB54S",
+      "amap_search_hint": "浙江大学玉泉校区 浙江大学玉泉校区游泳池",
+      "coord": {
+        "lng": 120.126234,
+        "lat": 30.26347,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "access": {
+        "mode": "seasonal",
+        "hours": [],
+        "season": {
+          "months": [
+            7,
+            8
+          ],
+          "example": "2024 年为 7/1–8/31，分场次入场"
+        },
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "游泳",
+        "暑期",
+        "泳池",
+        "室外泳池"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "source.url 为 null，属公众号发布，无可直链原文。",
+      "coord_source": {
+        "method": "public_amap_poi_page_and_prior_jsapi_consistency",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区游泳池",
+        "distance_to_zone_center_m": 61,
+        "source_id": "s_amap_pool",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_amap_pool",
+        "s_location",
+        "s_map",
+        "s_sports"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0089"
+        ]
+      },
+      "official_map_legend_no": 36,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "浙大玉泉校区内的室外游泳池，按本校独立高德POI核对位置。",
+      "history": [
+        {
+          "year": 1982,
+          "type": "founding",
+          "event": "体艺部介绍记玉泉室外泳池于1982年建成。",
+          "people": [],
+          "source": {
+            "title": "浙江大学体艺部：场馆介绍",
+            "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0186"
+          ]
+        },
+        {
+          "year": 2013,
+          "type": "renovation",
+          "event": "玉泉室外泳池于2013年翻修。",
+          "people": [],
+          "source": {
+            "title": "浙江大学体艺部：场馆介绍",
+            "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0187"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "2026年的开放季、票价、预约方式、水质公告和是否接待校外公众均未核实。",
+        "不沿用旧库“7—8月”作为每年固定开放月份。",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 seasonal"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j1",
+      "name": "第一教学大楼",
+      "aliases": [
+        "教一",
+        "一教",
+        "第一教学楼",
+        "教1",
+        "1教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第一教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "rooms": [
+        "奕电会议厅",
+        "奕电科技会议厅",
+        "102 报告厅"
+      ],
+      "access": {
+        "mode": "scheduled",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "报告",
+        "宣讲",
+        "招聘",
+        "会议",
+        "教学楼",
+        "上课",
+        "教室",
+        "信电学院",
+        "自习",
+        "报告厅",
+        "会议室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "坐标仍缺：高德 POI 库中「第一教学大楼」先后命中「浙江大学附属中学玉泉校区求是楼」与校区 POI「浙江大学(玉泉校区)」，均非本楼，已拒绝写入。属 1957 年省级文保建筑群（教一至教六、教十一）。可试关键词「浙江大学玉泉校区信电学院」（该院 building_venue_id 即本楼）后重新编码。",
+      "source_ids": [
+        "s_architecture",
+        "s_archive",
+        "s_j1_2025",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0004"
+        ],
+        "practical.facilities": [
+          "ev_0006"
+        ]
+      },
+      "official_map_legend_no": 33,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "信电学院装修工程于2025年10月15日通过竣工验收。",
+      "history": [
+        {
+          "year": 2025,
+          "date": "2025-10-15",
+          "type": "renovation",
+          "event": "信电学院装修工程于2025年10月15日通过竣工验收。",
+          "people": [],
+          "source": {
+            "title": "后勤集团：第一教学大楼信电学院装修工程竣工",
+            "url": "https://zulg.zju.edu.cn/info/3701/93797.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0005"
+          ]
+        },
+        {
+          "year": 1954,
+          "date": "1954",
+          "type": "founding",
+          "event": "第一教学大楼在1954年暑假前完成。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：全宗指南（校舍建设史）",
+            "url": "https://acv.zju.edu.cn/site/bggk_qzzn.html",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0189"
+          ]
+        },
+        {
+          "date": "1950s",
+          "type": "people",
+          "event": "校方建筑史报道将早期教一至教四的设计与何鸣岐关联。",
+          "people": [
+            "何鸣岐"
+          ],
+          "source": {
+            "title": "浙江大学校报：何鸣岐与玉泉早期建筑",
+            "url": "https://www.zju.edu.cn/2022/0408/c66108a2514991/pagem.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0190"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {
+        "facilities": [
+          "装修报道列有办公室、自习室、学术报告厅、会议室、院史展厅；不代表对公众开放。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 scheduled"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j3",
+      "name": "第三教学大楼",
+      "aliases": [
+        "教三",
+        "三教",
+        "第三教学楼",
+        "教3",
+        "3教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第三教学大楼",
+      "coord": {
+        "lng": 120.127265,
+        "lat": 30.265331,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "approx",
+      "rooms": [
+        "231 室",
+        "440 会议室"
+      ],
+      "access": {
+        "mode": "scheduled",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "报告",
+        "讲坛",
+        "夏令营",
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "仅由高德地址解析得到（无 POI id），误差可能上百米，只可用于粗定位，不要据此导航；有 POI 命中后应升级为 verified。",
+      "coord_source": {
+        "method": "amap-jsapi-geocoder",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "第三教学大楼（地址解析）",
+        "distance_to_zone_center_m": 259
+      },
+      "source_ids": [
+        "s_architecture",
+        "s_archive",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0010"
+        ]
+      },
+      "official_map_legend_no": 31,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "history": [
+        {
+          "year": 1954,
+          "date": "1954年末",
+          "type": "founding",
+          "event": "第三教学大楼在1954年末建成。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：全宗指南（校舍建设史）",
+            "url": "https://acv.zju.edu.cn/site/bggk_qzzn.html",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0193"
+          ]
+        },
+        {
+          "date": "1950s",
+          "type": "people",
+          "event": "校方建筑史报道将早期教一至教四的设计与何鸣岐关联。",
+          "people": [
+            "何鸣岐"
+          ],
+          "source": {
+            "title": "浙江大学校报：何鸣岐与玉泉早期建筑",
+            "url": "https://www.zju.edu.cn/2022/0408/c66108a2514991/pagem.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0194"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "coord_status 本批未核实（提出 pending），沿用库中原值 approx",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 scheduled"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_cgb",
+      "name": "曹光彪大楼",
+      "aliases": [
+        "曹光彪楼",
+        "计算机学院大楼",
+        "曹楼",
+        "玉泉曹光彪楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B023B1BTYM",
+      "amap_search_hint": "浙江大学玉泉校区 曹光彪大楼",
+      "coord": {
+        "lng": 120.121204,
+        "lat": 30.259129,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "access": {
+        "mode": "scheduled",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学院",
+        "答辩",
+        "宣讲",
+        "校友",
+        "学院楼",
+        "计算机",
+        "办公"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "坐标取自高德 POI「浙江大学玉泉校区计算机学院」（B023B1BTYM，GCJ-02）；该 POI 用入驻单位名而非楼名，已由 org.json 中 o_cs 的 building_venue_id 核对为同一栋楼。可用于导航。",
+      "coord_source": {
+        "method": "amap-jsapi-place-search",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区计算机学院",
+        "distance_to_zone_center_m": 644
+      },
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0129"
+        ]
+      },
+      "official_map_legend_no": 8,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "旧库将计算机学院POI当作整栋楼坐标，现未重现实体匹配；学院是否整体在此办公也未核实。",
+        "coord_status 本批未核实（提出 pending），沿用库中原值 verified",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 scheduled"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_science",
+      "name": "浙江大学玉泉校区邵逸夫科学馆",
+      "aliases": [
+        "科学馆",
+        "邵科馆",
+        "邵逸夫科学馆",
+        "玉泉科学馆"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "science_hall",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": "B0FFI1W4EM",
+      "amap_search_hint": "浙江大学玉泉校区 浙江大学玉泉校区邵逸夫科学馆",
+      "coord": {
+        "lng": 120.119999,
+        "lat": 30.260618,
+        "crs": "GCJ-02"
+      },
+      "coord_status": "verified",
+      "access": {
+        "mode": "scheduled",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学术会议",
+        "论坛",
+        "国际交流",
+        "会务",
+        "科学馆",
+        "会议服务"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "note": "1987-10-26 落成。",
+      "coord_source": {
+        "method": "public_amap_poi_page_and_prior_jsapi_consistency",
+        "at": "2026-11-27T11:49:28.787Z",
+        "poi_name": "浙江大学玉泉校区邵逸夫科学馆",
+        "distance_to_zone_center_m": 626,
+        "source_id": "s_amap_science",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_amap_science",
+        "s_exam2024",
+        "s_location",
+        "s_map",
+        "s_science",
+        "s_science_history"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0075"
+        ]
+      },
+      "official_map_legend_no": 19,
+      "rooms": [
+        "212室（2024年三位一体招生面试考点）"
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "玉泉校区用于学术会议与会务的场馆；1987年10月26日举行落成典礼。",
+      "history": [
+        {
+          "year": 1987,
+          "date": "1987-10-26",
+          "type": "founding",
+          "event": "邵逸夫科学馆落成典礼在玉泉校区举行。",
+          "people": [],
+          "source": {
+            "title": "北美浙大校友会电子通讯：邵逸夫捐赠项目",
+            "url": "https://w.zjuaa.org/event/NCUAA_eNewsletter_20140118_No3.pdf",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "reported",
+          "evidence_ids": [
+            "ev_0076"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "access.mode 本批未核实（提出 unknown），沿用库中原值 scheduled"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j2",
+      "name": "第二教学大楼",
+      "aliases": [
+        "第二教学楼",
+        "教2",
+        "2教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第二教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_architecture",
+        "s_archive",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0007"
+        ]
+      },
+      "official_map_legend_no": 4,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [
+        {
+          "year": 1954,
+          "date": "1954",
+          "type": "founding",
+          "event": "第二教学大楼在1954年暑假前完成。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：全宗指南（校舍建设史）",
+            "url": "https://acv.zju.edu.cn/site/bggk_qzzn.html",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0191"
+          ]
+        },
+        {
+          "date": "1950s",
+          "type": "people",
+          "event": "校方建筑史报道将早期教一至教四的设计与何鸣岐关联。",
+          "people": [
+            "何鸣岐"
+          ],
+          "source": {
+            "title": "浙江大学校报：何鸣岐与玉泉早期建筑",
+            "url": "https://www.zju.edu.cn/2022/0408/c66108a2514991/pagem.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0192"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j4",
+      "name": "第四教学大楼",
+      "aliases": [
+        "第四教学楼",
+        "教4",
+        "4教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第四教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_architecture",
+        "s_archive",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0013"
+        ]
+      },
+      "official_map_legend_no": 15,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [
+        {
+          "year": 1956,
+          "date": "1956年初",
+          "type": "founding",
+          "event": "第四教学大楼在1956年初建成。",
+          "people": [],
+          "source": {
+            "title": "浙江大学档案馆：全宗指南（校舍建设史）",
+            "url": "https://acv.zju.edu.cn/site/bggk_qzzn.html",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0195"
+          ]
+        },
+        {
+          "date": "1950s",
+          "type": "people",
+          "event": "校方建筑史报道将早期教一至教四的设计与何鸣岐关联。",
+          "people": [
+            "何鸣岐"
+          ],
+          "source": {
+            "title": "浙江大学校报：何鸣岐与玉泉早期建筑",
+            "url": "https://www.zju.edu.cn/2022/0408/c66108a2514991/pagem.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0196"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j5",
+      "name": "第五教学大楼",
+      "aliases": [
+        "第五教学楼",
+        "教5",
+        "5教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第五教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室",
+        "航空航天学院",
+        "工程力学"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map",
+        "s_org_directory"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0016"
+        ]
+      },
+      "official_map_legend_no": 30,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j6",
+      "name": "第六教学大楼",
+      "aliases": [
+        "第六教学楼",
+        "教6",
+        "6教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第六教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map",
+        "s_teaching"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0022"
+        ]
+      },
+      "official_map_legend_no": 16,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "第六教学楼装修改造工程于2024年11月19日通过竣工验收。",
+      "significance": null,
+      "history": [
+        {
+          "year": 2024,
+          "date": "2024-11-19",
+          "type": "renovation",
+          "event": "第六教学楼装修改造工程于2024年11月19日通过竣工验收。",
+          "people": [],
+          "source": {
+            "title": "后勤集团：玉泉第六教学楼装修改造通过验收",
+            "url": "https://zulg.zju.edu.cn/info/1021/83777.htm",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0023"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j7",
+      "name": "第七教学大楼",
+      "aliases": [
+        "第七教学楼",
+        "教7",
+        "7教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第七教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0024"
+        ]
+      },
+      "official_map_legend_no": 26,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j8",
+      "name": "第八教学大楼",
+      "aliases": [
+        "第八教学楼",
+        "教8",
+        "8教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第八教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0027"
+        ]
+      },
+      "official_map_legend_no": 22,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j9",
+      "name": "第九教学大楼",
+      "aliases": [
+        "第九教学楼",
+        "教9",
+        "9教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第九教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0030"
+        ]
+      },
+      "official_map_legend_no": 7,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j10",
+      "name": "第十教学大楼",
+      "aliases": [
+        "第十教学楼",
+        "教10",
+        "10教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0033"
+        ]
+      },
+      "official_map_legend_no": 9,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j11",
+      "name": "第十一教学大楼",
+      "aliases": [
+        "第十一教学楼",
+        "教11",
+        "11教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十一教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0036"
+        ]
+      },
+      "official_map_legend_no": 34,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j12",
+      "name": "第十二教学大楼",
+      "aliases": [
+        "第十二教学楼",
+        "教12",
+        "12教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十二教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0039"
+        ]
+      },
+      "official_map_legend_no": 3,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j13",
+      "name": "第十三教学大楼",
+      "aliases": [
+        "第十三教学楼",
+        "教13",
+        "13教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十三教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0042"
+        ]
+      },
+      "official_map_legend_no": 35,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j14",
+      "name": "第十四教学大楼",
+      "aliases": [
+        "第十四教学楼",
+        "教14",
+        "14教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十四教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0045"
+        ]
+      },
+      "official_map_legend_no": 2,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_j18",
+      "name": "第十八教学大楼",
+      "aliases": [
+        "第十八教学楼",
+        "教18",
+        "18教"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 第十八教学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "上课",
+        "教室"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0048"
+        ]
+      },
+      "official_map_legend_no": 12,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_canteen_1",
+      "name": "玉泉校区第一食堂",
+      "aliases": [
+        "玉泉一食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校区8舍西面",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区第一食堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "早餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:30",
+            "close": "09:00"
+          },
+          {
+            "label": "中餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:15"
+          },
+          {
+            "label": "晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:00"
+          }
+        ],
+        "note": "官网常规供餐时段；准入、假日与临时调时需另核。第四食堂这一组仅适用一楼。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0090"
+        ],
+        "practical.rules": [
+          "ev_0094"
+        ]
+      },
+      "official_map_legend_no": 40,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_canteen_2",
+      "name": "玉泉校区第二食堂",
+      "aliases": [
+        "玉泉二食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校区怡膳堂西侧",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区第二食堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "一楼麦思威餐厅午餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:30"
+          },
+          {
+            "label": "一楼麦思威餐厅晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:30"
+          },
+          {
+            "label": "一楼生活空间",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "07:00",
+            "close": "20:00"
+          },
+          {
+            "label": "二楼午餐（只向教职工提供）",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:00"
+          },
+          {
+            "label": "二楼晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:30"
+          }
+        ],
+        "note": "各区域不同；二楼中餐为教职工服务，不把它作为所有访客均可使用的食堂。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮",
+        "咖啡",
+        "甜品"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0095"
+        ],
+        "practical.rules": [
+          "ev_0100"
+        ]
+      },
+      "official_map_legend_no": 43,
+      "floors": [
+        {
+          "level": 1,
+          "functions": [
+            "麦思威餐厅",
+            "生活空间（咖啡甜品等）"
+          ]
+        },
+        {
+          "level": 2,
+          "functions": [
+            "午餐自助及明档（教职工）",
+            "晚餐风味明档"
+          ]
+        }
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_canteen_3",
+      "name": "玉泉校区第三食堂",
+      "aliases": [
+        "玉泉三食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区第三食堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0101"
+        ]
+      },
+      "official_map_legend_no": 42,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "地图列第三食堂，现行供餐表未列其常规时段；是否更名或变更用途待核。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_canteen_4",
+      "name": "玉泉校区第四食堂",
+      "aliases": [
+        "玉泉四食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校医院对面",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区第四食堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "一楼早餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:30",
+            "close": "09:30"
+          },
+          {
+            "label": "一楼中餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:15"
+          },
+          {
+            "label": "一楼晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:00"
+          }
+        ],
+        "note": "官网常规供餐时段；准入、假日与临时调时需另核。第四食堂这一组仅适用一楼。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0104"
+        ],
+        "practical.rules": [
+          "ev_0108"
+        ]
+      },
+      "official_map_legend_no": 44,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_canteen_5",
+      "name": "玉泉校区第五食堂",
+      "aliases": [
+        "玉泉五食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区求是村64幢旁 玉泉校区第五食堂",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区第五食堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "早餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "06:30",
+            "close": "08:30"
+          },
+          {
+            "label": "中餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:00"
+          },
+          {
+            "label": "晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "18:00"
+          }
+        ],
+        "note": "官网常规供餐时段；准入、假日与临时调时需另核。第四食堂这一组仅适用一楼。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0109"
+        ],
+        "practical.rules": [
+          "ev_0113"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_yishantang",
+      "name": "玉泉怡膳堂",
+      "aliases": [
+        "怡膳堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校区12舍旁",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉怡膳堂",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "一楼午餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:30"
+          },
+          {
+            "label": "一楼晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:30"
+          },
+          {
+            "label": "一楼小火锅",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "22:00"
+          },
+          {
+            "label": "二楼玫瑰简餐/怡家馆午餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:00"
+          },
+          {
+            "label": "二楼玫瑰简餐/怡家馆晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "18:30"
+          },
+          {
+            "label": "二楼小乐惠午餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:30"
+          },
+          {
+            "label": "二楼小乐惠晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:30"
+          }
+        ],
+        "note": "分楼层与商户时段，不将小火锅22:00推广成整栋营业到22:00。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮",
+        "小火锅",
+        "小乐惠"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0114"
+        ],
+        "practical.rules": [
+          "ev_0119"
+        ]
+      },
+      "floors": [
+        {
+          "level": 1,
+          "functions": [
+            "地方风味小吃",
+            "小火锅"
+          ]
+        },
+        {
+          "level": 2,
+          "functions": [
+            "玫瑰简餐",
+            "怡家馆",
+            "小乐惠"
+          ]
+        }
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_liangyuan",
+      "name": "玉泉靓园",
+      "aliases": [
+        "靓园",
+        "玉泉靓园餐厅"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校区9舍旁",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉靓园",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "后勤餐饮页标注改造暂停；不把页面保留的旧供餐时段当作正在营业。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0123"
+        ]
+      },
+      "official_map_legend_no": 41,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网地图列有靓园；后勤现存餐饮页标注“改造暂停”。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_ethnic",
+      "name": "玉泉民族餐厅",
+      "aliases": [
+        "玉泉清真餐厅",
+        "玉泉民族食堂"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "canteen",
+      "address": "浙江省杭州市西湖区浙大路38号 玉泉校区怡膳堂右侧",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉民族餐厅",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "label": "中餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "11:00",
+            "close": "13:00"
+          },
+          {
+            "label": "晚餐",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "16:30",
+            "close": "19:00"
+          }
+        ],
+        "note": "官网常规供餐时段；准入、假日与临时调时需另核。第四食堂这一组仅适用一楼。"
+      },
+      "tags": [
+        "食堂",
+        "吃饭",
+        "餐饮"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_dining",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0124"
+        ],
+        "practical.rules": [
+          "ev_0128"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "后勤服务页列示的玉泉校区餐饮场所，以分区供餐时段和临时公告为准。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "仅采到常规供餐表，校外访客支付渠道、加价与就餐资格未核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_control",
+      "name": "工业控制研究所楼",
+      "aliases": [
+        "玉泉工控楼",
+        "工控新楼",
+        "工控老楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 工业控制研究所楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "控制学院",
+        "工控",
+        "学院楼"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0132"
+        ]
+      },
+      "official_map_legend_no": 10,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "地图把工业控制研究所列为一项；旧楼与新楼是否需要拆成两个独立场所、各门口坐标待核。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_biomed",
+      "name": "周亦卿科技楼",
+      "aliases": [
+        "周亦卿大楼",
+        "周亦卿科技大楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 周亦卿科技楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "生仪学院",
+        "生物医学工程",
+        "学院楼"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_map"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "field_evidence": {
+        "narrative": [
+          "ev_0135"
+        ]
+      },
+      "official_map_legend_no": 11,
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_faculty_activity",
+      "name": "玉泉校区教工活动中心",
+      "aliases": [
+        "玉泉教工活动中心"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "activity_center",
+      "address": "浙江省杭州市西湖区玉古路154号 浙江大学玉泉校区教职工活动中心",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区教工活动中心",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "reservation",
+        "hours": [
+          {
+            "label": "教职工活动中心上午",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:30",
+            "close": "12:00"
+          },
+          {
+            "label": "教职工活动中心下午",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "13:30",
+            "close": "17:30"
+          },
+          {
+            "label": "教职工活动中心晚间",
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "18:30",
+            "close": "21:00"
+          }
+        ],
+        "note": "校级FAQ未标日期：教职工按工会场地申请流程办理；周末按需开放，不能推定对公众开放。"
+      },
+      "tags": [
+        "教工活动",
+        "乒乓球",
+        "健身",
+        "瑜伽",
+        "排练",
+        "阅览",
+        "书画",
+        "摄影"
+      ],
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_faq",
+        "s_location"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0144"
+        ],
+        "practical.rules": [
+          "ev_0145"
+        ]
+      },
+      "floors": [
+        {
+          "level": 2,
+          "functions": [
+            "多功能厅",
+            "阅览室"
+          ]
+        },
+        {
+          "level": 5,
+          "functions": [
+            "乒乓球室",
+            "健身房",
+            "书画室",
+            "排练厅",
+            "培训室"
+          ]
+        },
+        {
+          "level": 6,
+          "functions": [
+            "瑜伽馆",
+            "摄影展示厅"
+          ]
+        }
+      ],
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "玉泉校区面向教职工的文体活动中心；校级FAQ列有多层活动空间和申请流程。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {
+        "rules": [
+          "校级FAQ指向工会网站下载场地申请表，提交活动中心办公室；现行流程请向工会核实。"
+        ]
+      },
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_gym_fitness",
+      "name": "玉泉校区邵逸夫体育馆健身房",
+      "aliases": [
+        "玉泉健身房",
+        "邵体健身房"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区邵逸夫体育馆健身房",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "健身",
+        "力量训练",
+        "体育馆"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0146"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "官网资料列示的玉泉校区场所；当前内部功能和到访条件需进一步核实。",
+      "significance": null,
+      "history": [
+        {
+          "year": 2015,
+          "type": "renovation",
+          "event": "玉泉体育馆地下健身房改造后投入使用。",
+          "people": [],
+          "source": {
+            "title": "浙江大学体艺部：场馆介绍",
+            "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+            "retrieved_at": "2026-11-30"
+          },
+          "confidence": "verified",
+          "evidence_ids": [
+            "ev_0188"
+          ]
+        }
+      ],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "体艺部简介索引只说明地下健身房与2015年改造；当前收费、预约和时段待核。",
+        "室内子场所没有独立入口坐标，不能沿用整馆POI进行重复定位。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_football_xinqiao",
+      "name": "玉泉校区新桥门足球场",
+      "aliases": [
+        "玉泉新桥门足球场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区新桥门足球场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "足球",
+        "足球场",
+        "新桥门"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0152"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_football_five",
+      "name": "玉泉校区五人制足球场",
+      "aliases": [
+        "玉泉五人制足球场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区五人制足球场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "五人制",
+        "足球",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0156"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_tennis_canteen",
+      "name": "玉泉校区学生食堂后网球场",
+      "aliases": [
+        "玉泉学生食堂后网球场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区学生食堂后网球场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "网球",
+        "网球场",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0160"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_tennis_dorm1",
+      "name": "玉泉校区一舍前网球场",
+      "aliases": [
+        "玉泉一舍前网球场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区一舍前网球场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "网球",
+        "网球场",
+        "一舍"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0164"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_basketball",
+      "name": "玉泉校区室外篮球场",
+      "aliases": [
+        "玉泉室外篮球场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "sports_field",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区室外篮球场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "篮球",
+        "室外篮球",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0168"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_badminton",
+      "name": "玉泉校区羽毛球房",
+      "aliases": [
+        "玉泉羽毛球房"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区羽毛球房",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "羽毛球",
+        "羽毛球房",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0172"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_table_tennis",
+      "name": "玉泉校区乒乓球房",
+      "aliases": [
+        "玉泉乒乓球房"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区乒乓球房",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "乒乓球",
+        "乒乓球房",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0176"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_volleyball",
+      "name": "玉泉校区排球房",
+      "aliases": [
+        "玉泉排球房"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区排球房",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "排球",
+        "排球房",
+        "运动"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0180"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_strength",
+      "name": "玉泉校区田径场运动队力量房",
+      "aliases": [
+        "玉泉田径场运动队力量房"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gym",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区田径场运动队力量房",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "力量训练",
+        "运动队",
+        "田径场"
+      ],
+      "source": {
+        "title": "浙江大学体艺部：场馆介绍",
+        "url": "https://www.tyys.zju.edu.cn/redir.php?catalog_id=172636",
+        "retrieved_at": "2026-11-30"
+      },
+      "visibility": "public",
+      "source_ids": [
+        "s_location",
+        "s_sports"
+      ],
+      "data_status": "public_source_checked",
+      "field_evidence": {
+        "narrative": [
+          "ev_0184"
+        ]
+      },
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30",
+      "narrative": "体艺部场馆介绍列示的玉泉体育设施；当前开放资格、收费及预约另核。",
+      "significance": null,
+      "history": [],
+      "lore": [],
+      "practical": {},
+      "user_priorities": [
+        "如何进入",
+        "什么时候开放",
+        "是否需要预约"
+      ],
+      "nearby": [],
+      "open_questions": [
+        "当前门禁、校外访客资格和准确开放时间未核实。",
+        "楼层、具名房间、容量与无障碍设施未获完整现行清单。",
+        "球场组为官方合并条目，未取得每片场地独立编号；不伪造单片坐标。"
+      ],
+      "editorial_fields": [
+        "user_priorities",
+        "open_questions"
+      ]
+    },
+    {
+      "id": "v_yq_main_gate",
+      "name": "玉泉校区正大门",
+      "aliases": [
+        "正大门",
+        "玉泉正门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区正大门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "正门",
+        "出入口",
+        "地标",
+        "集合"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区主入口，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段与校外人员入校登记方式未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_electrical",
+      "name": "电机工程实验楼",
+      "aliases": [
+        "电机楼",
+        "电机实验楼",
+        "电机工程楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 电机工程实验楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "电气",
+        "电机"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_zetong",
+      "name": "则通楼",
+      "aliases": [
+        "则通"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 则通楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内院系归属与开放规则未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内所属院系未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_li_dasan",
+      "name": "李达三能源楼",
+      "aliases": [
+        "李达三",
+        "能源楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 李达三能源楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "能源",
+        "动力"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列能源方向科研楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cryogenics",
+      "name": "低温楼",
+      "aliases": [
+        "低温"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 低温楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "低温",
+        "制冷"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列低温方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hydraulics",
+      "name": "液压楼",
+      "aliases": [
+        "液压"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 液压楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "液压",
+        "流体"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列液压方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_math",
+      "name": "永谦数学大楼",
+      "aliases": [
+        "数学大楼",
+        "永谦数学"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 永谦数学大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学院楼",
+        "数学",
+        "教学楼",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列数学学科楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_ouyang",
+      "name": "欧阳纯美楼",
+      "aliases": [
+        "欧阳纯美"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 欧阳纯美楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内院系归属未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内所属院系未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_business",
+      "name": "邵逸夫工商管理楼",
+      "aliases": [
+        "工商管理楼",
+        "管院大楼",
+        "邵逸夫工商楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "college_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 邵逸夫工商管理楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "学院楼",
+        "管理",
+        "MBA",
+        "院系"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列管理学院楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_polymer",
+      "name": "高分子大楼",
+      "aliases": [
+        "高分子"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 高分子大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "高分子",
+        "材料"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列高分子方向科研楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hightech",
+      "name": "高科技楼",
+      "aliases": [
+        "高科技"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 高科技楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "办公"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。用途细分未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内单位与用途未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_thermal",
+      "name": "热能实验室楼",
+      "aliases": [
+        "热能楼",
+        "热能实验室"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 热能实验室楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "热能",
+        "燃烧"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列热能方向实验楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_zhiyuan",
+      "name": "智泉大楼",
+      "aliases": [
+        "智泉"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 智泉大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "办公"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。楼内单位未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "楼内单位与用途未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_science_engineering",
+      "name": "科工楼",
+      "aliases": [
+        "科工"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 科工楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "工程"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_biomed_old",
+      "name": "生仪楼",
+      "aliases": [
+        "生仪"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "research_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 生仪楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "实验楼",
+        "科研",
+        "生仪",
+        "生物医学工程",
+        "仪器"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列生仪方向科研楼；与「周亦卿科技楼」是两处，勿混。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_industry_office",
+      "name": "产业办公楼",
+      "aliases": [
+        "产业楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "office_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 产业办公楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "办公",
+        "产业",
+        "企业"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列产业办公用房。入驻单位未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "入驻单位与是否对外开放未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_hospital",
+      "name": "校医院",
+      "aliases": [
+        "浙大校医院",
+        "玉泉校医院"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "medical",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 校医院",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "12:00"
+          },
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "13:30",
+            "close": "17:00"
+          }
+        ],
+        "note": "周一至周五 08:00–12:00、13:30–17:00 常规门诊；周六白天加班门诊、周日白天加强急诊，17:00 后夜门诊及急诊；法定节假日另告。科室安排需分日核对。"
+      },
+      "tags": [
+        "校医院",
+        "医疗",
+        "门诊",
+        "急诊"
+      ],
+      "source": {
+        "title": "浙江大学校医院：医院介绍",
+        "url": "https://zdyy.zju.edu.cn/37594/list.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_hospital_intro"
+      ],
+      "visibility": "public",
+      "note": "校医院玉泉医疗点。公开电话 0571-87952104；急诊 0571-87953120 / 0571-87951434。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "各科室具体开诊日未逐科核实。",
+        "法定节假日门诊安排未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_international",
+      "name": "竺可桢国际教育大楼",
+      "aliases": [
+        "竺可桢大楼",
+        "国际教育大楼",
+        "竺可桢"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "teaching_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 竺可桢国际教育大楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行开放及门禁规则；校内场所存在不等于校外公众可进入。"
+      },
+      "tags": [
+        "教学楼",
+        "国际教育",
+        "培训",
+        "会议"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "官方平面图图例所列国际教育用途楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_north_gate",
+      "name": "玉泉校区北门",
+      "aliases": [
+        "北门",
+        "玉泉北门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区北门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "北门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区北侧校门，官方平面图图例所列。北门内即邮递服务站。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_xinqiao_gate",
+      "name": "玉泉校区新桥门",
+      "aliases": [
+        "新桥门",
+        "玉泉新桥门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区新桥门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区校门，官方平面图图例所列；门内有新桥门足球场。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_xiaoqiao_gate",
+      "name": "玉泉校区小桥门",
+      "aliases": [
+        "小桥门",
+        "玉泉小桥门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区小桥门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区校门，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_south_gate",
+      "name": "玉泉校区南门",
+      "aliases": [
+        "南门",
+        "玉泉南门"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "gate",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区南门",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "校门开放时段与校外人员通行登记规则未核实。"
+      },
+      "tags": [
+        "校门",
+        "出入口",
+        "地标"
+      ],
+      "source": {
+        "title": "浙江大学官网：玉泉校区平面图 PDF",
+        "url": "https://www.zju.edu.cn/_upload/tpl/03/6a/874/template874/images/Yuquan.pdf",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map"
+      ],
+      "visibility": "public",
+      "note": "校区南侧校门，官方平面图图例所列。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "校门开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_post",
+      "name": "玉泉校区北门邮递服务站",
+      "aliases": [
+        "北门邮局",
+        "邮递服务站",
+        "邮局"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区北门邮递服务站",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri",
+              "sat",
+              "sun"
+            ],
+            "open": "08:30",
+            "close": "19:00"
+          }
+        ],
+        "note": "人工服务 08:30–19:00，自助服务 24 小时；节假日与临时变更另核。"
+      },
+      "tags": [
+        "邮政",
+        "快递",
+        "寄件",
+        "取件",
+        "服务窗口"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：邮政服务",
+        "url": "https://zulg.zju.edu.cn/guide/post.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_post"
+      ],
+      "visibility": "public",
+      "note": "位于玉泉校区北门。公开电话 0571-87953100。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "节假日服务时间未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_campus_card",
+      "name": "玉泉校区校园卡服务部",
+      "aliases": [
+        "校园卡服务部",
+        "校园卡中心",
+        "校园卡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区校园卡服务部",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "未获得可确认的现行服务时段。"
+      },
+      "tags": [
+        "校园卡",
+        "办卡",
+        "充值",
+        "服务窗口"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于民族餐厅北面。公开电话 0571-87951505。服务时段未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "服务窗口开放时段未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_office",
+      "name": "玉泉校区行政楼",
+      "aliases": [
+        "行政楼",
+        "玉泉行政楼"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "office_building",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区行政楼",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "行政办公时间与访客规则未核实；会议室仅向校内正式组织经审核开放。"
+      },
+      "tags": [
+        "办公",
+        "行政",
+        "办事"
+      ],
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_faq"
+      ],
+      "visibility": "public",
+      "note": "校区行政办公用房。会议室规则：仅向校内正式组织经审核开放，需场馆申请，禁止吸烟和用餐（FAQ 未标日期，现行规则需复核）。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "行政办公时间与访客登记规则未核实。",
+        "会议室申请规则未标注生效日期。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_yong_square",
+      "name": "玉泉校区永谦广场",
+      "aliases": [
+        "永谦广场"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "plaza",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区永谦广场",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "室外公共场所，办活动需申请：校内师生经校务服务网「室外公共场所活动申请」（事项 Z1764）。"
+      },
+      "tags": [
+        "广场",
+        "户外",
+        "活动",
+        "集会"
+      ],
+      "source": {
+        "title": "浙江大学搜索服务：玉泉相关常见问题",
+        "url": "https://s2.zju.edu.cn/search/faq.do?words=%E7%8E%89%E6%B3%89",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_faq"
+      ],
+      "visibility": "public",
+      "note": "室外广场。外单位原则上不得开展推广营销，合作单位确需服务师生须经校内部门代申请。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "日常开放是否有围挡或临时占用未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_yong",
+      "name": "麦思威永谦活动中心店",
+      "aliases": [
+        "麦思威永谦店",
+        "永谦咖啡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威永谦活动中心店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "10:00",
+            "close": "20:00"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "09:00",
+            "close": "19:00"
+          }
+        ],
+        "note": "工作日 10:00–20:00；周末及节假日 09:00–19:00。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于永谦学生活动中心，麦思威咖啡门店。节假日按休息日时段。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_j4",
+      "name": "麦思威教四店",
+      "aliases": [
+        "麦思威教四",
+        "教四咖啡",
+        "麦思威教四店"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威教四店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "always_open",
+        "hours": [
+          {
+            "days": [
+              "mon",
+              "tue",
+              "wed",
+              "thu",
+              "fri"
+            ],
+            "open": "08:00",
+            "close": "18:50"
+          },
+          {
+            "days": [
+              "sat",
+              "sun"
+            ],
+            "open": "08:00",
+            "close": "17:00"
+          }
+        ],
+        "note": "工作日 08:00–18:50；周末及节假日 08:00–17:00。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于第四教学楼一楼。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_cafe_cs",
+      "name": "麦思威计算机学院店",
+      "aliases": [
+        "麦思威计算机店",
+        "计算机学院咖啡"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "retail",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 麦思威计算机学院店",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "服务页标注维修改造中，不能据旧时段推断正在营业。"
+      },
+      "tags": [
+        "咖啡",
+        "麦思威",
+        "饮品",
+        "轻食"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：餐饮服务",
+        "url": "https://zulg.zju.edu.cn/guide/food.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_dining"
+      ],
+      "visibility": "public",
+      "note": "位于曹光彪楼一楼。服务页标维修改造中，营业状态待核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "是否已恢复营业未核实；恢复日期未知。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    },
+    {
+      "id": "v_yq_bus",
+      "name": "玉泉校区校际交通服务",
+      "aliases": [
+        "校际班车",
+        "校车",
+        "班车"
+      ],
+      "campus": "yuquan",
+      "zone_ids": [
+        "z_yuquan"
+      ],
+      "category": "service_point",
+      "address": "浙江省杭州市西湖区浙大路38号 浙江大学玉泉校区",
+      "amap_poi_id": null,
+      "amap_search_hint": "浙江大学玉泉校区 玉泉校区校际交通服务",
+      "coord": null,
+      "coord_status": "pending",
+      "access": {
+        "mode": "unknown",
+        "hours": [],
+        "note": "班车时刻与实时路径未核实；本科生活动乘车按院系预约码在浙大钉预约，未预约乘坐受末站余座等限制。"
+      },
+      "tags": [
+        "班车",
+        "校车",
+        "交通",
+        "通勤"
+      ],
+      "source": {
+        "title": "浙江大学后勤集团：交通服务",
+        "url": "https://zulg.zju.edu.cn/guide/traffic.htm",
+        "retrieved_at": "2026-11-30"
+      },
+      "source_ids": [
+        "s_map",
+        "s_transit"
+      ],
+      "visibility": "public",
+      "note": "只保留官方交通服务入口：浙大后勤公众号或浙江大学综合服务网班车查询。2026-11-30 时刻表未核实。 坐标为待补：高德 POI 未命中同名点，暂不写入近似坐标，避免把别的楼写成本楼。",
+      "open_questions": [
+        "当前班车时刻表未核实。",
+        "校外访客能否乘车未核实。"
+      ],
+      "data_status": "map_inventory_current_use_unconfirmed",
+      "schema_version": "1.1",
+      "data_as_of": "2026-11-30"
+    }
+  ],
+  "coords_as_of": "2026-11-27"
+}

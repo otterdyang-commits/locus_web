@@ -1,0 +1,62 @@
+{
+  "contract_version": "place-context-projection-0.1",
+  "schema_version": "place-context-snapshot-0.1",
+  "knowledge_revision": "yq_20261130_b3d1584d91f2558c",
+  "scope_id": "z_yuquan",
+  "data_as_of": "2026-11-30",
+  "timezone": "Asia/Shanghai",
+  "release_kind": "offline_partial_context_snapshot",
+  "runtime_deployed": false,
+  "imported_at": "2026-12-01",
+  "source_dir": "collection-system/yuquan/collection-run-20261130",
+  "counts": {
+    "entities": 1379,
+    "claims": 8054,
+    "evidence": 7735,
+    "sources": 934
+  },
+  "not_claimed": [
+    "全校穷尽",
+    "全员当前在玉泉",
+    "所有论文已核验",
+    "生产MCP已接入"
+  ],
+  "files": {
+    "entities.json": {
+      "bytes": 314121,
+      "sha256": "dd8a98a77ac7a8c880db17c1911df454bd6278bed1245ddbe47cc2139b923e29"
+    },
+    "claims.json": {
+      "bytes": 4858494,
+      "sha256": "a24842b6af6db3fb2528dcc8545bb8eeff07af56a395a9ca90721457a6dcc2f2"
+    },
+    "evidence.json": {
+      "bytes": 2462520,
+      "sha256": "c78515746f59764be7aa4bdc8b72ccbd61b9cdd153e7dc4614d1b469451b8e15"
+    },
+    "sources.json": {
+      "bytes": 447208,
+      "sha256": "53bf438df01ccb511a2a89d429da22cd40549c3f5f442a03c2ec2ca6377bf63f"
+    },
+    "coverage.json": {
+      "bytes": 13699,
+      "sha256": "bb006ce09ade39de628f9f76102bd428fab437aaf059f30360e3f0093d05b255"
+    },
+    "coverage-gaps.json": {
+      "bytes": 3213,
+      "sha256": "0b1a7a787c2514f2444fb2cb22aa3f8140d4806964485f206b5aec269a573fd3"
+    },
+    "conflicts.json": {
+      "bytes": 1415,
+      "sha256": "46392211434110cdd34f56e157fe663bfabcde7601454f9ac03f4b2eddb7b9b4"
+    }
+  },
+  "legacy_fingerprint": "b6ad1fd2a7ea2f92c1959c01f66252444da4ca7ef5844dace0900265006286e7",
+  "legacy_files": {
+    "venue.json": "69c67ca6e18aa9afb8b7ec1d49c510b79789f5dd66b68cb4303e43cbe14b3d29",
+    "org.json": "033db6e108ccf20bafd27b9ab206cf504f514e176f1034070900628da0af3739",
+    "event.json": "e883cc812e3e9513cf252652aee74529109931816ec8805baae87672f5e26926",
+    "zone.json": "b1968b728ad9a878dd5e1fd0f58e49e697f37c50b08951cc8687edc14b67ed05"
+  },
+  "legacy_claims": 572
+}

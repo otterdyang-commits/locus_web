@@ -1,0 +1,411 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Locus · 周边地点热点事件（预览稿）</title>
+<style>
+  :root{
+    --ink:#1B1F1A; --ink-2:#4A504A; --ink-3:#6C726C; --ink-4:#A8ADA6;
+    --line:#E4E2DC; --line-2:#F0EEE9; --paper:#FAFAF8; --card:#FFFFFF;
+    --accent:#2F6B57; --accent-soft:#E9F0EC; --accent-line:#CFE0D7;
+    --warn:#C4663A; --warn-soft:#FBF2EC; --warn-line:#EBD5C8;
+    /* 时间维度四态色：同一组颜色用于标记、清单、图例，呼吸频率按 --pulse 走 */
+    --c-past:#B4643F;   --c-past-t:#8F4E2E;   --c-past-bg:#FBF1EA;   --c-past-bd:#ECD7C9;
+    --c-now:#2F6B57;    --c-now-t:#2F6B57;    --c-now-bg:#E9F0EC;    --c-now-bd:#CFE0D7;
+    --c-today:#A9791C;  --c-today-t:#7F5A10;  --c-today-bg:#FBF5E6;  --c-today-bd:#ECDFB8;
+    --c-future:#3F6390; --c-future-t:#3F6390; --c-future-bg:#EDF2F8; --c-future-bd:#CBD9EA;
+    --r-sm:6px; --r:8px; --r-lg:12px;
+    --shadow-sm:0 1px 2px rgba(27,31,26,.06);
+    --shadow-md:0 2px 6px rgba(27,31,26,.06),0 14px 34px -16px rgba(27,31,26,.24);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  [hidden]{display:none !important}
+  html,body{height:100%}
+  body{margin:0;font-family:var(--font);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;font-size:13px;line-height:1.6}
+  button{font-family:inherit;color:inherit}
+  .app{display:grid;grid-template-columns:348px 1fr;height:100vh;min-height:620px;overflow:hidden}
+
+  /* ---------- 侧栏 ---------- */
+  .panel{display:flex;flex-direction:column;background:var(--card);border-right:1px solid var(--line);min-width:0;min-height:0}
+  .panel-head{padding:16px 18px 12px;border-bottom:1px solid var(--line-2);flex:none}
+  .brand{display:flex;align-items:center;gap:10px}
+  .brand-mark{width:26px;height:26px;color:var(--ink);flex:none}
+  .brand-mark svg{width:100%;height:100%;display:block}
+  .brand b{font-size:15px;font-weight:600;letter-spacing:-.01em}
+  .brand p{display:flex;align-items:center;gap:6px;margin:5px 0 0;font-size:11px;line-height:1.4;letter-spacing:.1em;color:var(--ink-3)}
+  .brand p::before{content:"";width:10px;height:2px;border-radius:1px;background:var(--accent)}
+  .tag-prev{margin-left:auto;font-size:11px;color:var(--ink-3);background:var(--line-2);border:1px solid var(--line);border-radius:var(--r);padding:2px 8px;white-space:nowrap}
+  .geo{margin-top:14px;display:flex;align-items:flex-start;gap:9px;padding:10px 11px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:var(--r)}
+  .geo-dot{width:9px;height:9px;border-radius:50%;background:var(--accent);border:2px solid var(--card);box-shadow:0 0 0 1px var(--accent);flex:none;margin-top:5px}
+  .geo-main{min-width:0}
+  .geo-main b{display:block;font-size:13px;font-weight:500}
+  .geo-main span{display:block;font-size:11.5px;color:var(--ink-3);margin-top:2px}
+
+  .panel-scroll{flex:1 1 auto;overflow-y:auto;min-height:0;padding:14px 18px 20px}
+  .panel-scroll::-webkit-scrollbar{width:8px}
+  .panel-scroll::-webkit-scrollbar-thumb{background:#E2E0DA;border-radius:8px;border:2px solid #fff}
+  .sec-h{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 8px;margin:0 0 10px}
+  .sec-h h2{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .sec-h span{font-size:11.5px;color:var(--ink-3)}
+
+  /* 四档半径 */
+  .rings{display:flex;flex-direction:column;gap:6px;margin-bottom:20px}
+  .ring-row{display:flex;align-items:center;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);transition:background .2s,border-color .2s}
+  .ring-row.on{border-color:var(--accent-line);background:var(--accent-soft)}
+  .ring-row.done{border-color:var(--line);background:var(--paper)}
+  .rr-i{width:26px;height:26px;flex:none;border-radius:var(--r-sm);display:grid;place-items:center;font-family:var(--mono);font-size:11px;color:var(--ink-3);background:var(--line-2);border:1px solid var(--line)}
+  .ring-row.on .rr-i{color:var(--accent);background:var(--card);border-color:var(--accent-line)}
+  .ring-row.done .rr-i{color:var(--accent);background:var(--accent-soft);border-color:var(--accent-line)}
+  .rr-main{flex:1 1 auto;min-width:0}
+  .rr-top{display:flex;align-items:baseline;gap:6px}
+  .rr-name{font-size:12.5px;font-weight:500}
+  .rr-state{margin-left:auto;font-size:11px;color:var(--ink-3);white-space:nowrap}
+  .ring-row.on .rr-state{color:var(--accent)}
+  .rr-bar{height:3px;border-radius:2px;background:var(--line-2);margin-top:6px;overflow:hidden}
+  .rr-bar i{display:block;height:100%;width:0;background:var(--accent);border-radius:2px;transition:width .45s ease}
+  .ring-row.on .rr-bar i{width:38%}
+  .ring-row.done .rr-bar i{width:100%}
+
+  /* 结果清单 */
+  .ev-list{display:flex;flex-direction:column;gap:6px}
+  .ev{--c:var(--c-now);--ct:var(--c-now-t);--cbg:var(--c-now-bg);--cbd:var(--c-now-bd);display:flex;align-items:flex-start;gap:10px;padding:9px 10px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);text-align:left;width:100%;cursor:pointer;animation:evIn .3s ease both}
+  .ev:hover{border-color:var(--cbd);background:var(--cbg)}
+  .ev.sel{border-color:var(--c);background:var(--cbg)}
+  .ev-n{width:20px;height:20px;flex:none;border-radius:50%;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;color:#fff;background:var(--c);margin-top:1px}
+  .ev.fresh .ev-n{border-radius:5px}
+  .ev-main{min-width:0;flex:1 1 auto}
+  .ev-main b{display:block;font-size:12.5px;font-weight:500;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .ev-meta{display:flex;gap:6px 8px;flex-wrap:wrap;align-items:center;margin-top:3px;font-size:11px;color:var(--ink-3)}
+  .ev-meta i{font-style:normal}
+  .ev-kind,.ev-state{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;line-height:1.6;padding:0 5px;border-radius:4px;white-space:nowrap}
+  .ev-kind{border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+  .k-shape{width:7px;height:7px;border-radius:50%;background:currentColor;flex:none;display:inline-block}
+  .k-shape.k-fresh{border-radius:2px}
+  .ev-state{border:1px solid var(--cbd);background:var(--cbg);color:var(--ct);font-weight:500}
+  .empty{padding:14px 10px;font-size:12px;color:var(--ink-3);border:1px dashed var(--line);border-radius:var(--r);text-align:center}
+
+  .panel-foot{flex:none;border-top:1px solid var(--line-2);padding:12px 18px;display:flex;align-items:center;gap:8px}
+  .btn{appearance:none;border:1px solid var(--line);background:var(--card);border-radius:var(--r);padding:7px 12px;font-size:12px;cursor:pointer;transition:background .15s,border-color .15s}
+  .btn:hover{background:var(--line-2);border-color:var(--accent-line)}
+  .btn.pri{border-color:var(--accent);background:var(--accent);color:#fff}
+  .btn.pri:hover{background:#285C4A}
+  .foot-note{margin-left:auto;font-size:11px;color:var(--ink-3)}
+
+  /* ---------- 地图 ---------- */
+  .map{position:relative;overflow:hidden;background:#EEF0EC}
+  .street{position:absolute;background:#FFFFFF;opacity:.85}
+  .block{position:absolute;background:#E6E9E4;border:1px solid #DDE1DA;border-radius:3px}
+  .labels{position:absolute;inset:0;pointer-events:none;color:#8C938C;font-size:11px;letter-spacing:.06em}
+  .labels span{position:absolute}
+  .rings-svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+  .ring-c{fill:none;stroke:rgba(47,107,87,.30);stroke-width:1;stroke-dasharray:5 5;opacity:0;transition:opacity .45s}
+  .ring-c.on{opacity:1}
+  .ring-c.now{stroke:rgba(47,107,87,.62);stroke-width:1.5}
+  .ring-label{font-size:11px;fill:#2F6B57;font-family:var(--mono);opacity:0;transition:opacity .45s}
+  .ring-label.on{opacity:1}
+
+  .me{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);z-index:6;pointer-events:none}
+  .me-dot{width:12px;height:12px;border-radius:50%;background:var(--ink);border:2px solid #fff;box-shadow:0 0 0 4px rgba(27,31,26,.14)}
+  /* 放在中心点右上方，避开 1km 圈标签与中心附近的落点 */
+  .me-txt{position:absolute;left:16px;top:-40px;white-space:nowrap;font-size:11px;color:var(--ink);background:rgba(255,255,255,.94);border:1px solid var(--line);border-radius:var(--r-sm);padding:2px 6px}
+
+  /* 时间维度四态：颜色 + 呼吸频率（--pulse）。越靠近「现在」呼吸越快，已过热事用慢呼吸表示余温未尽 */
+  .ph-past{--c:var(--c-past);--ct:var(--c-past-t);--cbg:var(--c-past-bg);--cbd:var(--c-past-bd);--pulse:4.6s}
+  .ph-now{--c:var(--c-now);--ct:var(--c-now-t);--cbg:var(--c-now-bg);--cbd:var(--c-now-bd);--pulse:1.4s}
+  .ph-today{--c:var(--c-today);--ct:var(--c-today-t);--cbg:var(--c-today-bg);--cbd:var(--c-today-bd);--pulse:2.2s}
+  .ph-future{--c:var(--c-future);--ct:var(--c-future-t);--cbg:var(--c-future-bg);--cbd:var(--c-future-bd);--pulse:3.2s}
+
+  /* 颜色与呼吸频率一律由 .ph-* 决定，这里不再写默认值，免得盖掉时段类 */
+  .mk{position:absolute;transform:translate(-50%,-50%);z-index:5;display:flex;align-items:center;gap:5px;background:none;border:0;padding:0;cursor:pointer;animation:mkDrop .32s cubic-bezier(.2,.8,.3,1) both}
+  .mk.left{flex-direction:row-reverse}
+  /* 防拥挤：与邻近标记距离过近时先只留编号，悬停或选中才展开名称 */
+  .mk.nolab .mk-lab{display:none}
+  .mk.nolab:hover .mk-lab,.mk.nolab.sel .mk-lab{display:block}
+  .mk-dot{position:relative;width:22px;height:22px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font-family:var(--mono);font-size:10.5px;border:2px solid #fff;box-shadow:var(--shadow-sm)}
+  .mk.fresh .mk-dot{border-radius:6px}
+  /* 呼吸环：半径由 --pulse 控制，颜色跟时段 */
+  .mk-dot::before{content:"";position:absolute;inset:-2px;border-radius:inherit;border:1.5px solid var(--c);opacity:0;pointer-events:none;animation:mkPulse var(--pulse) ease-out infinite}
+  .mk.sel .mk-dot{background:var(--ink)}
+  .mk-lab{font-size:11px;white-space:nowrap;background:rgba(255,255,255,.94);border:1px solid var(--cbd);border-radius:var(--r-sm);padding:2px 7px;color:var(--ink)}
+  .mk:hover .mk-lab{border-color:var(--c)}
+
+  .hud{position:absolute;left:20px;top:20px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:12px 14px;max-width:280px}
+  .hud h3{margin:0;font-size:14px;font-weight:600;letter-spacing:-.01em}
+  .hud p{margin:5px 0 0;font-size:11.5px;color:var(--ink-3);line-height:1.6}
+  .hud .kbd{font-family:var(--mono);font-size:10.5px;background:var(--line-2);border:1px solid var(--line);border-radius:4px;padding:1px 5px;color:var(--ink-2)}
+
+  .legend{position:absolute;right:20px;bottom:20px;z-index:8;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-sm);padding:10px 12px;font-size:11.5px;color:var(--ink-2);width:224px}
+  .legend b{display:block;font-size:12px;font-weight:500;color:var(--ink);margin-bottom:6px}
+  .legend .lg-sub{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-2);font-size:10.5px;color:var(--ink-3);letter-spacing:.04em}
+  .legend .lg-row{display:flex;align-items:center;gap:7px;margin-top:4px}
+  .lg-dot{width:9px;height:9px;border-radius:50%;flex:none;background:var(--ink-3)}
+  .lg-dot.fresh{border-radius:2.5px}
+  .lg-dot.past{background:var(--c-past)}
+  .lg-dot.now{background:var(--c-now)}
+  .lg-dot.today{background:var(--c-today)}
+  .lg-dot.future{background:var(--c-future)}
+  /* 图例里的点也按同一频率呼吸，直接把"快/中/慢/更慢"演出来 */
+  .lg-dot.breathe{animation:lgBreathe var(--pulse,2s) ease-in-out infinite}
+  .lg-dot.breathe.now{--pulse:1.4s}
+  .lg-dot.breathe.today{--pulse:2.2s}
+  .lg-dot.breathe.future{--pulse:3.2s}
+  .lg-dot.breathe.past{--pulse:4.6s}
+  .lg-ring{width:11px;height:11px;border-radius:50%;border:1px dashed var(--accent);flex:none}
+
+  .tip{position:absolute;z-index:9;width:236px;background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);box-shadow:var(--shadow-md);padding:11px 13px}
+  .tip h4{margin:0;font-size:13px;font-weight:600;line-height:1.45;padding-right:18px}
+  .tip .tip-tags{display:flex;gap:5px;align-items:center;margin-bottom:6px}
+  .tip .tip-k{display:inline-flex;align-items:center;gap:4px;font-size:10.5px;line-height:1.6;padding:0 5px;border-radius:4px;border:1px solid var(--line);background:var(--card);color:var(--ink-2)}
+  .tip .tip-k.tip-state{border-color:var(--cbd);background:var(--cbg);color:var(--ct);font-weight:500}
+  .tip p{margin:6px 0 0;font-size:11.5px;color:var(--ink-2);line-height:1.6}
+  .tip .src{display:block;margin-top:8px;padding-top:7px;border-top:1px solid var(--line-2);font-size:11px;color:var(--ink-3)}
+  .tip .x{position:absolute;right:7px;top:6px;appearance:none;border:0;background:transparent;font-size:15px;color:var(--ink-3);cursor:pointer;line-height:1}
+  .tip .x:hover{color:var(--ink)}
+
+  .toast{position:absolute;left:50%;bottom:24px;transform:translate(-50%,8px);background:var(--ink);color:#fff;font-size:12px;padding:8px 14px;border-radius:var(--r);opacity:0;pointer-events:none;transition:opacity .18s,transform .18s;z-index:20;white-space:nowrap}
+  .toast.on{opacity:1;transform:translate(-50%,0)}
+
+  @keyframes mkDrop{from{opacity:0;transform:translate(-50%,-50%) translateY(-10px)}to{opacity:1;transform:translate(-50%,-50%) translateY(0)}}
+  @keyframes evIn{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:translateY(0)}}
+  @keyframes mkPulse{0%{transform:scale(.85);opacity:.62}70%{transform:scale(1.6);opacity:0}100%{transform:scale(1.6);opacity:0}}
+  @keyframes lgBreathe{0%,100%{transform:scale(1);opacity:1}50%{transform:scale(1.35);opacity:.55}}
+  @media (prefers-reduced-motion: reduce){
+    .mk,.ev{animation:none}
+    /* 降级：呼吸环静止但保留一圈淡色，颜色本身仍能区分时段 */
+    .mk-dot::before{animation:none;opacity:.3;transform:scale(1.25)}
+    .lg-dot.breathe{animation:none}
+    .rr-bar i,.ring-c,.ring-label,.toast,.ring-row{transition:none}
+  }
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="panel">
+    <div class="panel-head">
+      <div class="brand">
+        <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div>
+        <div><b>Locus</b><p><span>空间情境智能体</span></p></div>
+        <span class="tag-prev">预览稿</span>
+      </div>
+      <div class="geo">
+        <div class="geo-dot"></div>
+        <div class="geo-main"><b>我的位置 · 已定位</b><span>杭州市西湖区 · 定位精度约 30 m</span></div>
+      </div>
+    </div>
+
+    <div class="panel-scroll">
+      <div class="sec-h"><h2>渐进扫描</h2><span id="scanHint">打开即开始，一档一档来</span></div>
+      <div class="rings" id="rings"></div>
+      <div class="sec-h"><h2>扫到的热点事件</h2><span id="evCount">0 条</span></div>
+      <div class="ev-list" id="evList"><div class="empty">等待第一档结果…</div></div>
+    </div>
+
+    <div class="panel-foot">
+      <button class="btn pri" id="btnRe" type="button">重新扫描</button>
+      <button class="btn" id="btnPause" type="button">暂停</button>
+      <span class="foot-note">演示数据 · 未接真实接口</span>
+    </div>
+  </aside>
+
+  <main class="map" id="map">
+    <svg class="rings-svg" id="ringsSvg" aria-hidden="true"></svg>
+    <div class="me"><div class="me-dot"></div><div class="me-txt">我的位置</div></div>
+    <div class="hud">
+      <h3>周边地点热点事件</h3>
+      <p>定位成功后自动扫 1 / 3 / 5 / 10 km，每档算完就把这一圈的热点落到图上，再进下一档。<b>颜色 + 呼吸频率</b>看时间：正在发生最快、已过热事最慢。点标记看详情，按 <span class="kbd">空格</span> 暂停。</p>
+    </div>
+    <div class="legend">
+      <b>图例</b>
+      <span class="lg-sub">时间（颜色 · 呼吸频率）</span>
+      <div class="lg-row"><span class="lg-dot now breathe"></span> 正在发生 · 呼吸最快</div>
+      <div class="lg-row"><span class="lg-dot today breathe"></span> 今天将要发生 · 较快</div>
+      <div class="lg-row"><span class="lg-dot future breathe"></span> 未来很热 · 较慢</div>
+      <div class="lg-row"><span class="lg-dot past breathe"></span> 发生过的热点 · 余温慢呼吸</div>
+      <span class="lg-sub">类型（形状）</span>
+      <div class="lg-row"><span class="lg-dot"></span> 活动 · 圆形</div>
+      <div class="lg-row"><span class="lg-dot fresh"></span> 新鲜事 · 圆角方</div>
+      <div class="lg-row"><span class="lg-ring"></span> 当前扫描半径</div>
+    </div>
+    <div class="toast" id="toast"></div>
+  </main>
+</div>
+
+<script>
+(function(){
+  var RINGS = [1,3,5,10];
+  /* 演示数据：km=离中心的距离，deg=方位角。
+     kind = 活动 event / 新鲜事 fresh（决定形状）；phase = past / now / today / future（决定颜色与呼吸频率）；
+     heat = 热度（很热 > 普通），写进标签与详情。刻意按档位分散，让"渐进"看得见。 */
+  var DEMO = [
+    {km:.8, deg:150, kind:'fresh', phase:'past',   heat:true,  t:'象山路新开一家独立书店「半坡」', when:'12/23 开业', where:'象山路 96 号', src:'本地生活号 · 12/24'},
+    {km:.95,deg:20,  kind:'event', phase:'now',    heat:true,  t:'溪畔市集 · 冬日手作专场', when:'今天 14:00–19:00', where:'象山路 131 号 BAC 艺术社区', src:'本地公众号 · 12/24'},
+    {km:.9, deg:250, kind:'fresh', phase:'past',   heat:false, t:'地铁 6 号线象山站 B 口启用', when:'12/22 起', where:'象山站 B 口', src:'地铁运营公告 · 12/21'},
+    {km:2.4,deg:300, kind:'event', phase:'now',    heat:true,  t:'美院象山校区 毕业展预展', when:'12/24–12/28 · 进行中', where:'中国美术学院象山校区', src:'校方展讯 · 12/20'},
+    {km:2.8,deg:110, kind:'event', phase:'today',  heat:true,  t:'龙坞「冬茶围炉」今晚加场', when:'今天 18:00–21:00', where:'龙坞茶镇 · 外桐坞', src:'茶村活动页 · 12/22'},
+    {km:4.6,deg:250, kind:'event', phase:'future', heat:false, t:'湿地观鸟导览', when:'周六 07:30', where:'西溪湿地 · 周家村', src:'湿地官方公告 · 12/19'},
+    {km:5.2,deg:20,  kind:'fresh', phase:'now',    heat:false, t:'之江路夜市摊区改造后重开', when:'12/20 起每晚', where:'之江路夜市', src:'街区公告 · 12/20'},
+    {km:7.2,deg:60,  kind:'event', phase:'future', heat:true,  t:'湖滨跨年灯光试亮', when:'12/26 19:30', where:'湖滨银泰 in77', src:'商场活动页 · 12/21'},
+    {km:8.5,deg:155, kind:'fresh', phase:'today',  heat:false, t:'宋城旁通宵自习室今晚起试营业', when:'今天 20:00 起', where:'之江路 150 号 3 层', src:'本地生活号 · 12/23'},
+    {km:9.4,deg:330, kind:'event', phase:'future', heat:false, t:'运河畔旧书市集', when:'周日 10:00–17:00', where:'拱宸桥桥西历史街区', src:'市集主办方 · 12/20'}
+  ];
+  function kindLabel(k){ return k==='fresh' ? '新鲜事' : '活动'; }
+  function phaseLabel(p){ return {past:'已过热事', now:'正在发生', today:'今天将发生', future:'未来很热'}[p] || '待定'; }
+  /* 「未来很热」本身已含热度，不再叠一个「很热」 */
+  function stateText(e){ return phaseLabel(e.phase) + ((e.heat && e.phase!=='future') ? ' · 很热' : ''); }
+  var state = { found:[], paused:false, timer:[], ringIdx:-1, sel:-1 };
+  var el = {
+    rings:document.getElementById('rings'), svg:document.getElementById('ringsSvg'),
+    list:document.getElementById('evList'), count:document.getElementById('evCount'),
+    hint:document.getElementById('scanHint'), map:document.getElementById('map'),
+    toast:document.getElementById('toast')
+  };
+  /* 几何统一：中心 = 容器中心，10km 圈半径 = 短边 44%，落点与圆圈共用同一套像素坐标，
+     这样圆是真圆、环上标签不被拉伸，标记也正好落在对应距离的圈上。 */
+  var RING_MAX_KM = 10;
+  function geo(){
+    var r = el.map.getBoundingClientRect();
+    return { w:r.width, h:r.height, cx:r.width/2, cy:r.height/2, full:Math.min(r.width,r.height)*0.44 };
+  }
+  function pos(e){
+    var g = geo(), r = (e.km/RING_MAX_KM)*g.full, a = e.deg*Math.PI/180;
+    return { x:g.cx + r*Math.cos(a), y:g.cy + r*Math.sin(a) };
+  }
+  function esc(s){ return String(s).replace(/[&<>"']/g,function(c){return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c];}); }
+  function delay(ms){ return new Promise(function(res){ state.timer.push(setTimeout(res, ms)); }); }
+  function clearTimers(){ state.timer.forEach(clearTimeout); state.timer=[]; }
+  function toast(s){ el.toast.textContent=s; el.toast.classList.add('on'); setTimeout(function(){el.toast.classList.remove('on');},1900); }
+
+  function paintRings(){
+    var h='';
+    RINGS.forEach(function(km,i){
+      var cls = i===state.ringIdx ? 'on' : (i<state.ringIdx ? 'done' : '');
+      var st = i===state.ringIdx ? '扫描中…' : (i<state.ringIdx ? '已完成' : '待扫描');
+      var n = state.found.filter(function(e){ return e._ring===i; }).length;
+      if(i<state.ringIdx && n) st='已完成 · '+n+' 条';
+      h += '<div class="ring-row '+cls+'" data-i="'+i+'">'
+        + '<span class="rr-i">'+km+'</span>'
+        + '<span class="rr-main"><span class="rr-top"><span class="rr-name">'+km+' 公里内</span>'
+        + '<span class="rr-state">'+st+'</span></span><span class="rr-bar"><i></i></span></span></div>';
+    });
+    el.rings.innerHTML=h;
+    var g=geo();
+    el.svg.setAttribute('viewBox','0 0 '+g.w+' '+g.h);
+    var s='';
+    RINGS.forEach(function(km,i){
+      var r=(km/RING_MAX_KM)*g.full;
+      var cls = i===state.ringIdx ? 'ring-c now on' : (i<state.ringIdx ? 'ring-c on' : 'ring-c');
+      s += '<circle class="'+cls+'" cx="'+g.cx+'" cy="'+g.cy+'" r="'+r+'"/>';
+      s += '<text class="ring-label '+(i<=state.ringIdx?'on':'')+'" x="'+g.cx+'" y="'+(g.cy-r-6)+'" text-anchor="middle">'+km+' km</text>';
+    });
+    el.svg.innerHTML=s;
+  }
+  function paintList(){
+    var h='';
+    if(!state.found.length){ h='<div class="empty">等待第一档结果…</div>'; }
+    else state.found.forEach(function(e,i){
+      h += '<button class="ev '+e.kind+' ph-'+e.phase+(state.sel===i?' sel':'')+'" data-i="'+i+'" type="button">'
+        + '<span class="ev-n">'+(i+1)+'</span><span class="ev-main"><b>'+esc(e.t)+'</b>'
+        + '<span class="ev-meta">'
+        + '<i class="ev-state">'+stateText(e)+'</i>'
+        + '<i class="ev-kind"><span class="k-shape k-'+e.kind+'"></span>'+kindLabel(e.kind)+'</i>'
+        + '<i>'+esc(e.when)+'</i><i>'+e.km+' km</i><i>'+esc(e.where)+'</i></span></span></button>';
+    });
+    el.list.innerHTML=h;
+    var ne=state.found.filter(function(e){return e.kind!=='fresh';}).length;
+    el.count.textContent=state.found.length+' 条 · 活动 '+ne+' / 新鲜事 '+(state.found.length-ne);
+  }
+  function paintMarkers(){
+    el.map.querySelectorAll('.mk,.tip').forEach(function(n){n.remove();});
+    var pts = state.found.map(pos);
+    state.found.forEach(function(e,i){
+      var p=pts[i], b=document.createElement('button');
+      var tight = pts.some(function(q,j){ return j!==i && Math.hypot(q.x-p.x, q.y-p.y) < 132; });
+      b.type='button'; b.className='mk '+e.kind+' ph-'+e.phase+(Math.cos(e.deg*Math.PI/180)<0?' left':'')+(tight?' nolab':'')+(state.sel===i?' sel':'');
+      b.style.left=p.x+'px'; b.style.top=p.y+'px'; b.dataset.i=i;
+      b.setAttribute('aria-label',e.t+'，'+stateText(e)+'，距我 '+e.km+' 公里');
+      b.innerHTML='<span class="mk-dot">'+(i+1)+'</span><span class="mk-lab">'+esc(e.t)+'</span>';
+      el.map.appendChild(b);
+    });
+  }
+  function showTip(i){
+    el.map.querySelectorAll('.tip').forEach(function(n){n.remove();});
+    var e=state.found[i], p=pos(e), g=geo(), t=document.createElement('div');
+    t.className='tip '+e.kind+' ph-'+e.phase;
+    t.style.left=Math.min(g.w-252,Math.max(8,p.x+16))+'px';
+    t.style.top=Math.min(g.h-140,Math.max(8,p.y+14))+'px';
+    t.innerHTML='<button class="x" type="button" aria-label="关闭">×</button>'
+      +'<span class="tip-tags"><span class="tip-k tip-state">'+stateText(e)+'</span>'
+      +'<span class="tip-k"><span class="k-shape k-'+e.kind+'"></span>'+kindLabel(e.kind)+'</span></span>'
+      +'<h4>'+esc(e.t)+'</h4>'
+      +'<p>'+esc(e.when)+'<br>'+esc(e.where)+' · 约 '+e.km+' km</p>'
+      +'<span class="src">来源：'+esc(e.src)+'（演示数据）</span>';
+    t.querySelector('.x').addEventListener('click',function(){t.remove();});
+    el.map.appendChild(t);
+  }
+  function select(i){
+    state.sel=i; paintList(); paintMarkers(); showTip(i);
+  }
+  el.list.addEventListener('click',function(ev){ var b=ev.target.closest('.ev'); if(b) select(Number(b.dataset.i)); });
+  el.map.addEventListener('click',function(ev){ var b=ev.target.closest('.mk'); if(b) select(Number(b.dataset.i)); });
+
+  async function scan(){
+    clearTimers(); state.found=[]; state.sel=-1; state.ringIdx=-1; state.paused=false;
+    document.getElementById('btnPause').textContent='暂停';
+    el.map.querySelectorAll('.mk,.tip').forEach(function(n){n.remove();});
+    paintRings(); paintList();
+    el.hint.textContent='打开即开始，一档一档来';
+    for(var i=0;i<RINGS.length;i++){
+      state.ringIdx=i; paintRings();
+      el.hint.textContent='正在扫 '+RINGS[i]+' km…';
+      await delay(950);
+      var prev = i===0 ? 0 : RINGS[i-1];
+      var batch = DEMO.filter(function(e){ return e.km>prev && e.km<=RINGS[i]; });
+      for(var k=0;k<batch.length;k++){
+        await delay(260);
+        var e=Object.assign({},batch[k],{_ring:i});
+        state.found.push(e);
+        paintList(); paintMarkers();
+      }
+      paintRings();
+      toast(RINGS[i]+' km 扫完'+(batch.length?'，落 '+batch.length+' 条热点':'，这一圈没有热点'));
+    }
+    el.hint.textContent='四档扫完 · 共 '+state.found.length+' 条';
+    state.ringIdx=RINGS.length; paintRings();
+  }
+  document.getElementById('btnRe').addEventListener('click',scan);
+  document.getElementById('btnPause').addEventListener('click',function(){
+    state.paused=!state.paused;
+    this.textContent=state.paused?'继续':'暂停';
+    el.hint.textContent=state.paused?'已暂停':'继续扫描…';
+  });
+  document.addEventListener('keydown',function(e){
+    if(e.code==='Space' && e.target===document.body){ e.preventDefault(); document.getElementById('btnPause').click(); }
+  });
+  window.addEventListener('resize',function(){
+    paintRings(); paintMarkers();
+    if(state.sel>=0) showTip(state.sel);
+  });
+  /* 街区纹理：纯色细线，不用渐变/发光 */
+  (function streets(){
+    var lines=[[0,18,'h'],[0,42,'h'],[0,68,'h'],[0,88,'h'],[16,0,'v'],[38,0,'v'],[62,0,'v'],[84,0,'v']];
+    lines.forEach(function(l){
+      var d=document.createElement('div'); d.className='street';
+      if(l[2]==='h'){ d.style.left='0'; d.style.top=l[1]+'%'; d.style.width='100%'; d.style.height=l[1]===42?'7px':'4px'; }
+      else { d.style.top='0'; d.style.left=l[0]+'%'; d.style.height='100%'; d.style.width=l[0]===38?'7px':'4px'; }
+      el.map.insertBefore(d, el.map.firstChild);
+    });
+    var blocks=[[22,24,12,12],[46,26,11,14],[68,50,12,13],[26,54,10,12],[46,72,13,10],[74,22,9,14]];
+    blocks.forEach(function(b){
+      var d=document.createElement('div'); d.className='block';
+      d.style.left=b[0]+'%'; d.style.top=b[1]+'%'; d.style.width=b[2]+'%'; d.style.height=b[3]+'%';
+      el.map.insertBefore(d, el.map.querySelector('.rings-svg'));
+    });
+  })();
+  scan();
+})();
+</script>
+</body>
+</html>

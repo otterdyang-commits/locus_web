@@ -1,0 +1,4723 @@
+{
+ "schema": "academic-namespace-1.0",
+ "extension_id": "academic-20261130",
+ "data_as_of": "2026-11-30",
+ "imported_at": "2026-11-30T07:20:42.349Z",
+ "source_package": "delivery-z_yuquan-20261130",
+ "source_manifest_sha256": "6b230fe504c57c8cfd30e6a7703bac852d2bd3750d7ee0ffb1de5d6b22bfc6b5",
+ "source_file_sha256": {
+  "people.json": "d586eea1819e2eafa3ada1d7bc009c5fc00d22da17bf1594cb682d42a4f39ebe",
+  "organizations.json": "ece41619f125088649b5bdbd0e60cf46b65d6e8c6f22d3d8bd81c84d7dc0ddad",
+  "papers.json": "45b19d6f8e2e59c85f6db68a88e66b7cde742bbe0ab4ea3514f33fc578def0fe",
+  "achievements.json": "8e84ea98776a9ce5127efbe750e0078a24c3b86bc6086f00385cc3ddf4f09519",
+  "qa-cards.json": "04abf551d2ca5e64b0f3d82b8f8d4ae63bcee0186d418906a34e9e91896dda0a",
+  "sources.json": "682b2f536cb29b42fd112990a12ad257307bae5bee83aeb703d35dbb9e2b2c74",
+  "evidence.json": "7178c1faee32bc728364420ebbb7b6f1eaf4d5a9b2a4960126363ec2dd6a0c0d",
+  "coverage-gaps.json": "3056cdd8871ef4bcec6deae483f88bd723004012537e54435e8b9b1a8450a71f",
+  "MANIFEST.json": "6b230fe504c57c8cfd30e6a7703bac852d2bd3750d7ee0ffb1de5d6b22bfc6b5"
+ },
+ "counts": {
+  "people": 10,
+  "organizations": 7,
+  "papers": 8,
+  "achievements": 5,
+  "qa_cards": 19,
+  "sources": 20,
+  "evidence": 164
+ },
+ "coverage": "首批公开学术资料，非全量普查",
+ "limitations": [
+  "当前10位教师与5个学院、2个团队只是首批；尚未完成各学院全量教师名录和玉泉驻地交叉核验。",
+  "旧线索中存在失效链接与其他校区人物；本批未将其强行纳入。",
+  "8篇论文集中于当前容易直接核验的软体机器人、储能与移动系统；不能据篇数比较学院强弱。",
+  "未采统一口径引用次数、领域百分位、撤稿/勘误全量状态，不支持“最牛论文”总榜。",
+  "教师主页为自维护；李铁风旧址待确认，其余地址也不代表实时在场。",
+  "MoiréEar与Spatula奖项仅核实作者主页表述；尚未独立读到颁奖机构清单。",
+  "不据教师主页推断导师有名额、可随时访问实验室或提供参观。",
+  "未进行专利族、有效法律状态、许可交易及产业收益核查，不录无来源金额。",
+  "原地点契约未定义完整人物与论文主表；本扩展可离线调用，未接入Locus应用工具。"
+ ],
+ "coverage_gaps": [
+  {
+   "id": "ag01",
+   "topic": "全量教师覆盖",
+   "status": "partial",
+   "detail": "当前10位教师与5个学院、2个团队只是首批；尚未完成各学院全量教师名录和玉泉驻地交叉核验。"
+  },
+  {
+   "id": "ag02",
+   "topic": "材料、电气、光电及仪器等学科",
+   "status": "pending",
+   "detail": "旧线索中存在失效链接与其他校区人物；本批未将其强行纳入。"
+  },
+  {
+   "id": "ag03",
+   "topic": "论文与人员覆盖偏差",
+   "status": "known_bias",
+   "detail": "8篇论文集中于当前容易直接核验的软体机器人、储能与移动系统；不能据篇数比较学院强弱。"
+  },
+  {
+   "id": "ag04",
+   "topic": "影响力排名",
+   "status": "not_collected",
+   "detail": "未采统一口径引用次数、领域百分位、撤稿/勘误全量状态，不支持“最牛论文”总榜。"
+  },
+  {
+   "id": "ag05",
+   "topic": "近期在岗与办公地址",
+   "status": "needs_recheck",
+   "detail": "教师主页为自维护；李铁风旧址待确认，其余地址也不代表实时在场。"
+  },
+  {
+   "id": "ag06",
+   "topic": "会议奖项",
+   "status": "author_reported",
+   "detail": "MoiréEar与Spatula奖项仅核实作者主页表述；尚未独立读到颁奖机构清单。"
+  },
+  {
+   "id": "ag07",
+   "topic": "招生、课程、开放参访",
+   "status": "not_verified",
+   "detail": "不据教师主页推断导师有名额、可随时访问实验室或提供参观。"
+  },
+  {
+   "id": "ag08",
+   "topic": "专利与转化",
+   "status": "pending",
+   "detail": "未进行专利族、有效法律状态、许可交易及产业收益核查，不录无来源金额。"
+  },
+  {
+   "id": "ag09",
+   "topic": "平台导入",
+   "status": "extension_only",
+   "detail": "原地点契约未定义完整人物与论文主表；本扩展可离线调用，未接入Locus应用工具。"
+  }
+ ],
+ "people": [
+  {
+   "id": "ap_bo",
+   "name": "薄拯",
+   "english_name": "Zheng Bo",
+   "organization_id": "ao_energy",
+   "source_listed_title": "求是特聘教授",
+   "research_topics": [
+    "电化学储能界面理论与调控方法",
+    "高功率储能理论与技术",
+    "储能调频技术",
+    "储能电站安全智慧运维技术"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区能源工程学院",
+    "profile_updated_at": "2026-11-10",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "薄拯",
+    "能源工程学院",
+    "电化学储能界面理论与调控方法",
+    "高功率储能理论与技术",
+    "储能调频技术",
+    "储能电站安全智慧运维技术"
+   ],
+   "paper_ids": [
+    "pub_mxene2025"
+   ],
+   "achievement_ids": [],
+   "field_evidence": {
+    "name": [
+     "ae_0001"
+    ],
+    "organization_id": [
+     "ae_0002"
+    ],
+    "source_listed_title": [
+     "ae_0003"
+    ],
+    "research_topics": [
+     "ae_0004"
+    ],
+    "campus_association": [
+     "ae_0005"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0001",
+    "ae_0002",
+    "ae_0003",
+    "ae_0004",
+    "ae_0005"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_huang",
+   "name": "黄平捷",
+   "english_name": "Pingjie Huang",
+   "organization_id": "ao_cse",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "控制科学与工程",
+    "检测技术与自动化装置"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区控制学院",
+    "profile_updated_at": "2026-01-08",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "黄平捷",
+    "控制科学与工程学院",
+    "控制科学与工程",
+    "检测技术与自动化装置"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [],
+   "field_evidence": {
+    "name": [
+     "ae_0006"
+    ],
+    "organization_id": [
+     "ae_0007"
+    ],
+    "source_listed_title": [
+     "ae_0008"
+    ],
+    "research_topics": [
+     "ae_0009"
+    ],
+    "campus_association": [
+     "ae_0010"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0006",
+    "ae_0007",
+    "ae_0008",
+    "ae_0009",
+    "ae_0010"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_liu",
+   "name": "刘宝庆",
+   "english_name": "Baoqing Liu",
+   "organization_id": "ao_energy",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "承压装备安全保障技术",
+    "高效节能技术与装备",
+    "二氧化碳资源化回收技术与装备",
+    "氢能及储能燃爆风险评估与防护"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "杭州浙江大学玉泉校区",
+    "profile_updated_at": "2026-10-16",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "刘宝庆",
+    "能源工程学院",
+    "承压装备安全保障技术",
+    "高效节能技术与装备",
+    "二氧化碳资源化回收技术与装备",
+    "氢能及储能燃爆风险评估与防护"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [],
+   "field_evidence": {
+    "name": [
+     "ae_0011"
+    ],
+    "organization_id": [
+     "ae_0012"
+    ],
+    "source_listed_title": [
+     "ae_0013"
+    ],
+    "research_topics": [
+     "ae_0014"
+    ],
+    "campus_association": [
+     "ae_0015"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0011",
+    "ae_0012",
+    "ae_0013",
+    "ae_0014",
+    "ae_0015"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_zhang",
+   "name": "张宇",
+   "english_name": "Yu Zhang",
+   "organization_id": "ao_cse",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "同时定位与建图（SLAM）",
+    "多源信息融合的空间智能",
+    "基于深度学习的目标识别",
+    "基于学习机制的机器人运动控制",
+    "具身智能系统（空中机器人、智能车、腿轮机器人）"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区工控新楼415",
+    "profile_updated_at": "2026-11-25",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "张宇",
+    "控制科学与工程学院",
+    "同时定位与建图（SLAM）",
+    "多源信息融合的空间智能",
+    "基于深度学习的目标识别",
+    "基于学习机制的机器人运动控制",
+    "具身智能系统（空中机器人、智能车、腿轮机器人）"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [],
+   "field_evidence": {
+    "name": [
+     "ae_0016"
+    ],
+    "organization_id": [
+     "ae_0017"
+    ],
+    "source_listed_title": [
+     "ae_0018"
+    ],
+    "research_topics": [
+     "ae_0019"
+    ],
+    "campus_association": [
+     "ae_0020"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0016",
+    "ae_0017",
+    "ae_0018",
+    "ae_0019",
+    "ae_0020"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_shu",
+   "name": "舒元超",
+   "english_name": "Yuanchao Shu",
+   "organization_id": "ao_cse",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "移动与网络系统",
+    "机器学习系统",
+    "多智能体系统"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区工控新楼",
+    "profile_updated_at": "2026-07-22",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "舒元超",
+    "控制科学与工程学院",
+    "移动与网络系统",
+    "机器学习系统",
+    "多智能体系统"
+   ],
+   "paper_ids": [
+    "pub_moireear2026",
+    "pub_ava2026",
+    "pub_confidant2025",
+    "pub_earmapping2025",
+    "pub_spatula2020"
+   ],
+   "achievement_ids": [
+    "aa_moireear",
+    "aa_spatula"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0021"
+    ],
+    "organization_id": [
+     "ae_0022"
+    ],
+    "source_listed_title": [
+     "ae_0023"
+    ],
+    "research_topics": [
+     "ae_0024"
+    ],
+    "campus_association": [
+     "ae_0025"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0021",
+    "ae_0022",
+    "ae_0023",
+    "ae_0024",
+    "ae_0025"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_zhao",
+   "name": "赵春晖",
+   "english_name": "Chunhui Zhao",
+   "organization_id": "ao_cse",
+   "source_listed_title": "国家杰青、求是特聘教授、博导",
+   "research_topics": [
+    "机器学习、大模型等人工智能方法研究及其在智慧能源、智能制造与智慧医疗中的应用"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区工控新楼304室",
+    "profile_updated_at": "2026-10-15",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "赵春晖",
+    "控制科学与工程学院",
+    "机器学习、大模型等人工智能方法研究及其在智慧能源、智能制造与智慧医疗中的应用"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [
+    "aa_zhao_nat"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0026"
+    ],
+    "organization_id": [
+     "ae_0027"
+    ],
+    "source_listed_title": [
+     "ae_0028"
+    ],
+    "research_topics": [
+     "ae_0029"
+    ],
+    "campus_association": [
+     "ae_0030"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0026",
+    "ae_0027",
+    "ae_0028",
+    "ae_0029",
+    "ae_0030"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_chenj",
+   "name": "陈积明",
+   "english_name": "Jiming Chen",
+   "organization_id": "ao_cse",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "网络优化与控制",
+    "网络系统安全",
+    "工业大数据与物联网"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区工控新楼",
+    "profile_updated_at": "2026-11-01",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "陈积明",
+    "控制科学与工程学院",
+    "网络优化与控制",
+    "网络系统安全",
+    "工业大数据与物联网"
+   ],
+   "paper_ids": [
+    "pub_moireear2026",
+    "pub_confidant2025"
+   ],
+   "achievement_ids": [
+    "aa_moireear"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0031"
+    ],
+    "organization_id": [
+     "ae_0032"
+    ],
+    "source_listed_title": [
+     "ae_0033"
+    ],
+    "research_topics": [
+     "ae_0034"
+    ],
+    "campus_association": [
+     "ae_0035"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0031",
+    "ae_0032",
+    "ae_0033",
+    "ae_0034",
+    "ae_0035"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_litf",
+   "name": "李铁风",
+   "english_name": "Tiefeng Li",
+   "organization_id": "ao_aero",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "软物质力学",
+    "智能系统",
+    "软体仿生机器人",
+    "医用智能材料与器件",
+    "深海装备",
+    "空天装备"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙大路38号 第九教学楼",
+    "profile_updated_at": "2023-07-05",
+    "freshness": "older_address_needs_recheck",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_j9",
+    "venue_link_precision": "building_name",
+    "limitation": "2023年主页保留的地址；不能用2025/2026年成果刷新该地址。"
+   },
+   "tags": [
+    "李铁风",
+    "航空航天学院",
+    "软物质力学",
+    "智能系统",
+    "软体仿生机器人",
+    "医用智能材料与器件",
+    "深海装备",
+    "空天装备"
+   ],
+   "paper_ids": [
+    "pub_robot2021",
+    "pub_slipknot2025"
+   ],
+   "achievement_ids": [
+    "aa_litf_nat"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0036"
+    ],
+    "organization_id": [
+     "ae_0037"
+    ],
+    "source_listed_title": [
+     "ae_0038"
+    ],
+    "research_topics": [
+     "ae_0039"
+    ],
+    "campus_association": [
+     "ae_0040"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0036",
+    "ae_0037",
+    "ae_0038",
+    "ae_0039",
+    "ae_0040"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_chenhs",
+   "name": "陈红胜",
+   "english_name": "Hongsheng Chen",
+   "organization_id": "ao_isee",
+   "source_listed_title": "教授",
+   "research_topics": [
+    "电磁波理论及应用",
+    "新型人工电磁介质",
+    "电磁波隐身",
+    "深度学习与智能电磁调控"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区行政楼",
+    "profile_updated_at": "2026-01-03",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "陈红胜",
+    "信息与电子工程学院",
+    "电磁波理论及应用",
+    "新型人工电磁介质",
+    "电磁波隐身",
+    "深度学习与智能电磁调控"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [
+    "aa_chenhs_nat"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0041"
+    ],
+    "organization_id": [
+     "ae_0042"
+    ],
+    "source_listed_title": [
+     "ae_0043"
+    ],
+    "research_topics": [
+     "ae_0044"
+    ],
+    "campus_association": [
+     "ae_0045"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0041",
+    "ae_0042",
+    "ae_0043",
+    "ae_0044",
+    "ae_0045"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  },
+  {
+   "id": "ap_lihuan",
+   "name": "李环",
+   "english_name": "Huan Li",
+   "organization_id": "ao_cs",
+   "source_listed_title": "百人计划研究员",
+   "research_topics": [
+    "大数据智能计算",
+    "推理加速",
+    "多模态大模型"
+   ],
+   "campus_association": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区",
+    "profile_updated_at": "2026-10-11",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "tags": [
+    "李环",
+    "计算机科学与技术学院",
+    "大数据智能计算",
+    "推理加速",
+    "多模态大模型"
+   ],
+   "paper_ids": [],
+   "achievement_ids": [],
+   "field_evidence": {
+    "name": [
+     "ae_0046"
+    ],
+    "organization_id": [
+     "ae_0047"
+    ],
+    "source_listed_title": [
+     "ae_0048"
+    ],
+    "research_topics": [
+     "ae_0049"
+    ],
+    "campus_association": [
+     "ae_0050"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0046",
+    "ae_0047",
+    "ae_0048",
+    "ae_0049",
+    "ae_0050"
+   ],
+   "english_name_status": "romanization_for_search_not_independent_identity_evidence"
+  }
+ ],
+ "organizations": [
+  {
+   "id": "ao_energy",
+   "name": "能源工程学院",
+   "type": "college",
+   "base_org_id": "o_energy",
+   "affiliation_scope": "本批教师主页所列单位；未断言学院全部位于玉泉",
+   "person_ids": [
+    "ap_bo",
+    "ap_liu"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0051"
+    ],
+    "person_ids": [
+     "ae_0052"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0051",
+    "ae_0052"
+   ]
+  },
+  {
+   "id": "ao_cse",
+   "name": "控制科学与工程学院",
+   "type": "college",
+   "base_org_id": "o_cse",
+   "affiliation_scope": "本批教师主页所列单位；未断言学院全部位于玉泉",
+   "person_ids": [
+    "ap_huang",
+    "ap_zhang",
+    "ap_shu",
+    "ap_zhao",
+    "ap_chenj"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0053"
+    ],
+    "person_ids": [
+     "ae_0054"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0053",
+    "ae_0054"
+   ]
+  },
+  {
+   "id": "ao_aero",
+   "name": "航空航天学院",
+   "type": "college",
+   "base_org_id": "o_aeronautics",
+   "affiliation_scope": "本批教师主页所列单位；未断言学院全部位于玉泉",
+   "person_ids": [
+    "ap_litf"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0055"
+    ],
+    "person_ids": [
+     "ae_0056"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0055",
+    "ae_0056"
+   ]
+  },
+  {
+   "id": "ao_isee",
+   "name": "信息与电子工程学院",
+   "type": "college",
+   "base_org_id": "o_isee",
+   "affiliation_scope": "本批教师主页所列单位；未断言学院全部位于玉泉",
+   "person_ids": [
+    "ap_chenhs"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0057"
+    ],
+    "person_ids": [
+     "ae_0058"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0057",
+    "ae_0058"
+   ]
+  },
+  {
+   "id": "ao_cs",
+   "name": "计算机科学与技术学院",
+   "type": "college",
+   "base_org_id": "o_cs",
+   "affiliation_scope": "本批教师主页所列单位；未断言学院全部位于玉泉",
+   "person_ids": [
+    "ap_lihuan"
+   ],
+   "field_evidence": {
+    "name": [
+     "ae_0059"
+    ],
+    "person_ids": [
+     "ae_0060"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0059",
+    "ae_0060"
+   ]
+  },
+  {
+   "id": "ao_sudis",
+   "name": "SUDIS Lab",
+   "type": "research_group",
+   "parent_organization_id": "ao_cs",
+   "linked_person_ids": [
+    "ap_lihuan"
+   ],
+   "campus_location": null,
+   "affiliation_scope": "教师主页介绍或链接的研究组；独立实验室地址未核实",
+   "field_evidence": {
+    "name": [
+     "ae_0061"
+    ],
+    "linked_person_ids": [
+     "ae_0062"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0061",
+    "ae_0062"
+   ]
+  },
+  {
+   "id": "ao_nesc",
+   "name": "网络传感与控制研究组（NESC）",
+   "type": "research_group",
+   "parent_organization_id": "ao_cse",
+   "linked_person_ids": [
+    "ap_chenj"
+   ],
+   "campus_location": null,
+   "affiliation_scope": "教师主页介绍或链接的研究组；独立实验室地址未核实",
+   "field_evidence": {
+    "name": [
+     "ae_0063"
+    ],
+    "linked_person_ids": [
+     "ae_0064"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0063",
+    "ae_0064"
+   ]
+  }
+ ],
+ "papers": [
+  {
+   "id": "pub_robot2021",
+   "title": "Self-powered soft robot in the Mariana Trench",
+   "venue": "Nature",
+   "year": 2021,
+   "doi": "10.1038/s41586-020-03153-z",
+   "published_online": "2021-03-03",
+   "first_listed_author": "Guorui Li",
+   "corresponding_authors": [
+    "Tiefeng Li"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_litf",
+     "role": "corresponding_author"
+    }
+   ],
+   "contribution_summary_zh": "以软体结构与驱动设计应对深海高压环境，开展马里亚纳海沟现场测试。",
+   "selection_basis": "有原始研究与深海现场测试，可解释软体机器人如何应对极端环境；不据此声称学术排名。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": null,
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0065"
+    ],
+    "venue": [
+     "ae_0066"
+    ],
+    "year": [
+     "ae_0067"
+    ],
+    "doi": [
+     "ae_0068"
+    ],
+    "published_online": [
+     "ae_0069"
+    ],
+    "first_listed_author": [
+     "ae_0070"
+    ],
+    "corresponding_authors": [
+     "ae_0071"
+    ],
+    "local_author_roles": [
+     "ae_0072"
+    ],
+    "contribution_summary_zh": [
+     "ae_0073"
+    ],
+    "selection_basis": [
+     "ae_0074"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0065",
+    "ae_0066",
+    "ae_0067",
+    "ae_0068",
+    "ae_0069",
+    "ae_0070",
+    "ae_0071",
+    "ae_0072",
+    "ae_0073",
+    "ae_0074"
+   ]
+  },
+  {
+   "id": "pub_slipknot2025",
+   "title": "Slipknot-gauged mechanical transmission and robotic operation",
+   "venue": "Nature",
+   "year": 2025,
+   "doi": "10.1038/s41586-025-09673-w",
+   "published_online": "2025-11-26",
+   "first_listed_author": "Yaoting Xue",
+   "corresponding_authors": [
+    "Tiefeng Li",
+    "Mingyu Chen",
+    "Xuxu Yang",
+    "Wei Yang",
+    "Xiujun Cai"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_litf",
+     "role": "co_corresponding_author"
+    }
+   ],
+   "contribution_summary_zh": "利用活结结构进行力的机械编码和传递，探索手术打结与机器人操作。",
+   "selection_basis": "将力学机制连接到手术与机器人操作，展示跨学科应用；入选不代表临床普遍有效性结论。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": null,
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0075"
+    ],
+    "venue": [
+     "ae_0076"
+    ],
+    "year": [
+     "ae_0077"
+    ],
+    "doi": [
+     "ae_0078"
+    ],
+    "published_online": [
+     "ae_0079"
+    ],
+    "first_listed_author": [
+     "ae_0080"
+    ],
+    "corresponding_authors": [
+     "ae_0081"
+    ],
+    "local_author_roles": [
+     "ae_0082"
+    ],
+    "contribution_summary_zh": [
+     "ae_0083"
+    ],
+    "selection_basis": [
+     "ae_0084"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0075",
+    "ae_0076",
+    "ae_0077",
+    "ae_0078",
+    "ae_0079",
+    "ae_0080",
+    "ae_0081",
+    "ae_0082",
+    "ae_0083",
+    "ae_0084"
+   ]
+  },
+  {
+   "id": "pub_mxene2025",
+   "title": "Ion desolvation for boosting the charge storage performance in Ti3C2 MXene electrode",
+   "venue": "Nature Communications",
+   "year": 2025,
+   "doi": "10.1038/s41467-025-58700-x",
+   "published_online": "2025-04-23",
+   "first_listed_author": "Zheng Bo",
+   "corresponding_authors": [
+    "Qian Yu",
+    "Jianhua Yan",
+    "Patrice Simon"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_bo",
+     "role": "first_listed_author"
+    }
+   ],
+   "contribution_summary_zh": "研究离子去溶剂化与Ti3C2 MXene电极储能性能的关系。",
+   "selection_basis": "与薄拯主页所列电化学储能方向对应，可具体解释其研究问题；未确认任何最佳论文奖。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": null,
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0085"
+    ],
+    "venue": [
+     "ae_0086"
+    ],
+    "year": [
+     "ae_0087"
+    ],
+    "doi": [
+     "ae_0088"
+    ],
+    "published_online": [
+     "ae_0089"
+    ],
+    "first_listed_author": [
+     "ae_0090"
+    ],
+    "corresponding_authors": [
+     "ae_0091"
+    ],
+    "local_author_roles": [
+     "ae_0092"
+    ],
+    "contribution_summary_zh": [
+     "ae_0093"
+    ],
+    "selection_basis": [
+     "ae_0094"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0085",
+    "ae_0086",
+    "ae_0087",
+    "ae_0088",
+    "ae_0089",
+    "ae_0090",
+    "ae_0091",
+    "ae_0092",
+    "ae_0093",
+    "ae_0094"
+   ]
+  },
+  {
+   "id": "pub_moireear2026",
+   "title": "MoiréEar: Moiré Can See What You Cannot Hear",
+   "venue": "ACM/IEEE SenSys 2026",
+   "year": 2026,
+   "doi": "10.1145/3774906.3802760",
+   "published_online": null,
+   "first_listed_author": "Hongqiang Zhang",
+   "corresponding_authors": null,
+   "local_author_roles": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    },
+    {
+     "person_id": "ap_chenj",
+     "role": "coauthor"
+    }
+   ],
+   "contribution_summary_zh": "研究摩尔纹相关的声学信息感知与隐私风险；仅收录学术概要。",
+   "selection_basis": "2026年成果，作者主页报告Best Paper Honorable Mention；会议颁奖页尚未独立读到。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": "稿件列舒元超、陈积明的单位为浙江大学。",
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0095"
+    ],
+    "venue": [
+     "ae_0096"
+    ],
+    "year": [
+     "ae_0097"
+    ],
+    "doi": [
+     "ae_0098"
+    ],
+    "first_listed_author": [
+     "ae_0099"
+    ],
+    "local_author_roles": [
+     "ae_0100"
+    ],
+    "contribution_summary_zh": [
+     "ae_0101"
+    ],
+    "selection_basis": [
+     "ae_0102"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0095",
+    "ae_0096",
+    "ae_0097",
+    "ae_0098",
+    "ae_0099",
+    "ae_0100",
+    "ae_0101",
+    "ae_0102"
+   ]
+  },
+  {
+   "id": "pub_ava2026",
+   "title": "AVA: Towards Agentic Video Analytics with Vision Language Models",
+   "venue": "USENIX NSDI 2026",
+   "year": 2026,
+   "doi": null,
+   "published_online": null,
+   "first_listed_author": "Yuxuan Yan",
+   "corresponding_authors": [
+    "Shiqi Jiang",
+    "Yuanchao Shu"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_shu",
+     "role": "co_corresponding_author"
+    }
+   ],
+   "contribution_summary_zh": "以事件知识图谱及检索生成机制支持超长视频的开放式查询分析。",
+   "selection_basis": "2026年系统研究样例；方法与评测可从原始作者稿复核，没有附加最佳论文奖判断。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": "作者稿列浙江大学、微软研究院和清华大学等合作单位；会议年份另由作者主页核对。",
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0103"
+    ],
+    "venue": [
+     "ae_0104"
+    ],
+    "year": [
+     "ae_0105"
+    ],
+    "first_listed_author": [
+     "ae_0106"
+    ],
+    "corresponding_authors": [
+     "ae_0107"
+    ],
+    "local_author_roles": [
+     "ae_0108"
+    ],
+    "contribution_summary_zh": [
+     "ae_0109"
+    ],
+    "selection_basis": [
+     "ae_0110"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0103",
+    "ae_0104",
+    "ae_0105",
+    "ae_0106",
+    "ae_0107",
+    "ae_0108",
+    "ae_0109",
+    "ae_0110"
+   ]
+  },
+  {
+   "id": "pub_confidant2025",
+   "title": "Confidant: Customizing Transformer-based LLMs via Collaborative Training on Mobile Devices",
+   "venue": "ACM MobiCom 2025",
+   "year": 2025,
+   "doi": "10.1145/3680207.3723487",
+   "published_online": null,
+   "first_listed_author": "Yuhao Chen",
+   "corresponding_authors": [
+    "Qianqian Yang"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    },
+    {
+     "person_id": "ap_chenj",
+     "role": "coauthor"
+    }
+   ],
+   "contribution_summary_zh": "用多台移动设备协同训练和微调大语言模型，研究模型分割、调度与容错。",
+   "selection_basis": "为端侧大模型提供可复核的系统研究实例；没有把合作者写成第一作者或通讯作者。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": null,
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0111"
+    ],
+    "venue": [
+     "ae_0112"
+    ],
+    "year": [
+     "ae_0113"
+    ],
+    "doi": [
+     "ae_0114"
+    ],
+    "first_listed_author": [
+     "ae_0115"
+    ],
+    "corresponding_authors": [
+     "ae_0116"
+    ],
+    "local_author_roles": [
+     "ae_0117"
+    ],
+    "contribution_summary_zh": [
+     "ae_0118"
+    ],
+    "selection_basis": [
+     "ae_0119"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0111",
+    "ae_0112",
+    "ae_0113",
+    "ae_0114",
+    "ae_0115",
+    "ae_0116",
+    "ae_0117",
+    "ae_0118",
+    "ae_0119"
+   ]
+  },
+  {
+   "id": "pub_earmapping2025",
+   "title": "EAR-Mapping: Edge-Assisted Real-Time Dense Mapping with Low Bandwidth Requirements",
+   "venue": "ACM MobiSys 2025",
+   "year": 2025,
+   "doi": "10.1145/3711875.3729127",
+   "published_online": null,
+   "first_listed_author": "Yubin Dai",
+   "corresponding_authors": [
+    "Yuanchao Shu"
+   ],
+   "local_author_roles": [
+    {
+     "person_id": "ap_shu",
+     "role": "corresponding_author"
+    }
+   ],
+   "contribution_summary_zh": "研究移动端与边缘协作的实时三维稠密建图，减少计算和通信负担。",
+   "selection_basis": "连接空间智能、机器人与移动系统，可回答低带宽下如何建图。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": null,
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0120"
+    ],
+    "venue": [
+     "ae_0121"
+    ],
+    "year": [
+     "ae_0122"
+    ],
+    "doi": [
+     "ae_0123"
+    ],
+    "first_listed_author": [
+     "ae_0124"
+    ],
+    "corresponding_authors": [
+     "ae_0125"
+    ],
+    "local_author_roles": [
+     "ae_0126"
+    ],
+    "contribution_summary_zh": [
+     "ae_0127"
+    ],
+    "selection_basis": [
+     "ae_0128"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0120",
+    "ae_0121",
+    "ae_0122",
+    "ae_0123",
+    "ae_0124",
+    "ae_0125",
+    "ae_0126",
+    "ae_0127",
+    "ae_0128"
+   ]
+  },
+  {
+   "id": "pub_spatula2020",
+   "title": "Spatula: Efficient cross-camera video analytics on large camera networks",
+   "venue": "ACM/IEEE Symposium on Edge Computing 2020",
+   "year": 2020,
+   "doi": null,
+   "published_online": null,
+   "first_listed_author": "Samvit Jain",
+   "corresponding_authors": null,
+   "local_author_roles": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    }
+   ],
+   "contribution_summary_zh": "利用相机之间的时空关联降低跨相机视频分析的计算与通信开销。",
+   "selection_basis": "作者主页报告SEC 2020 Best Paper Award；可展示教师来浙大前的学术经历。",
+   "selection_type": "editorial_representative_example",
+   "ranking": null,
+   "citation_count": null,
+   "campus_attribution": "由作者与本批玉泉关联教师建立联系；不表示所有作者或实验均在玉泉。",
+   "publication_time_affiliation_note": "原稿舒元超署名单位为Microsoft Research；明确属于其过往成果，不能归作玉泉本地完成的成果。",
+   "metadata_scope": "完整作者列表见原文；此处选录本批关联人物与第一署名作者",
+   "field_evidence": {
+    "title": [
+     "ae_0129"
+    ],
+    "venue": [
+     "ae_0130"
+    ],
+    "year": [
+     "ae_0131"
+    ],
+    "first_listed_author": [
+     "ae_0132"
+    ],
+    "local_author_roles": [
+     "ae_0133"
+    ],
+    "contribution_summary_zh": [
+     "ae_0134"
+    ],
+    "selection_basis": [
+     "ae_0135"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0129",
+    "ae_0130",
+    "ae_0131",
+    "ae_0132",
+    "ae_0133",
+    "ae_0134",
+    "ae_0135"
+   ]
+  }
+ ],
+ "achievements": [
+  {
+   "id": "aa_chenhs_nat",
+   "title": "新型电磁隐身的理论与方法",
+   "award": "国家自然科学奖二等奖",
+   "award_year": 2025,
+   "announcement_date": "2026-07-08",
+   "project_number": "Z-107-2-01",
+   "contributors_in_source_order": [
+    "陈红胜",
+    "郑斌",
+    "杨怡豪",
+    "钱超",
+    "李尔平"
+   ],
+   "local_contributor_positions": [
+    {
+     "person_id": "ap_chenhs",
+     "position": 1
+    }
+   ],
+   "verification_status": "government_register_verified",
+   "related_paper_ids": [],
+   "limitation": "奖项属于项目及完成人；未把它自动关联为某一篇论文获奖。",
+   "field_evidence": {
+    "title": [
+     "ae_0136"
+    ],
+    "award": [
+     "ae_0137"
+    ],
+    "award_year": [
+     "ae_0138"
+    ],
+    "announcement_date": [
+     "ae_0139"
+    ],
+    "project_number": [
+     "ae_0140"
+    ],
+    "contributors_in_source_order": [
+     "ae_0141"
+    ],
+    "local_contributor_positions": [
+     "ae_0142"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0136",
+    "ae_0137",
+    "ae_0138",
+    "ae_0139",
+    "ae_0140",
+    "ae_0141",
+    "ae_0142"
+   ]
+  },
+  {
+   "id": "aa_zhao_nat",
+   "title": "复杂动态系统智能优化理论与方法",
+   "award": "国家自然科学奖二等奖",
+   "award_year": 2025,
+   "announcement_date": "2026-07-08",
+   "project_number": "Z-107-2-04",
+   "contributors_in_source_order": [
+    "丁进良",
+    "张兴义",
+    "赵春晖",
+    "杨翠娥",
+    "柴天佑"
+   ],
+   "local_contributor_positions": [
+    {
+     "person_id": "ap_zhao",
+     "position": 3
+    }
+   ],
+   "verification_status": "government_register_verified",
+   "related_paper_ids": [],
+   "limitation": "奖项属于项目及完成人；未把它自动关联为某一篇论文获奖。",
+   "field_evidence": {
+    "title": [
+     "ae_0143"
+    ],
+    "award": [
+     "ae_0144"
+    ],
+    "award_year": [
+     "ae_0145"
+    ],
+    "announcement_date": [
+     "ae_0146"
+    ],
+    "project_number": [
+     "ae_0147"
+    ],
+    "contributors_in_source_order": [
+     "ae_0148"
+    ],
+    "local_contributor_positions": [
+     "ae_0149"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0143",
+    "ae_0144",
+    "ae_0145",
+    "ae_0146",
+    "ae_0147",
+    "ae_0148",
+    "ae_0149"
+   ]
+  },
+  {
+   "id": "aa_litf_nat",
+   "title": "软材料极大变形驱动机制与软体机器人极限设计",
+   "award": "国家自然科学奖二等奖",
+   "award_year": 2025,
+   "announcement_date": "2026-07-08",
+   "project_number": "Z-110-2-02",
+   "contributors_in_source_order": [
+    "李铁风",
+    "李国瑞",
+    "杨栩旭",
+    "周方浩",
+    "肖锐"
+   ],
+   "local_contributor_positions": [
+    {
+     "person_id": "ap_litf",
+     "position": 1
+    }
+   ],
+   "verification_status": "government_register_verified",
+   "related_paper_ids": [],
+   "limitation": "奖项属于项目及完成人；未把它自动关联为某一篇论文获奖。",
+   "field_evidence": {
+    "title": [
+     "ae_0150"
+    ],
+    "award": [
+     "ae_0151"
+    ],
+    "award_year": [
+     "ae_0152"
+    ],
+    "announcement_date": [
+     "ae_0153"
+    ],
+    "project_number": [
+     "ae_0154"
+    ],
+    "contributors_in_source_order": [
+     "ae_0155"
+    ],
+    "local_contributor_positions": [
+     "ae_0156"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0150",
+    "ae_0151",
+    "ae_0152",
+    "ae_0153",
+    "ae_0154",
+    "ae_0155",
+    "ae_0156"
+   ]
+  },
+  {
+   "id": "aa_moireear",
+   "title": "ACM SenSys Best Paper Honorable Mention",
+   "award": "ACM SenSys Best Paper Honorable Mention",
+   "award_year": 2026,
+   "announcement_date": null,
+   "related_paper_ids": [
+    "pub_moireear2026"
+   ],
+   "local_contributor_positions": [],
+   "verification_status": "author_homepage_reported_pending_organizer_confirmation",
+   "limitation": "作者主页有明确奖项表述，颁奖机构页面未独立确认；不得称为已由组委会核验。荣誉提名奖不能写成最佳论文主奖。",
+   "field_evidence": {
+    "title": [
+     "ae_0157"
+    ],
+    "award": [
+     "ae_0158"
+    ],
+    "award_year": [
+     "ae_0159"
+    ],
+    "related_paper_ids": [
+     "ae_0160"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0157",
+    "ae_0158",
+    "ae_0159",
+    "ae_0160"
+   ]
+  },
+  {
+   "id": "aa_spatula",
+   "title": "ACM/IEEE SEC Best Paper Award",
+   "award": "ACM/IEEE SEC Best Paper Award",
+   "award_year": 2020,
+   "announcement_date": null,
+   "related_paper_ids": [
+    "pub_spatula2020"
+   ],
+   "local_contributor_positions": [],
+   "verification_status": "author_homepage_reported_pending_organizer_confirmation",
+   "limitation": "作者主页有明确奖项表述，颁奖机构页面未独立确认；不得称为已由组委会核验。舒元超当时署名微软研究院。",
+   "field_evidence": {
+    "title": [
+     "ae_0161"
+    ],
+    "award": [
+     "ae_0162"
+    ],
+    "award_year": [
+     "ae_0163"
+    ],
+    "related_paper_ids": [
+     "ae_0164"
+    ]
+   },
+   "evidence_ids": [
+    "ae_0161",
+    "ae_0162",
+    "ae_0163",
+    "ae_0164"
+   ]
+  }
+ ],
+ "qa_cards": [
+  {
+   "id": "aq_01",
+   "question": "玉泉有哪些做机器人或具身智能的老师？",
+   "answer": "本批收录张宇的SLAM、空间智能与具身智能方向，以及李铁风的软体仿生机器人方向。",
+   "record_ids": [
+    "ap_zhang",
+    "ap_litf"
+   ],
+   "evidence_ids": [
+    "ae_0016",
+    "ae_0017",
+    "ae_0018",
+    "ae_0019",
+    "ae_0020",
+    "ae_0036",
+    "ae_0037",
+    "ae_0038",
+    "ae_0039",
+    "ae_0040"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "仅为已核实样本，李铁风地址来自2023年主页，现址需复核。",
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_02",
+   "question": "李铁风的深海机器人论文叫什么，他是什么作者？",
+   "answer": "Self-powered soft robot in the Mariana Trench，Nature 2021；李铁风为通讯作者，第一署名作者为Guorui Li。",
+   "record_ids": [
+    "pub_robot2021",
+    "ap_litf"
+   ],
+   "evidence_ids": [
+    "ae_0036",
+    "ae_0037",
+    "ae_0038",
+    "ae_0039",
+    "ae_0040",
+    "ae_0065",
+    "ae_0066",
+    "ae_0067",
+    "ae_0068",
+    "ae_0069",
+    "ae_0070",
+    "ae_0071",
+    "ae_0072",
+    "ae_0073",
+    "ae_0074"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_03",
+   "question": "李铁风2025年的这个Nature DOI是哪篇文章？",
+   "answer": "10.1038/s41586-025-09673-w对应Slipknot-gauged mechanical transmission and robotic operation，发表于2025年11月26日；不是待整理线索中写的深海运动论文。",
+   "record_ids": [
+    "pub_slipknot2025"
+   ],
+   "evidence_ids": [
+    "ae_0075",
+    "ae_0076",
+    "ae_0077",
+    "ae_0078",
+    "ae_0079",
+    "ae_0080",
+    "ae_0081",
+    "ae_0082",
+    "ae_0083",
+    "ae_0084"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_04",
+   "question": "薄拯具体研究哪些储能问题？",
+   "answer": "主页列电化学储能界面、高功率储能、储能调频与储能电站安全智慧运维；代表论文研究MXene电极中的离子去溶剂化。",
+   "record_ids": [
+    "ap_bo",
+    "pub_mxene2025"
+   ],
+   "evidence_ids": [
+    "ae_0001",
+    "ae_0002",
+    "ae_0003",
+    "ae_0004",
+    "ae_0005",
+    "ae_0085",
+    "ae_0086",
+    "ae_0087",
+    "ae_0088",
+    "ae_0089",
+    "ae_0090",
+    "ae_0091",
+    "ae_0092",
+    "ae_0093",
+    "ae_0094"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_05",
+   "question": "薄拯在MXene论文里是通讯作者吗？",
+   "answer": "出版商作者信息列其英文名Zheng Bo为第一署名作者；通讯作者为Qian Yu、Jianhua Yan和Patrice Simon。",
+   "record_ids": [
+    "pub_mxene2025"
+   ],
+   "evidence_ids": [
+    "ae_0085",
+    "ae_0086",
+    "ae_0087",
+    "ae_0088",
+    "ae_0089",
+    "ae_0090",
+    "ae_0091",
+    "ae_0092",
+    "ae_0093",
+    "ae_0094"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_06",
+   "question": "玉泉有哪些端侧大模型或多模态大模型研究线索？",
+   "answer": "舒元超的机器学习系统方向及Confidant移动设备协同训练论文；李环主页列大数据智能计算、推理加速和多模态大模型。",
+   "record_ids": [
+    "ap_shu",
+    "ap_lihuan",
+    "pub_confidant2025"
+   ],
+   "evidence_ids": [
+    "ae_0021",
+    "ae_0022",
+    "ae_0023",
+    "ae_0024",
+    "ae_0025",
+    "ae_0046",
+    "ae_0047",
+    "ae_0048",
+    "ae_0049",
+    "ae_0050",
+    "ae_0111",
+    "ae_0112",
+    "ae_0113",
+    "ae_0114",
+    "ae_0115",
+    "ae_0116",
+    "ae_0117",
+    "ae_0118",
+    "ae_0119"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_07",
+   "question": "AVA是谁的工作，主要解决什么？",
+   "answer": "原稿第一署名作者Yuxuan Yan，通讯作者Shiqi Jiang和Yuanchao Shu；通过事件知识图谱及检索生成处理长视频的开放式分析。",
+   "record_ids": [
+    "pub_ava2026"
+   ],
+   "evidence_ids": [
+    "ae_0103",
+    "ae_0104",
+    "ae_0105",
+    "ae_0106",
+    "ae_0107",
+    "ae_0108",
+    "ae_0109",
+    "ae_0110"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_08",
+   "question": "舒元超有哪些2025到2026年的具体论文？",
+   "answer": "本批有MoiréEar、AVA、Confidant和EAR-Mapping，分别涉及感知隐私、长视频分析、移动设备协同训练和实时稠密建图。",
+   "record_ids": [
+    "pub_moireear2026",
+    "pub_ava2026",
+    "pub_confidant2025",
+    "pub_earmapping2025"
+   ],
+   "evidence_ids": [
+    "ae_0095",
+    "ae_0096",
+    "ae_0097",
+    "ae_0098",
+    "ae_0099",
+    "ae_0100",
+    "ae_0101",
+    "ae_0102",
+    "ae_0103",
+    "ae_0104",
+    "ae_0105",
+    "ae_0106",
+    "ae_0107",
+    "ae_0108",
+    "ae_0109",
+    "ae_0110",
+    "ae_0111",
+    "ae_0112",
+    "ae_0113",
+    "ae_0114",
+    "ae_0115",
+    "ae_0116",
+    "ae_0117",
+    "ae_0118",
+    "ae_0119",
+    "ae_0120",
+    "ae_0121",
+    "ae_0122",
+    "ae_0123",
+    "ae_0124",
+    "ae_0125",
+    "ae_0126",
+    "ae_0127",
+    "ae_0128"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_09",
+   "question": "MoiréEar真的获得最佳论文了吗？",
+   "answer": "作者主页标注Best Paper Honorable Mention，即最佳论文荣誉提名；本批尚未独立确认组委会奖项页，不能写成最佳论文主奖。",
+   "record_ids": [
+    "aa_moireear",
+    "pub_moireear2026"
+   ],
+   "evidence_ids": [
+    "ae_0095",
+    "ae_0096",
+    "ae_0097",
+    "ae_0098",
+    "ae_0099",
+    "ae_0100",
+    "ae_0101",
+    "ae_0102",
+    "ae_0157",
+    "ae_0158",
+    "ae_0159",
+    "ae_0160"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_10",
+   "question": "陈红胜最近这项国家奖是什么，排名第几？",
+   "answer": "科技部2025年度国家自然科学奖目录列“新型电磁隐身的理论与方法”为二等奖，陈红胜为第一完成人；公告日期2026年7月8日。",
+   "record_ids": [
+    "aa_chenhs_nat",
+    "ap_chenhs"
+   ],
+   "evidence_ids": [
+    "ae_0041",
+    "ae_0042",
+    "ae_0043",
+    "ae_0044",
+    "ae_0045",
+    "ae_0136",
+    "ae_0137",
+    "ae_0138",
+    "ae_0139",
+    "ae_0140",
+    "ae_0141",
+    "ae_0142"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_11",
+   "question": "赵春晖在国家奖项目中是什么角色？",
+   "answer": "“复杂动态系统智能优化理论与方法”获2025年度国家自然科学奖二等奖，赵春晖列第三完成人；不能写成第一完成人。",
+   "record_ids": [
+    "aa_zhao_nat",
+    "ap_zhao"
+   ],
+   "evidence_ids": [
+    "ae_0026",
+    "ae_0027",
+    "ae_0028",
+    "ae_0029",
+    "ae_0030",
+    "ae_0143",
+    "ae_0144",
+    "ae_0145",
+    "ae_0146",
+    "ae_0147",
+    "ae_0148",
+    "ae_0149"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_12",
+   "question": "李铁风获得的国家奖和一篇Nature论文能直接画等号吗？",
+   "answer": "本批核实的项目是“软材料极大变形驱动机制与软体机器人极限设计”，获2025年度国家自然科学奖二等奖，李铁风第一；目录未将奖项归到某一篇论文，未作自动等同。",
+   "record_ids": [
+    "aa_litf_nat",
+    "pub_robot2021",
+    "pub_slipknot2025"
+   ],
+   "evidence_ids": [
+    "ae_0065",
+    "ae_0066",
+    "ae_0067",
+    "ae_0068",
+    "ae_0069",
+    "ae_0070",
+    "ae_0071",
+    "ae_0072",
+    "ae_0073",
+    "ae_0074",
+    "ae_0075",
+    "ae_0076",
+    "ae_0077",
+    "ae_0078",
+    "ae_0079",
+    "ae_0080",
+    "ae_0081",
+    "ae_0082",
+    "ae_0083",
+    "ae_0084",
+    "ae_0150",
+    "ae_0151",
+    "ae_0152",
+    "ae_0153",
+    "ae_0154",
+    "ae_0155",
+    "ae_0156"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_13",
+   "question": "黄平捷现在的学院是什么？",
+   "answer": "2026年1月8日更新的教师主页列控制科学与工程学院、教授，工作地址为玉泉校区控制学院。",
+   "record_ids": [
+    "ap_huang"
+   ],
+   "evidence_ids": [
+    "ae_0006",
+    "ae_0007",
+    "ae_0008",
+    "ae_0009",
+    "ae_0010"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "主页自报信息，未独立查询人事系统。",
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_14",
+   "question": "刘宝庆做燃烧还是承压装备？",
+   "answer": "本批核实主页列承压装备安全、高效节能、二氧化碳回收、氢能及储能燃爆风险防护；不使用此前线索中的燃烧研究标签。",
+   "record_ids": [
+    "ap_liu"
+   ],
+   "evidence_ids": [
+    "ae_0011",
+    "ae_0012",
+    "ae_0013",
+    "ae_0014",
+    "ae_0015"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_15",
+   "question": "陈积明研究哪些方向，有哪些本批论文？",
+   "answer": "主页列网络优化与控制、网络系统安全、工业大数据与物联网；本批收录MoiréEar与Confidant的合著关系。",
+   "record_ids": [
+    "ap_chenj",
+    "pub_moireear2026",
+    "pub_confidant2025"
+   ],
+   "evidence_ids": [
+    "ae_0031",
+    "ae_0032",
+    "ae_0033",
+    "ae_0034",
+    "ae_0035",
+    "ae_0095",
+    "ae_0096",
+    "ae_0097",
+    "ae_0098",
+    "ae_0099",
+    "ae_0100",
+    "ae_0101",
+    "ae_0102",
+    "ae_0111",
+    "ae_0112",
+    "ae_0113",
+    "ae_0114",
+    "ae_0115",
+    "ae_0116",
+    "ae_0117",
+    "ae_0118",
+    "ae_0119"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": null,
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_16",
+   "question": "SUDIS Lab是谁的团队，研究什么？",
+   "answer": "李环主页介绍SUDIS Lab，强调Data-centric AI与Efficient AI，以及推理优化、数据准备、新型数据系统和时空大数据等问题。",
+   "record_ids": [
+    "ap_lihuan",
+    "ao_sudis"
+   ],
+   "evidence_ids": [
+    "ae_0046",
+    "ae_0047",
+    "ae_0048",
+    "ae_0049",
+    "ae_0050",
+    "ae_0061",
+    "ae_0062"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "独立实验室房间、招生名额和申请截止日期未核实。",
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_17",
+   "question": "这些论文都在玉泉校区完成吗？",
+   "answer": "不能这样判断。资料通过教师公开工作地址建立校区关联；Spatula原稿中舒元超署名微软研究院，其他论文也有跨机构合作。",
+   "record_ids": [
+    "ap_shu",
+    "pub_spatula2020",
+    "pub_ava2026"
+   ],
+   "evidence_ids": [
+    "ae_0021",
+    "ae_0022",
+    "ae_0023",
+    "ae_0024",
+    "ae_0025",
+    "ae_0103",
+    "ae_0104",
+    "ae_0105",
+    "ae_0106",
+    "ae_0107",
+    "ae_0108",
+    "ae_0109",
+    "ae_0110",
+    "ae_0129",
+    "ae_0130",
+    "ae_0131",
+    "ae_0132",
+    "ae_0133",
+    "ae_0134",
+    "ae_0135"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "没有对全部实验地点进行核验。",
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_18",
+   "question": "哪篇论文最牛，能给学术影响力排名吗？",
+   "answer": "目前可按明确的获奖状态、解决的问题和研究方向查看代表作；没有采集统一口径的引用数据和领域归一化指标，不能支持全校区论文影响力排名。",
+   "record_ids": [
+    "aa_moireear",
+    "aa_spatula",
+    "pub_robot2021",
+    "pub_mxene2025"
+   ],
+   "evidence_ids": [
+    "ae_0065",
+    "ae_0066",
+    "ae_0067",
+    "ae_0068",
+    "ae_0069",
+    "ae_0070",
+    "ae_0071",
+    "ae_0072",
+    "ae_0073",
+    "ae_0074",
+    "ae_0085",
+    "ae_0086",
+    "ae_0087",
+    "ae_0088",
+    "ae_0089",
+    "ae_0090",
+    "ae_0091",
+    "ae_0092",
+    "ae_0093",
+    "ae_0094",
+    "ae_0157",
+    "ae_0158",
+    "ae_0159",
+    "ae_0160",
+    "ae_0161",
+    "ae_0162",
+    "ae_0163",
+    "ae_0164"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "代表作入选是编辑判断，不是全量排名。",
+   "answer_type": "source_grounded_synthesis"
+  },
+  {
+   "id": "aq_19",
+   "question": "我能现在去工控新楼找到这些老师吗？",
+   "answer": "主页地址只能支持公开工作地址查询，不能确定此刻在场、接待安排或访客准入。",
+   "record_ids": [
+    "ap_zhang",
+    "ap_shu",
+    "ap_chenj",
+    "ap_zhao"
+   ],
+   "evidence_ids": [
+    "ae_0016",
+    "ae_0017",
+    "ae_0018",
+    "ae_0019",
+    "ae_0020",
+    "ae_0021",
+    "ae_0022",
+    "ae_0023",
+    "ae_0024",
+    "ae_0025",
+    "ae_0026",
+    "ae_0027",
+    "ae_0028",
+    "ae_0029",
+    "ae_0030",
+    "ae_0031",
+    "ae_0032",
+    "ae_0033",
+    "ae_0034",
+    "ae_0035"
+   ],
+   "data_as_of": "2026-11-30",
+   "limitations": "访问资格、课程时间和预约方式均需另查。",
+   "answer_type": "source_grounded_synthesis"
+  }
+ ],
+ "sources": [
+  {
+   "id": "as_bo",
+   "title": "薄拯｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/zhengbo",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-11-10",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_huang",
+   "title": "黄平捷｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/huangpingjie",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-01-08",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_liu",
+   "title": "刘宝庆｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/liubaoqing",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-10-16",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_zhang",
+   "title": "张宇｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/zhangyu",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-11-25",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_shu",
+   "title": "舒元超｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/ycshu",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-07-22",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_zhao",
+   "title": "赵春晖｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/chhzhao",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-10-15",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_chenj",
+   "title": "陈积明｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/jmchen",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-11-01",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_litf",
+   "title": "李铁风｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/person/litiefeng",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2023-07-05",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_chenhs",
+   "title": "陈红胜｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/chenhongsheng",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-01-03",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_lihuan",
+   "title": "李环｜浙江大学教师主页",
+   "url": "https://person.zju.edu.cn/lihuan",
+   "source_type": "official_faculty_profile",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-10-11",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": "教师自维护主页信息不等于独立人事核查，也不证明实时在场。"
+  },
+  {
+   "id": "as_most_nat",
+   "title": "2025年度国家自然科学奖获奖项目目录｜科技部",
+   "url": "https://www.most.gov.cn/cxfw/kjjlcx/kjjl2025/202607/t20260708_196989.html",
+   "source_type": "government_award_register",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2026-07-08",
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_yshu",
+   "title": "Yuanchao Shu｜作者个人学术主页",
+   "url": "https://yshu.org/",
+   "source_type": "author_homepage",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "public_html",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_robot2021",
+   "title": "Self-powered soft robot in the Mariana Trench",
+   "url": "https://www.nature.com/articles/s41586-020-03153-z",
+   "source_type": "publisher_article",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2021-03-03",
+   "access_method": "public_html_and_citation_metadata",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_slipknot2025",
+   "title": "Slipknot-gauged mechanical transmission and robotic operation",
+   "url": "https://www.nature.com/articles/s41586-025-09673-w",
+   "source_type": "publisher_article",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2025-11-26",
+   "access_method": "public_html_and_citation_metadata",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_mxene2025",
+   "title": "Ion desolvation for boosting the charge storage performance in Ti3C2 MXene electrode",
+   "url": "https://www.nature.com/articles/s41467-025-58700-x",
+   "source_type": "publisher_article",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": "2025-04-23",
+   "access_method": "public_html_and_citation_metadata",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_moireear2026",
+   "title": "MoiréEar: Moiré Can See What You Cannot Hear",
+   "url": "https://yshu.org/paper/sensys26moireear.pdf",
+   "source_type": "author_manuscript",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "author_pdf_first_page",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_ava2026",
+   "title": "AVA: Towards Agentic Video Analytics with Vision Language Models",
+   "url": "https://yshu.org/paper/nsdi26ava.pdf",
+   "source_type": "author_manuscript",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "author_pdf_first_page",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_confidant2025",
+   "title": "Confidant: Customizing Transformer-based LLMs via Collaborative Training on Mobile Devices",
+   "url": "https://yshu.org/paper/mobicom25confidant.pdf",
+   "source_type": "author_manuscript",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "author_pdf_first_page",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_earmapping2025",
+   "title": "EAR-Mapping: Edge-Assisted Real-Time Dense Mapping with Low Bandwidth Requirements",
+   "url": "https://yshu.org/paper/mobisys25earmapping.pdf",
+   "source_type": "author_manuscript",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "author_pdf_first_page",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  },
+  {
+   "id": "as_spatula2020",
+   "title": "Spatula: Efficient cross-camera video analytics on large camera networks",
+   "url": "https://yshu.org/paper/sec20spatula.pdf",
+   "source_type": "author_manuscript",
+   "retrieved_at": "2026-11-30",
+   "source_updated_at": null,
+   "access_method": "author_pdf_first_page",
+   "access_status": "direct_readable",
+   "reuse": "仅保存事实摘录与自主概括；未打包网页或论文全文",
+   "limitations": null
+  }
+ ],
+ "evidence": [
+  {
+   "id": "ae_0001",
+   "entity_id": "ap_bo",
+   "field": "name",
+   "value": "薄拯",
+   "source_ids": [
+    "as_bo"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0002",
+   "entity_id": "ap_bo",
+   "field": "organization_id",
+   "value": "ao_energy",
+   "source_ids": [
+    "as_bo"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0003",
+   "entity_id": "ap_bo",
+   "field": "source_listed_title",
+   "value": "求是特聘教授",
+   "source_ids": [
+    "as_bo"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0004",
+   "entity_id": "ap_bo",
+   "field": "research_topics",
+   "value": [
+    "电化学储能界面理论与调控方法",
+    "高功率储能理论与技术",
+    "储能调频技术",
+    "储能电站安全智慧运维技术"
+   ],
+   "source_ids": [
+    "as_bo"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0005",
+   "entity_id": "ap_bo",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区能源工程学院",
+    "profile_updated_at": "2026-11-10",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_bo"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0006",
+   "entity_id": "ap_huang",
+   "field": "name",
+   "value": "黄平捷",
+   "source_ids": [
+    "as_huang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0007",
+   "entity_id": "ap_huang",
+   "field": "organization_id",
+   "value": "ao_cse",
+   "source_ids": [
+    "as_huang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0008",
+   "entity_id": "ap_huang",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_huang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0009",
+   "entity_id": "ap_huang",
+   "field": "research_topics",
+   "value": [
+    "控制科学与工程",
+    "检测技术与自动化装置"
+   ],
+   "source_ids": [
+    "as_huang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0010",
+   "entity_id": "ap_huang",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区控制学院",
+    "profile_updated_at": "2026-01-08",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_huang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0011",
+   "entity_id": "ap_liu",
+   "field": "name",
+   "value": "刘宝庆",
+   "source_ids": [
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0012",
+   "entity_id": "ap_liu",
+   "field": "organization_id",
+   "value": "ao_energy",
+   "source_ids": [
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0013",
+   "entity_id": "ap_liu",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0014",
+   "entity_id": "ap_liu",
+   "field": "research_topics",
+   "value": [
+    "承压装备安全保障技术",
+    "高效节能技术与装备",
+    "二氧化碳资源化回收技术与装备",
+    "氢能及储能燃爆风险评估与防护"
+   ],
+   "source_ids": [
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0015",
+   "entity_id": "ap_liu",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "杭州浙江大学玉泉校区",
+    "profile_updated_at": "2026-10-16",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0016",
+   "entity_id": "ap_zhang",
+   "field": "name",
+   "value": "张宇",
+   "source_ids": [
+    "as_zhang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0017",
+   "entity_id": "ap_zhang",
+   "field": "organization_id",
+   "value": "ao_cse",
+   "source_ids": [
+    "as_zhang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0018",
+   "entity_id": "ap_zhang",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_zhang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0019",
+   "entity_id": "ap_zhang",
+   "field": "research_topics",
+   "value": [
+    "同时定位与建图（SLAM）",
+    "多源信息融合的空间智能",
+    "基于深度学习的目标识别",
+    "基于学习机制的机器人运动控制",
+    "具身智能系统（空中机器人、智能车、腿轮机器人）"
+   ],
+   "source_ids": [
+    "as_zhang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0020",
+   "entity_id": "ap_zhang",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区工控新楼415",
+    "profile_updated_at": "2026-11-25",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_zhang"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0021",
+   "entity_id": "ap_shu",
+   "field": "name",
+   "value": "舒元超",
+   "source_ids": [
+    "as_shu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0022",
+   "entity_id": "ap_shu",
+   "field": "organization_id",
+   "value": "ao_cse",
+   "source_ids": [
+    "as_shu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0023",
+   "entity_id": "ap_shu",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_shu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0024",
+   "entity_id": "ap_shu",
+   "field": "research_topics",
+   "value": [
+    "移动与网络系统",
+    "机器学习系统",
+    "多智能体系统"
+   ],
+   "source_ids": [
+    "as_shu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0025",
+   "entity_id": "ap_shu",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区工控新楼",
+    "profile_updated_at": "2026-07-22",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_shu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0026",
+   "entity_id": "ap_zhao",
+   "field": "name",
+   "value": "赵春晖",
+   "source_ids": [
+    "as_zhao"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0027",
+   "entity_id": "ap_zhao",
+   "field": "organization_id",
+   "value": "ao_cse",
+   "source_ids": [
+    "as_zhao"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0028",
+   "entity_id": "ap_zhao",
+   "field": "source_listed_title",
+   "value": "国家杰青、求是特聘教授、博导",
+   "source_ids": [
+    "as_zhao"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0029",
+   "entity_id": "ap_zhao",
+   "field": "research_topics",
+   "value": [
+    "机器学习、大模型等人工智能方法研究及其在智慧能源、智能制造与智慧医疗中的应用"
+   ],
+   "source_ids": [
+    "as_zhao"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0030",
+   "entity_id": "ap_zhao",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区工控新楼304室",
+    "profile_updated_at": "2026-10-15",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_zhao"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0031",
+   "entity_id": "ap_chenj",
+   "field": "name",
+   "value": "陈积明",
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0032",
+   "entity_id": "ap_chenj",
+   "field": "organization_id",
+   "value": "ao_cse",
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0033",
+   "entity_id": "ap_chenj",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0034",
+   "entity_id": "ap_chenj",
+   "field": "research_topics",
+   "value": [
+    "网络优化与控制",
+    "网络系统安全",
+    "工业大数据与物联网"
+   ],
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0035",
+   "entity_id": "ap_chenj",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区工控新楼",
+    "profile_updated_at": "2026-11-01",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_control",
+    "venue_link_precision": "building_group",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0036",
+   "entity_id": "ap_litf",
+   "field": "name",
+   "value": "李铁风",
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0037",
+   "entity_id": "ap_litf",
+   "field": "organization_id",
+   "value": "ao_aero",
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0038",
+   "entity_id": "ap_litf",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0039",
+   "entity_id": "ap_litf",
+   "field": "research_topics",
+   "value": [
+    "软物质力学",
+    "智能系统",
+    "软体仿生机器人",
+    "医用智能材料与器件",
+    "深海装备",
+    "空天装备"
+   ],
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0040",
+   "entity_id": "ap_litf",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙大路38号 第九教学楼",
+    "profile_updated_at": "2023-07-05",
+    "freshness": "older_address_needs_recheck",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": "v_yq_j9",
+    "venue_link_precision": "building_name",
+    "limitation": "2023年主页保留的地址；不能用2025/2026年成果刷新该地址。"
+   },
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0041",
+   "entity_id": "ap_chenhs",
+   "field": "name",
+   "value": "陈红胜",
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0042",
+   "entity_id": "ap_chenhs",
+   "field": "organization_id",
+   "value": "ao_isee",
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0043",
+   "entity_id": "ap_chenhs",
+   "field": "source_listed_title",
+   "value": "教授",
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0044",
+   "entity_id": "ap_chenhs",
+   "field": "research_topics",
+   "value": [
+    "电磁波理论及应用",
+    "新型人工电磁介质",
+    "电磁波隐身",
+    "深度学习与智能电磁调控"
+   ],
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0045",
+   "entity_id": "ap_chenhs",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "玉泉校区行政楼",
+    "profile_updated_at": "2026-01-03",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0046",
+   "entity_id": "ap_lihuan",
+   "field": "name",
+   "value": "李环",
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0047",
+   "entity_id": "ap_lihuan",
+   "field": "organization_id",
+   "value": "ao_cs",
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0048",
+   "entity_id": "ap_lihuan",
+   "field": "source_listed_title",
+   "value": "百人计划研究员",
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0049",
+   "entity_id": "ap_lihuan",
+   "field": "research_topics",
+   "value": [
+    "大数据智能计算",
+    "推理加速",
+    "多模态大模型"
+   ],
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0050",
+   "entity_id": "ap_lihuan",
+   "field": "campus_association",
+   "value": {
+    "zone_id": "z_yuquan",
+    "association_type": "published_work_address",
+    "published_address": "浙江大学玉泉校区",
+    "profile_updated_at": "2026-10-11",
+    "freshness": "profile_updated_within_2026",
+    "current_physical_presence": null,
+    "current_address_independently_confirmed": false,
+    "base_venue_id": null,
+    "venue_link_precision": "campus_only",
+    "limitation": "公开工作地址，不能据此推断实时在场、接待权限或预约。"
+   },
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0051",
+   "entity_id": "ao_energy",
+   "field": "name",
+   "value": "能源工程学院",
+   "source_ids": [
+    "as_bo",
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0052",
+   "entity_id": "ao_energy",
+   "field": "person_ids",
+   "value": [
+    "ap_bo",
+    "ap_liu"
+   ],
+   "source_ids": [
+    "as_bo",
+    "as_liu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0053",
+   "entity_id": "ao_cse",
+   "field": "name",
+   "value": "控制科学与工程学院",
+   "source_ids": [
+    "as_huang",
+    "as_zhang",
+    "as_shu",
+    "as_zhao",
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0054",
+   "entity_id": "ao_cse",
+   "field": "person_ids",
+   "value": [
+    "ap_huang",
+    "ap_zhang",
+    "ap_shu",
+    "ap_zhao",
+    "ap_chenj"
+   ],
+   "source_ids": [
+    "as_huang",
+    "as_zhang",
+    "as_shu",
+    "as_zhao",
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0055",
+   "entity_id": "ao_aero",
+   "field": "name",
+   "value": "航空航天学院",
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0056",
+   "entity_id": "ao_aero",
+   "field": "person_ids",
+   "value": [
+    "ap_litf"
+   ],
+   "source_ids": [
+    "as_litf"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0057",
+   "entity_id": "ao_isee",
+   "field": "name",
+   "value": "信息与电子工程学院",
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0058",
+   "entity_id": "ao_isee",
+   "field": "person_ids",
+   "value": [
+    "ap_chenhs"
+   ],
+   "source_ids": [
+    "as_chenhs"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0059",
+   "entity_id": "ao_cs",
+   "field": "name",
+   "value": "计算机科学与技术学院",
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0060",
+   "entity_id": "ao_cs",
+   "field": "person_ids",
+   "value": [
+    "ap_lihuan"
+   ],
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0061",
+   "entity_id": "ao_sudis",
+   "field": "name",
+   "value": "SUDIS Lab",
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0062",
+   "entity_id": "ao_sudis",
+   "field": "linked_person_ids",
+   "value": [
+    "ap_lihuan"
+   ],
+   "source_ids": [
+    "as_lihuan"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0063",
+   "entity_id": "ao_nesc",
+   "field": "name",
+   "value": "网络传感与控制研究组（NESC）",
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0064",
+   "entity_id": "ao_nesc",
+   "field": "linked_person_ids",
+   "value": [
+    "ap_chenj"
+   ],
+   "source_ids": [
+    "as_chenj"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0065",
+   "entity_id": "pub_robot2021",
+   "field": "title",
+   "value": "Self-powered soft robot in the Mariana Trench",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0066",
+   "entity_id": "pub_robot2021",
+   "field": "venue",
+   "value": "Nature",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0067",
+   "entity_id": "pub_robot2021",
+   "field": "year",
+   "value": 2021,
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0068",
+   "entity_id": "pub_robot2021",
+   "field": "doi",
+   "value": "10.1038/s41586-020-03153-z",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0069",
+   "entity_id": "pub_robot2021",
+   "field": "published_online",
+   "value": "2021-03-03",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0070",
+   "entity_id": "pub_robot2021",
+   "field": "first_listed_author",
+   "value": "Guorui Li",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0071",
+   "entity_id": "pub_robot2021",
+   "field": "corresponding_authors",
+   "value": [
+    "Tiefeng Li"
+   ],
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0072",
+   "entity_id": "pub_robot2021",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_litf",
+     "role": "corresponding_author"
+    }
+   ],
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0073",
+   "entity_id": "pub_robot2021",
+   "field": "contribution_summary_zh",
+   "value": "以软体结构与驱动设计应对深海高压环境，开展马里亚纳海沟现场测试。",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0074",
+   "entity_id": "pub_robot2021",
+   "field": "selection_basis",
+   "value": "有原始研究与深海现场测试，可解释软体机器人如何应对极端环境；不据此声称学术排名。",
+   "source_ids": [
+    "as_robot2021"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0075",
+   "entity_id": "pub_slipknot2025",
+   "field": "title",
+   "value": "Slipknot-gauged mechanical transmission and robotic operation",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0076",
+   "entity_id": "pub_slipknot2025",
+   "field": "venue",
+   "value": "Nature",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0077",
+   "entity_id": "pub_slipknot2025",
+   "field": "year",
+   "value": 2025,
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0078",
+   "entity_id": "pub_slipknot2025",
+   "field": "doi",
+   "value": "10.1038/s41586-025-09673-w",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0079",
+   "entity_id": "pub_slipknot2025",
+   "field": "published_online",
+   "value": "2025-11-26",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0080",
+   "entity_id": "pub_slipknot2025",
+   "field": "first_listed_author",
+   "value": "Yaoting Xue",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0081",
+   "entity_id": "pub_slipknot2025",
+   "field": "corresponding_authors",
+   "value": [
+    "Tiefeng Li",
+    "Mingyu Chen",
+    "Xuxu Yang",
+    "Wei Yang",
+    "Xiujun Cai"
+   ],
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0082",
+   "entity_id": "pub_slipknot2025",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_litf",
+     "role": "co_corresponding_author"
+    }
+   ],
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0083",
+   "entity_id": "pub_slipknot2025",
+   "field": "contribution_summary_zh",
+   "value": "利用活结结构进行力的机械编码和传递，探索手术打结与机器人操作。",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0084",
+   "entity_id": "pub_slipknot2025",
+   "field": "selection_basis",
+   "value": "将力学机制连接到手术与机器人操作，展示跨学科应用；入选不代表临床普遍有效性结论。",
+   "source_ids": [
+    "as_slipknot2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0085",
+   "entity_id": "pub_mxene2025",
+   "field": "title",
+   "value": "Ion desolvation for boosting the charge storage performance in Ti3C2 MXene electrode",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0086",
+   "entity_id": "pub_mxene2025",
+   "field": "venue",
+   "value": "Nature Communications",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0087",
+   "entity_id": "pub_mxene2025",
+   "field": "year",
+   "value": 2025,
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0088",
+   "entity_id": "pub_mxene2025",
+   "field": "doi",
+   "value": "10.1038/s41467-025-58700-x",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0089",
+   "entity_id": "pub_mxene2025",
+   "field": "published_online",
+   "value": "2025-04-23",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0090",
+   "entity_id": "pub_mxene2025",
+   "field": "first_listed_author",
+   "value": "Zheng Bo",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0091",
+   "entity_id": "pub_mxene2025",
+   "field": "corresponding_authors",
+   "value": [
+    "Qian Yu",
+    "Jianhua Yan",
+    "Patrice Simon"
+   ],
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0092",
+   "entity_id": "pub_mxene2025",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_bo",
+     "role": "first_listed_author"
+    }
+   ],
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0093",
+   "entity_id": "pub_mxene2025",
+   "field": "contribution_summary_zh",
+   "value": "研究离子去溶剂化与Ti3C2 MXene电极储能性能的关系。",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0094",
+   "entity_id": "pub_mxene2025",
+   "field": "selection_basis",
+   "value": "与薄拯主页所列电化学储能方向对应，可具体解释其研究问题；未确认任何最佳论文奖。",
+   "source_ids": [
+    "as_mxene2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0095",
+   "entity_id": "pub_moireear2026",
+   "field": "title",
+   "value": "MoiréEar: Moiré Can See What You Cannot Hear",
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0096",
+   "entity_id": "pub_moireear2026",
+   "field": "venue",
+   "value": "ACM/IEEE SenSys 2026",
+   "source_ids": [
+    "as_moireear2026",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0097",
+   "entity_id": "pub_moireear2026",
+   "field": "year",
+   "value": 2026,
+   "source_ids": [
+    "as_moireear2026",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0098",
+   "entity_id": "pub_moireear2026",
+   "field": "doi",
+   "value": "10.1145/3774906.3802760",
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0099",
+   "entity_id": "pub_moireear2026",
+   "field": "first_listed_author",
+   "value": "Hongqiang Zhang",
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0100",
+   "entity_id": "pub_moireear2026",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    },
+    {
+     "person_id": "ap_chenj",
+     "role": "coauthor"
+    }
+   ],
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0101",
+   "entity_id": "pub_moireear2026",
+   "field": "contribution_summary_zh",
+   "value": "研究摩尔纹相关的声学信息感知与隐私风险；仅收录学术概要。",
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0102",
+   "entity_id": "pub_moireear2026",
+   "field": "selection_basis",
+   "value": "2026年成果，作者主页报告Best Paper Honorable Mention；会议颁奖页尚未独立读到。",
+   "source_ids": [
+    "as_moireear2026"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0103",
+   "entity_id": "pub_ava2026",
+   "field": "title",
+   "value": "AVA: Towards Agentic Video Analytics with Vision Language Models",
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0104",
+   "entity_id": "pub_ava2026",
+   "field": "venue",
+   "value": "USENIX NSDI 2026",
+   "source_ids": [
+    "as_ava2026",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0105",
+   "entity_id": "pub_ava2026",
+   "field": "year",
+   "value": 2026,
+   "source_ids": [
+    "as_ava2026",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0106",
+   "entity_id": "pub_ava2026",
+   "field": "first_listed_author",
+   "value": "Yuxuan Yan",
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0107",
+   "entity_id": "pub_ava2026",
+   "field": "corresponding_authors",
+   "value": [
+    "Shiqi Jiang",
+    "Yuanchao Shu"
+   ],
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0108",
+   "entity_id": "pub_ava2026",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_shu",
+     "role": "co_corresponding_author"
+    }
+   ],
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0109",
+   "entity_id": "pub_ava2026",
+   "field": "contribution_summary_zh",
+   "value": "以事件知识图谱及检索生成机制支持超长视频的开放式查询分析。",
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0110",
+   "entity_id": "pub_ava2026",
+   "field": "selection_basis",
+   "value": "2026年系统研究样例；方法与评测可从原始作者稿复核，没有附加最佳论文奖判断。",
+   "source_ids": [
+    "as_ava2026"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0111",
+   "entity_id": "pub_confidant2025",
+   "field": "title",
+   "value": "Confidant: Customizing Transformer-based LLMs via Collaborative Training on Mobile Devices",
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0112",
+   "entity_id": "pub_confidant2025",
+   "field": "venue",
+   "value": "ACM MobiCom 2025",
+   "source_ids": [
+    "as_confidant2025",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0113",
+   "entity_id": "pub_confidant2025",
+   "field": "year",
+   "value": 2025,
+   "source_ids": [
+    "as_confidant2025",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0114",
+   "entity_id": "pub_confidant2025",
+   "field": "doi",
+   "value": "10.1145/3680207.3723487",
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0115",
+   "entity_id": "pub_confidant2025",
+   "field": "first_listed_author",
+   "value": "Yuhao Chen",
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0116",
+   "entity_id": "pub_confidant2025",
+   "field": "corresponding_authors",
+   "value": [
+    "Qianqian Yang"
+   ],
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0117",
+   "entity_id": "pub_confidant2025",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    },
+    {
+     "person_id": "ap_chenj",
+     "role": "coauthor"
+    }
+   ],
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0118",
+   "entity_id": "pub_confidant2025",
+   "field": "contribution_summary_zh",
+   "value": "用多台移动设备协同训练和微调大语言模型，研究模型分割、调度与容错。",
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0119",
+   "entity_id": "pub_confidant2025",
+   "field": "selection_basis",
+   "value": "为端侧大模型提供可复核的系统研究实例；没有把合作者写成第一作者或通讯作者。",
+   "source_ids": [
+    "as_confidant2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0120",
+   "entity_id": "pub_earmapping2025",
+   "field": "title",
+   "value": "EAR-Mapping: Edge-Assisted Real-Time Dense Mapping with Low Bandwidth Requirements",
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0121",
+   "entity_id": "pub_earmapping2025",
+   "field": "venue",
+   "value": "ACM MobiSys 2025",
+   "source_ids": [
+    "as_earmapping2025",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0122",
+   "entity_id": "pub_earmapping2025",
+   "field": "year",
+   "value": 2025,
+   "source_ids": [
+    "as_earmapping2025",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0123",
+   "entity_id": "pub_earmapping2025",
+   "field": "doi",
+   "value": "10.1145/3711875.3729127",
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0124",
+   "entity_id": "pub_earmapping2025",
+   "field": "first_listed_author",
+   "value": "Yubin Dai",
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0125",
+   "entity_id": "pub_earmapping2025",
+   "field": "corresponding_authors",
+   "value": [
+    "Yuanchao Shu"
+   ],
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0126",
+   "entity_id": "pub_earmapping2025",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_shu",
+     "role": "corresponding_author"
+    }
+   ],
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0127",
+   "entity_id": "pub_earmapping2025",
+   "field": "contribution_summary_zh",
+   "value": "研究移动端与边缘协作的实时三维稠密建图，减少计算和通信负担。",
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0128",
+   "entity_id": "pub_earmapping2025",
+   "field": "selection_basis",
+   "value": "连接空间智能、机器人与移动系统，可回答低带宽下如何建图。",
+   "source_ids": [
+    "as_earmapping2025"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0129",
+   "entity_id": "pub_spatula2020",
+   "field": "title",
+   "value": "Spatula: Efficient cross-camera video analytics on large camera networks",
+   "source_ids": [
+    "as_spatula2020"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0130",
+   "entity_id": "pub_spatula2020",
+   "field": "venue",
+   "value": "ACM/IEEE Symposium on Edge Computing 2020",
+   "source_ids": [
+    "as_spatula2020",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0131",
+   "entity_id": "pub_spatula2020",
+   "field": "year",
+   "value": 2020,
+   "source_ids": [
+    "as_spatula2020",
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0132",
+   "entity_id": "pub_spatula2020",
+   "field": "first_listed_author",
+   "value": "Samvit Jain",
+   "source_ids": [
+    "as_spatula2020"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0133",
+   "entity_id": "pub_spatula2020",
+   "field": "local_author_roles",
+   "value": [
+    {
+     "person_id": "ap_shu",
+     "role": "coauthor"
+    }
+   ],
+   "source_ids": [
+    "as_spatula2020"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0134",
+   "entity_id": "pub_spatula2020",
+   "field": "contribution_summary_zh",
+   "value": "利用相机之间的时空关联降低跨相机视频分析的计算与通信开销。",
+   "source_ids": [
+    "as_spatula2020"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0135",
+   "entity_id": "pub_spatula2020",
+   "field": "selection_basis",
+   "value": "作者主页报告SEC 2020 Best Paper Award；可展示教师来浙大前的学术经历。",
+   "source_ids": [
+    "as_spatula2020"
+   ],
+   "claim_type": "editorial_summary",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0136",
+   "entity_id": "aa_chenhs_nat",
+   "field": "title",
+   "value": "新型电磁隐身的理论与方法",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0137",
+   "entity_id": "aa_chenhs_nat",
+   "field": "award",
+   "value": "国家自然科学奖二等奖",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0138",
+   "entity_id": "aa_chenhs_nat",
+   "field": "award_year",
+   "value": 2025,
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0139",
+   "entity_id": "aa_chenhs_nat",
+   "field": "announcement_date",
+   "value": "2026-07-08",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0140",
+   "entity_id": "aa_chenhs_nat",
+   "field": "project_number",
+   "value": "Z-107-2-01",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0141",
+   "entity_id": "aa_chenhs_nat",
+   "field": "contributors_in_source_order",
+   "value": [
+    "陈红胜",
+    "郑斌",
+    "杨怡豪",
+    "钱超",
+    "李尔平"
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0142",
+   "entity_id": "aa_chenhs_nat",
+   "field": "local_contributor_positions",
+   "value": [
+    {
+     "person_id": "ap_chenhs",
+     "position": 1
+    }
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0143",
+   "entity_id": "aa_zhao_nat",
+   "field": "title",
+   "value": "复杂动态系统智能优化理论与方法",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0144",
+   "entity_id": "aa_zhao_nat",
+   "field": "award",
+   "value": "国家自然科学奖二等奖",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0145",
+   "entity_id": "aa_zhao_nat",
+   "field": "award_year",
+   "value": 2025,
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0146",
+   "entity_id": "aa_zhao_nat",
+   "field": "announcement_date",
+   "value": "2026-07-08",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0147",
+   "entity_id": "aa_zhao_nat",
+   "field": "project_number",
+   "value": "Z-107-2-04",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0148",
+   "entity_id": "aa_zhao_nat",
+   "field": "contributors_in_source_order",
+   "value": [
+    "丁进良",
+    "张兴义",
+    "赵春晖",
+    "杨翠娥",
+    "柴天佑"
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0149",
+   "entity_id": "aa_zhao_nat",
+   "field": "local_contributor_positions",
+   "value": [
+    {
+     "person_id": "ap_zhao",
+     "position": 3
+    }
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0150",
+   "entity_id": "aa_litf_nat",
+   "field": "title",
+   "value": "软材料极大变形驱动机制与软体机器人极限设计",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0151",
+   "entity_id": "aa_litf_nat",
+   "field": "award",
+   "value": "国家自然科学奖二等奖",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0152",
+   "entity_id": "aa_litf_nat",
+   "field": "award_year",
+   "value": 2025,
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0153",
+   "entity_id": "aa_litf_nat",
+   "field": "announcement_date",
+   "value": "2026-07-08",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0154",
+   "entity_id": "aa_litf_nat",
+   "field": "project_number",
+   "value": "Z-110-2-02",
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0155",
+   "entity_id": "aa_litf_nat",
+   "field": "contributors_in_source_order",
+   "value": [
+    "李铁风",
+    "李国瑞",
+    "杨栩旭",
+    "周方浩",
+    "肖锐"
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0156",
+   "entity_id": "aa_litf_nat",
+   "field": "local_contributor_positions",
+   "value": [
+    {
+     "person_id": "ap_litf",
+     "position": 1
+    }
+   ],
+   "source_ids": [
+    "as_most_nat"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0157",
+   "entity_id": "aa_moireear",
+   "field": "title",
+   "value": "ACM SenSys Best Paper Honorable Mention",
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0158",
+   "entity_id": "aa_moireear",
+   "field": "award",
+   "value": "ACM SenSys Best Paper Honorable Mention",
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0159",
+   "entity_id": "aa_moireear",
+   "field": "award_year",
+   "value": 2026,
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0160",
+   "entity_id": "aa_moireear",
+   "field": "related_paper_ids",
+   "value": [
+    "pub_moireear2026"
+   ],
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0161",
+   "entity_id": "aa_spatula",
+   "field": "title",
+   "value": "ACM/IEEE SEC Best Paper Award",
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0162",
+   "entity_id": "aa_spatula",
+   "field": "award",
+   "value": "ACM/IEEE SEC Best Paper Award",
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0163",
+   "entity_id": "aa_spatula",
+   "field": "award_year",
+   "value": 2020,
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  },
+  {
+   "id": "ae_0164",
+   "entity_id": "aa_spatula",
+   "field": "related_paper_ids",
+   "value": [
+    "pub_spatula2020"
+   ],
+   "source_ids": [
+    "as_yshu"
+   ],
+   "claim_type": "source_fact",
+   "checked_at": "2026-11-30",
+   "limitations": null
+  }
+ ]
+}

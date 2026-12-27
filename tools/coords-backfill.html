@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>玉泉场馆坐标回填 · 高德 JS API</title>
+<style>
+  :root{
+    --ink:#1B1F1A; --ink-2:#3D443C; --ink-3:#6B736A; --ink-4:#A8ADA6;
+    --line:#E2E0D9; --line-2:#EDEBE4; --surface:#FFFEFB; --surface-2:#F7F6F1; --surface-3:#F2F0EA;
+    --accent:#2F6B57; --accent-soft:#E9F0EC; --accent-line:#CFE0D7;
+    --warn:#C4663A; --warn-soft:#FBF2EC; --warn-line:#EBD5C8;
+    --mono:ui-monospace,SFMono-Regular,Menlo,monospace;
+    --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Helvetica Neue",Arial,sans-serif;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;padding:28px 24px 60px;background:var(--surface-2);color:var(--ink);font:14px/1.6 var(--sans)}
+  .wrap{max-width:1040px;margin:0 auto}
+  h1{margin:0 0 4px;font-size:19px;font-weight:600;letter-spacing:-.01em}
+  .sub{margin:0 0 18px;color:var(--ink-3);font-size:12.5px}
+  .bar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:14px}
+  .bar input{
+    flex:1;min-width:220px;height:34px;padding:0 10px;border:1px solid var(--line);
+    border-radius:8px;background:var(--surface);font:13px var(--mono);color:var(--ink);
+  }
+  button{
+    height:34px;padding:0 13px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);color:var(--ink-2);font:13px var(--sans);cursor:pointer;
+    transition:border-color .13s,background .13s,color .13s;
+  }
+  button:hover{border-color:var(--accent-line);color:var(--accent)}
+  button.pri{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:600}
+  button.pri:hover{background:#275a49;color:#fff}
+  button:disabled{opacity:.5;cursor:default}
+  .panel{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden;margin-bottom:14px}
+  .p-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:9px 14px;border-bottom:1px solid var(--line-2);background:var(--surface-3)}
+  .p-head b{font-size:12.5px;font-weight:600;letter-spacing:.02em}
+  .p-head span{font-size:12px;color:var(--ink-3)}
+  table{width:100%;border-collapse:collapse;font-size:12.5px}
+  th,td{padding:8px 12px;text-align:left;border-bottom:1px solid var(--line-2);vertical-align:top}
+  th{font-weight:600;color:var(--ink-3);font-size:11.5px;letter-spacing:.04em;background:var(--surface-2)}
+  tr:last-child td{border-bottom:0}
+  td.num{font-family:var(--mono);white-space:nowrap}
+  .ok{color:var(--accent)}
+  .bad{color:var(--warn)}
+  .tag{display:inline-block;padding:1px 6px;border-radius:6px;font-size:11px;white-space:nowrap}
+  .tag.ok{background:var(--accent-soft);border:1px solid var(--accent-line);color:var(--accent)}
+  .tag.bad{background:var(--warn-soft);border:1px solid var(--warn-line);color:var(--warn)}
+  .tag.wait{background:var(--surface-3);border:1px solid var(--line);color:var(--ink-4)}
+  textarea{
+    width:100%;height:210px;padding:11px;border:1px solid var(--line);border-radius:8px;
+    background:var(--surface);font:11.5px/1.5 var(--mono);color:var(--ink-2);resize:vertical;
+  }
+  .hint{color:var(--ink-3);font-size:12px;margin:8px 0 0}
+  code{font-family:var(--mono);font-size:11.5px;background:var(--surface-3);padding:1px 4px;border-radius:5px}
+  .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+  #msg{font-size:12.5px;color:var(--ink-3);margin-left:auto}
+  .kw{
+    width:100%;min-width:110px;padding:4px 7px;border:1px solid var(--line);border-radius:6px;
+    background:var(--surface);font:11.5px var(--mono);color:var(--ink-2);box-sizing:border-box;
+  }
+  .kw:focus{outline:0;border-color:var(--accent-line)}
+  .mini{
+    margin-top:5px;padding:3px 8px;border:1px solid var(--line);border-radius:6px;
+    background:var(--surface-2);font-size:11.5px;color:var(--ink-2);cursor:pointer;
+  }
+  .mini:hover{border-color:var(--accent-line);color:var(--accent)}
+  .mini:disabled{opacity:.45;cursor:default}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>玉泉场馆坐标回填</h1>
+  <p class="sub">
+    用高德 JS API 的 PlaceSearch + Geocoder 把 9 个场馆编码成 GCJ-02 坐标（与地图同源，无偏移）。
+    结果回填 <code>zju-yuquan-mcp/data/venue.json</code> 的 <code>coord</code> 字段。
+  </p>
+
+  <div class="bar">
+    <input id="key" placeholder="Web端(JS API) Key —— 留空则读本机已保存的 amap_key" spellcheck="false">
+    <input id="sec" placeholder="安全密钥 jscode（留空读 amap_sec）" spellcheck="false" style="max-width:240px">
+    <button class="pri" id="run" type="button">开始编码</button>
+    <button id="copy" type="button">复制 JSON</button>
+    <button id="download" type="button">下载 .json</button>
+  </div>
+
+  <div class="panel">
+    <div class="p-head"><b>编码结果</b><span id="stat">未开始 · 判定基准：玉泉估计圆心 (120.1256, 30.2635) 半径 1000m</span></div>
+    <table>
+      <thead>
+        <tr><th style="width:20%">场馆</th><th style="width:26%">命中的高德 POI</th><th style="width:18%">坐标 lng,lat</th><th style="width:9%">距圆心</th><th style="width:9%">判定</th><th>地址</th><th style="width:15%">关键词 / 重搜</th></tr>
+      </thead>
+      <tbody id="rows"><tr><td colspan="7" style="color:var(--ink-4)">点「开始编码」</td></tr></tbody>
+    </table>
+  </div>
+
+  <div class="panel">
+    <div class="p-head"><b>回填用 JSON</b><span>把它发给我，或存成文件后跑 <code>npm run coords:apply -- 文件路径 --write</code></span></div>
+    <div style="padding:12px 14px">
+      <textarea id="out" readonly spellcheck="false" placeholder="编码完成后这里会出现 JSON"></textarea>
+      <p class="hint">脚本会二次校验：id 必须存在、坐标必须落在杭州范围、距玉泉圆心不得超过阈值、重复坐标要去重。校验不过直接拒绝写入，不会写坏数据。</p>
+      <div class="row"><span id="msg"></span></div>
+    </div>
+  </div>
+</div>
+
+<script>
+/* 场馆清单从 venue.json 抄过来（页面在 amap-explorer 下，跨目录取不到 data/，
+   而且这本来就是"人工核对"环节，硬编码反而不会悄悄脱节） */
+const VENUES = [
+  { id: 'v_yq_yongqian', name: '永谦学生活动中心', hint: '浙江大学玉泉校区 永谦学生活动中心', kw: ['永谦'] },
+  { id: 'v_yq_library', name: '玉泉图书馆', hint: '浙江大学玉泉校区 图书馆', kw: ['图书馆'] },
+  { id: 'v_yq_tiyuguan', name: '邵逸夫体育馆', hint: '浙江大学玉泉校区 邵逸夫体育馆', kw: ['体育馆'] },
+  { id: 'v_yq_track', name: '玉泉田径场', hint: '浙江大学玉泉校区 田径场', kw: ['田径'] },
+  { id: 'v_yq_pool', name: '玉泉室外游泳池', hint: '浙江大学玉泉校区 游泳池', kw: ['游泳'] },
+  { id: 'v_yq_j1', name: '第一教学大楼', hint: '浙大玉泉 教一', kw: ['第一教学', '一教', '教一'] },
+  { id: 'v_yq_j3', name: '第三教学大楼', hint: '浙江大学玉泉校区 第三教学大楼', kw: ['第三教学', '三教'] },
+  { id: 'v_yq_cgb', name: '曹光彪大楼', hint: '浙大玉泉 计算机学院大楼', kw: ['曹光彪', '计算机学院'] },
+  { id: 'v_yq_science', name: '邵逸夫科学馆', hint: '浙江大学玉泉校区 邵逸夫科学馆', kw: ['科学馆'] },
+];
+
+const CENTER = [120.1256, 30.2635];
+const RADIUS = 1000;
+
+const $ = (id) => document.getElementById(id);
+const results = new Map();
+
+function dist(a, b) {
+  const R = 6371000, rad = (d) => (d * Math.PI) / 180;
+  const dLat = rad(b[1] - a[1]), dLng = rad(b[0] - a[0]);
+  const s = Math.sin(dLat / 2) ** 2 + Math.cos(rad(a[1])) * Math.cos(rad(b[1])) * Math.sin(dLng / 2) ** 2;
+  return 2 * R * Math.asin(Math.min(1, Math.sqrt(s)));
+}
+
+function ls(k) { try { return localStorage.getItem(k) || ''; } catch (e) { return ''; } }
+
+function loadSdk(key, sec, sdk) {
+  return new Promise((resolve, reject) => {
+    if (window.AMap) return resolve();
+    if (sec) window._AMapSecurityConfig = { securityJsCode: sec };
+    const s = document.createElement('script');
+    s.src = 'https://webapi.amap.com/maps?v=2.0&key=' + encodeURIComponent(key) + '&plugin=AMap.PlaceSearch,AMap.Geocoder';
+    s.onload = () => resolve();
+    s.onerror = () => reject(new Error('高德 JS API 加载失败：检查 Key 类型是否为「Web端(JS API)」、域名白名单是否含 127.0.0.1'));
+    document.head.appendChild(s);
+  });
+}
+
+function row(v, state, poi, coord, d) {
+  const td = (html, cls) => {
+    const c = document.createElement('td');
+    if (cls) c.className = cls;
+    c.innerHTML = html;
+    return c;
+  };
+  const tr = document.createElement('tr');
+  tr.append(td('<b>' + v.name + '</b>'));
+  tr.append(td(poi ? String(poi.name) : '—'));
+  tr.append(td(coord ? coord[0].toFixed(6) + ', ' + coord[1].toFixed(6) : '—', 'num'));
+  tr.append(td(d == null ? '—' : Math.round(d) + 'm', 'num'));
+  let tag = '<span class="tag wait">进行中</span>';
+  if (state === 'ok') tag = '<span class="tag ok">在圈内</span>';
+  if (state === 'far') tag = '<span class="tag bad">出圈 ⚠</span>';
+  if (state === 'mismatch') tag = '<span class="tag bad">名称不符 ⚠</span>';
+  if (state === 'fail') tag = '<span class="tag bad">未命中</span>';
+  tr.append(td(tag));
+  tr.append(td(poi && poi.address ? String(poi.address) : '—'));
+
+  /* 每条都能单独改关键词重新搜：高德认不出楼名时（如"第一教学大楼"），
+     需要换一个字面更接近 POI 库的说法，不能为了它重跑全部 9 条。 */
+  const cell = document.createElement('td');
+  const inp = document.createElement('input');
+  inp.className = 'kw';
+  inp.spellcheck = false;
+  inp.value = (results.get(v.id) && results.get(v.id).hint) || v.hint;
+  const re = document.createElement('button');
+  re.type = 'button';
+  re.className = 'mini';
+  re.textContent = '重搜这条';
+  re.addEventListener('click', async () => {
+    re.disabled = true;
+    re.textContent = '搜索中…';
+    try { await runOne(v, inp.value.trim()); }
+    catch (e) { $('msg').textContent = '重搜失败：' + String(e.message || e); }
+    finally { re.disabled = false; re.textContent = '重搜这条'; }
+  });
+  cell.append(inp, re);
+  tr.append(cell);
+  return tr;
+}
+
+function render() {
+  const tbody = $('rows');
+  tbody.innerHTML = '';
+  let ok = 0, far = 0, fail = 0, mis = 0;
+  for (const v of VENUES) {
+    const r = results.get(v.id);
+    if (!r) { tbody.appendChild(row(v, 'wait', null, null, null)); continue; }
+    tbody.appendChild(row(v, r.state, r.poi, r.coord, r.dist));
+    if (r.state === 'ok') ok++;
+    else if (r.state === 'far') far++;
+    else if (r.state === 'mismatch') mis++;
+    else fail++;
+  }
+  $('stat').textContent = '在圈 ' + ok + ' · 名称不符 ' + mis + ' · 出圈 ' + far + ' · 未命中 ' + fail +
+    ' · 判定基准：玉泉估计圆心 (120.1256, 30.2635) 半径 ' + RADIUS + 'm';
+
+  const items = VENUES.filter((v) => results.has(v.id) && results.get(v.id).coord).map((v) => {
+    const r = results.get(v.id);
+    return {
+      id: v.id,
+      name: v.name,
+      coord: [Number(r.coord[0].toFixed(6)), Number(r.coord[1].toFixed(6))],
+      amap_poi_id: r.poi ? String(r.poi.id || '') || null : null,
+      amap_poi_name: r.poi ? String(r.poi.name || '') : null,
+      distance_m: Math.round(r.dist),
+      in_circle: r.dist <= RADIUS,
+      name_matched: r.state !== 'mismatch',
+    };
+  });
+  $('out').value = JSON.stringify({
+    generated_at: new Date().toISOString(),
+    source: 'amap-jsapi PlaceSearch/Geocoder',
+    center: CENTER,
+    radius_m: RADIUS,
+    items,
+  }, null, 2);
+}
+
+let SDK = { ps: null, gd: null };
+
+async function ensureSdk() {
+  if (SDK.ps) return SDK;
+  const key = $('key').value.trim() || ls('amap_key');
+  const sec = $('sec').value.trim() || ls('amap_sec');
+  if (!key) throw new Error('没有 Key：先在主页面保存过高德 Key，或在这里粘一个。');
+  await loadSdk(key, sec);
+  SDK.ps = new AMap.PlaceSearch({ city: '杭州', citylimit: true, pageSize: 5 });
+  SDK.gd = new AMap.Geocoder({ city: '杭州' });
+  return SDK;
+}
+
+/* 一条场馆的完整判定：编码 → 距离 → 名称是否对得上。批量与单条重搜都走这里，避免两套逻辑 */
+async function runOne(v, hintOverride) {
+  const { ps, gd } = await ensureSdk();
+  const target = hintOverride ? { ...v, hint: hintOverride } : v;
+  const got = await searchOne(ps, gd, target);
+  if (!got) { results.set(v.id, { state: 'fail', hint: target.hint }); render(); return; }
+  const d = dist(CENTER, got.coord);
+  const named = v.kw.some((k) => String(got.poi.name || '').includes(k));
+  results.set(v.id, {
+    /* 名称对不上时不能判"在圈内"：坐标合法、距离也对，但那是另一栋楼。
+       实测两次踩坑——「第一教学大楼」命中「浙江大学附属中学玉泉校区求是楼」、
+       「曹光彪大楼」命中「浙江大学玉泉校区软件楼」。 */
+    state: d > RADIUS ? 'far' : (named ? 'ok' : 'mismatch'),
+    poi: got.poi,
+    coord: got.coord,
+    dist: d,
+    name_matched: named,
+    hint: target.hint,
+  });
+  render();
+}
+
+async function searchOne(ps, gd, v) {
+  const hit = await new Promise((resolve) => {
+    ps.search(v.hint, (status, result) => {
+      if (status === 'complete' && result.poiList && result.poiList.pois && result.poiList.pois.length) {
+        resolve(result.poiList.pois[0]);
+      } else resolve(null);
+    });
+  });
+  if (hit && hit.location) return { poi: hit, coord: [hit.location.lng, hit.location.lat] };
+
+  // 兜底：地址解析（POI 库没有这个楼的名字时）
+  const geo = await new Promise((resolve) => {
+    gd.getLocation(v.hint, (status, result) => {
+      if (status === 'complete' && result.geocodes && result.geocodes.length) resolve(result.geocodes[0]);
+      else resolve(null);
+    });
+  });
+  if (geo && geo.location) {
+    return { poi: { name: v.name + '（地址解析）', address: geo.formattedAddress, id: null }, coord: [geo.location.lng, geo.location.lat] };
+  }
+  return null;
+}
+
+$('run').addEventListener('click', async () => {
+  const btn = $('run');
+  btn.disabled = true;
+  $('msg').textContent = '';
+  const key = $('key').value.trim() || ls('amap_key');
+  const sec = $('sec').value.trim() || ls('amap_sec');
+  if (!key) {
+    $('msg').textContent = '没有 Key：先在主页面保存过高德 Key，或在这里粘一个。';
+    btn.disabled = false;
+    return;
+  }
+  try {
+    await loadSdk(key, sec);
+    SDK.ps = new AMap.PlaceSearch({ city: '杭州', citylimit: true, pageSize: 5 });
+    SDK.gd = new AMap.Geocoder({ city: '杭州' });
+    results.clear();
+    render();
+    for (const v of VENUES) {
+      $('msg').textContent = '编码中：' + v.name + ' …';
+      await runOne(v);
+      await new Promise((r) => setTimeout(r, 220));   // 别撞 QPS
+    }
+    const pick = (st) => VENUES.filter((v) => (results.get(v.id) || {}).state === st);
+    const mis = pick('mismatch'), miss = pick('fail');
+    $('msg').textContent = (mis.length || miss.length)
+      ? (mis.length ? '有 ' + mis.length + ' 个名称不符（' + mis.map((v) => v.name).join('、') + '），' : '') +
+        (miss.length ? '有 ' + miss.length + ' 个没命中，' : '') +
+        '改右边关键词点「重搜这条」，对了再复制 JSON。'
+      : '全部命中且名称吻合。复制 JSON 发我。';
+  } catch (e) {
+    $('msg').textContent = String(e.message || e);
+  } finally {
+    btn.disabled = false;
+  }
+});
+
+$('copy').addEventListener('click', async () => {
+  const t = $('out').value.trim();
+  if (!t) return;
+  try {
+    await navigator.clipboard.writeText(t);
+    $('msg').textContent = '已复制，粘到对话里发我就行。';
+  } catch (e) {
+    $('out').select();
+    $('msg').textContent = '复制被浏览器拦了，已全选，Cmd+C 一下。';
+  }
+});
+
+$('download').addEventListener('click', () => {
+  const t = $('out').value.trim();
+  if (!t) return;
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([t], { type: 'application/json' }));
+  a.download = 'coords.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  $('msg').textContent = '已下载 coords.json';
+});
+
+$('key').value = ls('amap_key');
+$('sec').value = ls('amap_sec');
+render();
+</script>
+</body>
+</html>

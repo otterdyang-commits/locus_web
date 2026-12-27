@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>品牌抬头 · 空间情境智能体（改前 / 改后）</title>
+<style>
+  :root{
+    --ink:#1B1F1A; --ink-2:#4A504A; --ink-3:#6C726C; --ink-4:#A8ADA6;
+    --line:#E4E2DC; --line-2:#F0EEE9; --paper:#FAFAF8; --card:#FFFFFF;
+    --accent:#2F6B57; --accent-soft:#E9F0EC; --surface-4:#F2F0EA;
+    --warn-soft:#FBF2EC; --warn-fg:#9C4C25;
+    --r-sm:6px; --r:8px; --r-lg:12px;
+    --fs-xs:11px; --fs-sm:11.5px; --fs-lg:14px;
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font);font-size:14px;line-height:1.6;-webkit-font-smoothing:antialiased}
+  header{background:var(--card);border-bottom:1px solid var(--line);padding:34px 32px 26px}
+  .wrap,main,footer{max-width:1180px;margin:0 auto}
+  .eyebrow{margin:0 0 10px;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3)}
+  h1{margin:0 0 10px;font-size:23px;font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  .lede{margin:0;max-width:700px;font-size:13px;line-height:1.75;color:var(--ink-3)}
+  .stats{display:flex;flex-wrap:wrap;gap:26px;margin-top:22px}
+  .stat b{display:block;font-size:20px;font-weight:600;line-height:1.2}
+  .stat span{font-size:11px;color:var(--ink-3)}
+  main{padding:32px}
+  section{margin:0 0 40px}
+  .sec-head{display:flex;gap:14px;align-items:baseline;margin:0 0 14px}
+  .sec-no{flex:none;font-family:var(--mono);font-size:11px;color:var(--ink-4);letter-spacing:.06em;padding-top:3px}
+  .sec-head h2{margin:0;font-size:15px;font-weight:600}
+  .sec-head p{margin:2px 0 0;font-size:12.5px;line-height:1.65;color:var(--ink-3)}
+  .basis{margin:0 0 16px;padding:10px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--accent-soft);font-size:12.5px;line-height:1.7;color:var(--ink-2)}
+  .basis code{font-family:var(--mono);font-size:11.5px}
+  .figs{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  figure{margin:0}
+  .shot{position:relative;border:1px solid var(--line);border-radius:var(--r-lg);background:var(--card);overflow:hidden}
+  .badge{position:absolute;top:9px;right:9px;z-index:2;padding:3px 8px;border-radius:var(--r-sm);font-size:10px;font-weight:600;letter-spacing:.05em;border:1px solid var(--line);background:rgba(255,255,255,.94);color:var(--ink-2)}
+  .badge.after{background:var(--accent);border-color:var(--accent);color:#fff}
+  figcaption{padding:9px 2px 0;font-size:11.5px;line-height:1.6;color:var(--ink-3)}
+
+  /* —— 复刻 .panel-head / .brand 的关键尺寸 —— */
+  .mock{background:var(--card);padding:0 0 22px}
+  .panel-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:16px 16px 12px}
+  .brand{display:flex;align-items:center;gap:10px;min-width:0}
+  .brand>div{min-width:0}
+  .brand-mark{width:26px;height:26px;flex:none;display:grid;place-items:center;color:var(--ink)}
+  .brand-mark svg{width:100%;height:100%;display:block}
+  .brand h1{margin:0;font-size:var(--fs-lg);font-weight:600;letter-spacing:.01em;line-height:1.2}
+  .head-acts{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
+  .icon-btn{width:30px;height:30px;display:grid;place-items:center;background:transparent;border:1px solid transparent;border-radius:var(--r);color:var(--ink-3)}
+  .icon-btn svg{width:16px;height:16px}
+
+  /* 改前：4 字短 tagline 贴着标题，灰、紧、无落点 */
+  .before .brand p{margin:2px 0 0;font-size:var(--fs-sm);color:var(--ink-3);letter-spacing:.02em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  /* 改后：定位注脚，松绿短线 + 拉字距 + 呼吸间距 */
+  .after .brand p{display:flex;align-items:center;gap:6px;margin:5px 0 0;font-size:var(--fs-xs);line-height:1.4;color:var(--ink-3);letter-spacing:.1em}
+  .after .brand p::before{content:"";flex:none;width:10px;height:2px;border-radius:1px;background:var(--accent)}
+  .after .brand p span{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+  /* 下方上下文，保持与截图一致 */
+  .search-block{padding:0 16px}
+  .search-row{display:flex;align-items:center;gap:10px;height:52px;padding:0 6px 0 14px;border:1px solid var(--line);border-radius:14px;background:var(--card);box-shadow:0 1px 2px rgba(27,31,26,.06)}
+  .city-mini{display:flex;align-items:center;gap:7px;font-size:var(--fs-lg);font-weight:600;color:var(--ink);white-space:nowrap}
+  .city-mini svg{width:15px;height:15px}
+  .sr-sep{width:1px;height:18px;background:var(--line);flex:none}
+  .ico{width:16px;height:16px;flex:none;color:var(--ink-3)}
+  .ph{flex:1;font-size:13.5px;color:var(--ink-4);white-space:nowrap;overflow:hidden}
+  .go{flex:none;padding:0 16px;height:40px;border:0;border-radius:var(--r);background:#9A9C97;color:#fff;font-size:13px;font-weight:500}
+  .note{margin:14px 16px 0;padding:12px 14px;border-radius:var(--r);background:var(--warn-soft);color:var(--warn-fg);font-size:13px;line-height:1.7}
+  .endline{margin:22px 0 0;border-top:1px solid var(--line)}
+
+  /* 放大对照 */
+  .zoom{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .zoom .box{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:22px 20px;min-height:104px;display:flex;align-items:center}
+  .zoom .brand-mark{width:44px;height:44px}
+  .zoom .brand h1{font-size:24px}
+  .zoom .before .brand p{font-size:17px;margin-top:4px}
+  .zoom .after .brand p{font-size:16px;margin-top:9px;gap:9px}
+  .zoom .after .brand p::before{width:16px;height:3px;border-radius:2px}
+
+  .rule{margin:14px 0 0;padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card);font-family:var(--mono);font-size:11.5px;line-height:1.9;color:var(--ink-2);white-space:pre-wrap}
+  .rule em{font-style:normal;color:var(--accent)}
+  .rule del{color:var(--ink-4)}
+  .notes{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:16px}
+  .notes div{padding:12px 14px;border:1px solid var(--line);border-radius:var(--r);background:var(--card)}
+  .notes b{display:block;font-size:12.5px;font-weight:600;margin-bottom:4px}
+  .notes p{margin:0;font-size:11.5px;line-height:1.7;color:var(--ink-3)}
+  .night{--ink:#E8EDE9;--ink-3:#BEC9C3;--line:#32414F;--accent:#7FD3B0;--card:#1A2632;--paper:#111A23;--surface-4:#243442;color:var(--ink)}
+  .night-wrap{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .night .mock,.night .box{background:var(--card)}
+  .night .search-row{background:var(--card);border-color:var(--line)}
+  .night .go{background:#46545F}
+  footer{border-top:1px solid var(--line);padding:26px 32px 40px;font-size:12.5px;line-height:1.8;color:var(--ink-3)}
+  footer b{color:var(--ink);font-weight:600}
+  @media(max-width:820px){.figs,.zoom,.night-wrap,.notes{grid-template-columns:1fr}header,main,footer{padding-left:16px;padding-right:16px}}
+</style>
+</head>
+<body>
+<header>
+  <div class="wrap">
+    <p class="eyebrow">Design review · 2026-12-24</p>
+    <h1>品牌抬头 · 空间情境智能体</h1>
+    <p class="lede">文案从「地点探索」换成 8 字的「空间情境智能体」，长度翻倍。若照旧 11.5px 灰字贴着标题排，会拖成一条灰条、主次更糊；这里把它降成一枚「定位注脚」，用品牌色短线作落点，字距与呼吸感一起调。只动 <code>.brand p</code> 一处，不引入色块、渐变或发光。</p>
+    <div class="stats">
+      <div class="stat"><b>4 → 8 字</b><span>定位文案长度</span></div>
+      <div class="stat"><b>11.5 → 11px</b><span>注脚字号，退一级</span></div>
+      <div class="stat"><b>.02 → .1em</b><span>中文字距，读作标注</span></div>
+      <div class="stat"><b>+10×2px</b><span>松绿短线，品牌色落点</span></div>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section>
+    <div class="sec-head"><span class="sec-no">01</span><div><h2>整块对照（含上下文）</h2><p>按截图里品牌区 + 搜索行 + 提示条的上下顺序复刻，尺寸沿用 <code>index.html</code> 的原值。</p></div></div>
+    <div class="basis"><b>依据</b>：DESIGN.md 的 <code>colors.accent</code> / <code>typography.caption</code> / <code>rounded.sm</code>；「UI 是地图的注脚，不是主角」；以及 8px 网格与「不引入玻璃拟态、渐变、发光」的禁忌。主题只覆盖变量值，短线随 <code>--accent</code> 自动翻色。</div>
+    <div class="figs">
+      <figure>
+        <div class="shot before mock">
+          <span class="badge">改前</span>
+          <div class="panel-head">
+            <div class="brand">
+              <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div>
+              <div><h1>Locus</h1><p>地点探索</p></div>
+            </div>
+            <div class="head-acts"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.2l2-5.4 3.2 10.8 2.2-5.4H21"/></svg></span></div>
+          </div>
+          <div class="search-block"><div class="search-row"><span class="city-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>杭州</span><span class="sr-sep"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ph">就近模式 · 问这附近的事</span><span class="go">搜索</span></div></div>
+          <div class="note">这个位置暂时没有已发布的土地公资料，问题照常问；需要时会结合联网信息。</div>
+          <div class="endline"></div>
+        </div>
+        <figcaption>两行文字紧挨（margin 2px），灰色小字无落点，右侧留白显空；8 字文案换进来会更拖沓。</figcaption>
+      </figure>
+      <figure>
+        <div class="shot after mock">
+          <span class="badge after">改后</span>
+          <div class="panel-head">
+            <div class="brand">
+              <div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div>
+              <div><h1>Locus</h1><p><span>空间情境智能体</span></p></div>
+            </div>
+            <div class="head-acts"><span class="icon-btn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h3.2l2-5.4 3.2 10.8 2.2-5.4H21"/></svg></span></div>
+          </div>
+          <div class="search-block"><div class="search-row"><span class="city-mini"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 21h18M5 21V7l7-4 7 4v14M9 21v-5h6v5"/></svg>杭州</span><span class="sr-sep"></span><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><span class="ph">就近模式 · 问这附近的事</span><span class="go">搜索</span></div></div>
+          <div class="note">这个位置暂时没有已发布的土地公资料，问题照常问；需要时会结合联网信息。</div>
+          <div class="endline"></div>
+        </div>
+        <figcaption>短线把 8 字「标注化」，与 Locus 之间留 5px 呼吸；松绿是整块唯一彩色，克制但完成度提升。</figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">02</span><div><h2>放大看层级</h2><p>只放大品牌区，检查短线与文字的对齐、字重差、字距节奏。</p></div></div>
+    <div class="zoom">
+      <div class="box before"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div><div><h1>Locus</h1><p>地点探索</p></div></div></div>
+      <div class="box after"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div><div><h1>Locus</h1><p><span>空间情境智能体</span></p></div></div></div>
+    </div>
+    <div class="rule"><del>- .brand p { margin:2px 0 0; font-size:var(--fs-sm); letter-spacing:.02em; … }</del>
+<em>+ .brand p { display:flex; gap:6px; margin:5px 0 0; font-size:var(--fs-xs); letter-spacing:.1em; }</em>
+<em>+ .brand p::before { content:""; width:10px; height:2px; border-radius:1px; background:var(--accent); }</em>
+<em>+ .brand p span { min-width:0; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }</em>
+<em>+ &lt;p&gt;&lt;span&gt;空间情境智能体&lt;/span&gt;&lt;/p&gt;</em></div>
+  </section>
+
+  <section>
+    <div class="sec-head"><span class="sec-no">03</span><div><h2>双主题与窄屏</h2><p>短线用语义变量，不写死颜色；文字仍可截断，不会把右侧诊断按钮挤走。</p></div></div>
+    <div class="night-wrap">
+      <div class="shot night after"><div class="box" style="border:0;border-radius:0;padding:22px 20px"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div><div><h1>Locus</h1><p><span>空间情境智能体</span></p></div></div></div><figcaption style="padding:0 20px 14px">极夜蓝：<code>--accent</code> 覆盖为 #7FD3B0，短线自动提亮。</figcaption></div>
+      <div class="shot"><div class="box after" style="border:0;border-radius:0;max-width:190px"><div class="brand"><div class="brand-mark"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M10.79 1.49a3.16 3.16 0 0 1 3.445.687l7.588 7.588a3.16 3.16 0 0 1 0 4.47l-7.588 7.588a3.16 3.16 0 0 1-4.47 0l-7.588-7.588a3.16 3.16 0 0 1 0-4.47l7.588-7.589a3.2 3.2 0 0 1 1.025-.685M10.25 8a.75.75 0 0 0-1.5 0v7.5c0 .414.336.75.75.75H15a.75.75 0 0 0 0-1.5h-4.75z"/></svg></div><div><h1>Locus</h1><p><span>空间情境智能体</span></p></div></div></div><figcaption style="padding:0 20px 14px">窄屏：文字层 <code>ellipsis</code>，短线与标记固定不缩。</figcaption></div>
+    </div>
+    <div class="notes">
+      <div><b>不加色块</b><p>没有用 <code>accent-chip</code> 浅绿底，避免 8 字胶囊盖过 Locus 字标；只有 10×2px 短线一个彩色元素。</p></div>
+      <div><b>不动画</b><p>纯静态标记，不引入入场动画、脉动或 glow，符合「地图的注脚」定位。</p></div>
+      <div><b>主标不动</b><p>h1 的字号/字重/字距与 26px 标记保持原值，避免连锁破坏 typography 档位。</p></div>
+    </div>
+  </section>
+</main>
+<footer><b>落地范围</b>：仅 <code>index.html</code> 的 <code>.brand p</code> 与文案，另同步 <code>&lt;title&gt;</code>、账户弹窗字标与副句、<code>DESIGN.md</code>、活动预览稿。不改主链逻辑，不改搜索/提示条/对话区。预览地址不变：<b>http://127.0.0.1:8080/index.html</b>。</footer>
+</body>
+</html>

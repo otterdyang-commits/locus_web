@@ -1,0 +1,12 @@
+.DS_Store
+
+# 坐标回填产生的写前备份，不入库（历史备份归到 archive/）
+mcp/data/*.bak-*
+mcp/data/archive/
+logs/
+
+# 临时诊断产物（无头 Chrome 截图 / CDP 探针）
+.tmp/
+
+# 比赛提交材料（约 4.5 MB 的文档/打包件，只留在本机运行目录，不入库）
+contest/

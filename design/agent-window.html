@@ -1,0 +1,514 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>设计稿 · 地点窗 → Locus 助手</title>
+<style>
+  :root{
+    --ink:#1B1F1A;
+    --ink-2:#4A504A;
+    --ink-3:#7C827B;
+    --ink-4:#A8ADA6;
+    --line:#E4E2DC;
+    --line-2:#F0EEE9;
+    --paper:#FAFAF8;
+    --card:#FFFFFF;
+    --accent:#2F6B57;
+    --accent-soft:#E9F0EC;
+    --accent-line:#CFE0D7;
+    --warn:#C4663A;
+    --r:8px;
+    --r-lg:12px;
+    --shadow-sm:0 1px 2px rgba(27,31,26,.06);
+    --shadow-md:0 2px 6px rgba(27,31,26,.06), 0 14px 34px -16px rgba(27,31,26,.24);
+    --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","PingFang SC","Hiragino Sans GB","Microsoft YaHei",sans-serif;
+    --mono:"SF Mono",ui-monospace,"JetBrains Mono",Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  body{
+    margin:0;padding:30px 34px 52px;
+    font-family:var(--font);font-size:14px;line-height:1.5;color:var(--ink);
+    background:radial-gradient(120% 90% at 12% -10%, #FDFCF9 0%, #F1EEE7 45%, #E9E6DC 100%);
+    -webkit-font-smoothing:antialiased;
+  }
+  h1,h2,h3,p{margin:0}
+  button{font-family:inherit;font-size:inherit;color:inherit;cursor:pointer;border:0;background:none;padding:0}
+
+  /* ---------- 页头 ---------- */
+  .head{max-width:1400px;margin:0 auto 24px;display:flex;align-items:flex-end;justify-content:space-between;gap:24px}
+  .head h1{font-size:20px;font-weight:600;letter-spacing:-.01em}
+  .head p{margin-top:6px;font-size:12.5px;color:var(--ink-3);max-width:660px;line-height:1.6}
+  .tag{
+    flex:none;font-size:10.5px;letter-spacing:.06em;color:var(--ink-4);
+    border:1px solid var(--line);border-radius:6px;padding:4px 8px;background:rgba(255,255,255,.6);
+    font-family:var(--mono);
+  }
+
+  /* ---------- 画板 ---------- */
+  .board-wrap{max-width:1400px;margin:0 auto;overflow-x:auto;padding-bottom:6px}
+  .board{display:flex;gap:20px;align-items:flex-start;min-width:max-content}
+  .cell{display:flex;flex-direction:column;gap:9px}
+  .cap{display:flex;align-items:center;gap:8px;font-size:11.5px;color:var(--ink-3)}
+  .cap b{font-size:10px;font-weight:600;color:var(--ink-4);font-family:var(--mono);letter-spacing:.08em}
+  .cap em{
+    font-style:normal;font-size:10px;color:var(--accent);border:1px solid var(--accent-line);
+    background:var(--accent-soft);border-radius:5px;padding:2px 6px;
+  }
+
+  /* 地图感底色 */
+  .stage{
+    position:relative;border-radius:14px;overflow:hidden;
+    background:linear-gradient(158deg,#F6F4ED 0%,#EDE9DE 62%,#E6E2D6 100%);
+    box-shadow:inset 0 0 0 1px rgba(27,31,26,.05);
+    padding:22px;display:flex;justify-content:center;
+  }
+  .stage::before{
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background-image:
+      linear-gradient(rgba(120,116,100,.1) 1px,transparent 1px),
+      linear-gradient(90deg,rgba(120,116,100,.1) 1px,transparent 1px);
+    background-size:52px 52px;
+  }
+  .stage::after{
+    content:"";position:absolute;left:-15%;right:-15%;top:30%;height:20px;
+    background:rgba(255,255,255,.8);transform:rotate(-6deg);
+    box-shadow:0 0 0 1px rgba(27,31,26,.03);pointer-events:none;
+  }
+  .river{
+    position:absolute;left:-16%;bottom:-18%;width:76%;height:62%;
+    background:linear-gradient(120deg,rgba(176,206,214,.5),rgba(198,220,224,.28));
+    border-radius:52% 48% 40% 60%;filter:blur(2px);pointer-events:none;
+  }
+
+  /* ---------- 卡片外壳 ---------- */
+  .card{
+    position:relative;z-index:2;width:384px;
+    background:var(--card);border:1px solid var(--line);border-radius:var(--r-lg);
+    box-shadow:var(--shadow-md);overflow:hidden;
+    display:flex;flex-direction:column;
+    transition:height .22s cubic-bezier(.3,.8,.35,1);
+  }
+  .card.info{height:auto}
+  .card.chat{height:560px}
+
+  /* ---------- 状态一：地点信息 ---------- */
+  .info-body{padding:14px 14px 12px}
+
+  .row-top{display:flex;align-items:center;gap:6px;margin-bottom:6px}
+  .chip{
+    font-size:10.5px;line-height:17px;padding:0 6px;border-radius:3px;
+    background:var(--accent-soft);color:var(--accent);letter-spacing:.02em;white-space:nowrap;
+  }
+  .dist{font-size:11px;color:var(--ink-3);font-variant-numeric:tabular-nums;white-space:nowrap}
+  .x{
+    margin-left:auto;width:20px;height:20px;display:grid;place-items:center;flex:none;
+    border-radius:4px;color:var(--ink-4);transition:background .13s,color .13s;
+  }
+  .x:hover{background:var(--line-2);color:var(--ink)}
+
+  .p-title{font-size:15px;font-weight:600;line-height:1.35;letter-spacing:-.005em}
+
+  .addr-row{display:flex;align-items:center;gap:9px;margin-top:3px}
+  .addr{
+    flex:1;min-width:0;font-size:11.5px;color:var(--ink-3);line-height:1.5;
+    display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  }
+  .sep{flex:none;width:1px;height:12px;background:var(--line-2)}
+  .amap-badge{
+    flex:none;display:block;width:26px;height:26px;border-radius:50%;overflow:hidden;position:relative;
+    box-shadow:0 0 0 1px rgba(27,31,26,.15),0 1px 2px rgba(27,31,26,.10);
+  }
+  .amap-badge img{position:absolute;left:50%;top:50%;width:100%;height:100%;transform:translate(-50%,-50%) scale(1.02)}
+
+  .tel{margin-top:4px;font-size:11.5px;color:var(--ink-3);font-family:var(--mono);font-variant-numeric:tabular-nums}
+
+  /* Locus 标记：墨底圆 + 白 L */
+  .lk{
+    flex:none;display:grid;place-items:center;border-radius:50%;
+    background:var(--ink);color:#fff;
+    box-shadow:0 0 0 1px rgba(27,31,26,.14), 0 1px 2px rgba(27,31,26,.12);
+    transition:background .15s,transform .15s,box-shadow .15s;
+  }
+  .lk svg{display:block}
+
+  .foot{
+    display:flex;align-items:center;gap:8px;margin-top:11px;padding-top:9px;
+    border-top:1px solid var(--line-2);font-size:10px;color:var(--ink-4);font-family:var(--mono);
+  }
+  .foot .k{letter-spacing:.06em}
+  .foot .v{flex:1;overflow:hidden;white-space:nowrap}
+  .foot .cp{color:var(--ink-3);font-family:var(--font);font-size:10px;padding:1px 5px;border-radius:4px}
+  .foot .cp:hover{background:var(--accent-soft);color:var(--accent)}
+
+  /* AI 入口 B：底部圆形按钮（已定） */
+  .ai-dock{
+    margin-top:13px;padding-top:12px;border-top:1px solid var(--line-2);
+    display:flex;flex-direction:column;align-items:center;gap:7px;
+  }
+  .ai-dock .big{width:38px;height:38px}
+  .ai-dock:hover .big{background:#2B322A;transform:translateY(-1px);box-shadow:0 0 0 1px rgba(27,31,26,.18),0 5px 14px rgba(27,31,26,.26)}
+  .ai-dock:active .big{transform:translateY(0) scale(.97)}
+  .ai-dock .lb{font-size:10.5px;color:var(--ink-3);letter-spacing:.02em}
+  .ai-dock .lb b{font-weight:600;color:var(--ink-2)}
+
+  /* ---------- 标记规范板 ---------- */
+  .spec-in{position:relative;z-index:2;width:100%;max-width:340px;display:flex;flex-direction:column;gap:15px}
+  .spec-hero{display:flex;align-items:center;gap:15px}
+  .spec-txt b{display:block;font-size:15px;font-weight:600;letter-spacing:-.005em}
+  .spec-txt p{margin-top:5px;font-size:11px;line-height:1.65;color:var(--ink-3)}
+  .spec-sizes{
+    display:grid;grid-template-columns:repeat(4,1fr);gap:8px;
+    padding-top:14px;border-top:1px solid var(--line-2);
+  }
+  .sz{display:grid;grid-template-rows:40px auto auto;justify-items:center;align-items:end;gap:4px}
+  .sz span:not(.lk){font-size:9.5px;color:var(--ink-4);font-family:var(--mono);letter-spacing:.04em}
+  .sz em{font-style:normal;font-size:9.5px;color:var(--ink-4);letter-spacing:.02em}
+  .spec-rules{display:flex;flex-direction:column;gap:7px;padding-top:13px;border-top:1px solid var(--line-2)}
+  .spec-rules p{position:relative;padding-left:11px;font-size:10.5px;line-height:1.65;color:var(--ink-3)}
+  .spec-rules p i{position:absolute;left:0;top:7.5px;width:4px;height:1px;background:var(--ink-4)}
+  .spec-rules p b{font-weight:600;color:var(--ink-2)}
+  .spec-rules code{font-family:var(--mono);font-size:10px;color:var(--accent);background:var(--accent-soft);padding:1px 4px;border-radius:3px}
+
+  /* ---------- 状态二：AI 对话 ---------- */
+  .chat-body{display:flex;flex-direction:column;height:100%}
+  .chat-head{
+    flex:none;display:flex;align-items:center;gap:8px;
+    height:54px;padding:0 12px 0 8px;border-bottom:1px solid var(--line-2);
+    background:linear-gradient(#FFFFFF,#FCFBF8);
+  }
+  .icon-btn{
+    flex:none;width:26px;height:26px;border-radius:6px;display:grid;place-items:center;
+    color:var(--ink-3);transition:background .13s,color .13s;
+  }
+  .icon-btn:hover{background:var(--line-2);color:var(--ink)}
+  .who{min-width:0;display:flex;flex-direction:column;gap:1px}
+  .who .k{font-size:9.5px;letter-spacing:.09em;color:var(--ink-4);display:flex;align-items:center;gap:5px}
+  .who .k .dot{width:5px;height:5px;border-radius:50%;background:var(--accent)}
+  .who b{font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .head-r{margin-left:auto;display:flex;align-items:center;gap:2px;flex:none}
+
+  .ctx{
+    flex:none;display:flex;align-items:center;gap:6px;
+    padding:7px 14px;background:#FBFAF6;border-bottom:1px solid var(--line-2);
+    font-size:10.5px;color:var(--ink-3);
+  }
+  .ctx .pill{
+    display:inline-flex;align-items:center;gap:4px;padding:1px 6px;border-radius:4px;
+    background:#fff;border:1px solid var(--line);color:var(--ink-2);font-size:10px;
+  }
+  .ctx button{margin-left:auto;color:var(--accent);font-size:10.5px}
+  .ctx button:hover{text-decoration:underline}
+
+  .msgs{flex:1;overflow:auto;padding:14px 14px 6px;display:flex;flex-direction:column;gap:13px}
+  .msgs::-webkit-scrollbar{width:6px}
+  .msgs::-webkit-scrollbar-thumb{background:var(--line);border-radius:3px}
+
+  .msg{display:flex;gap:8px;align-items:flex-start;max-width:100%}
+  .msg .av{
+    flex:none;width:20px;height:20px;border-radius:50%;display:grid;place-items:center;
+    background:var(--ink);color:#fff;margin-top:1px;
+    box-shadow:0 0 0 1px rgba(27,31,26,.1);
+  }
+  .msg .bd{font-size:12.5px;line-height:1.68;color:var(--ink-2);min-width:0}
+  .msg .bd strong{color:var(--ink);font-weight:600}
+  .msg.me{justify-content:flex-end}
+  .msg.me .bd{background:#F2F0EA;border-radius:10px;padding:7px 11px;color:var(--ink);max-width:80%}
+  .cite{display:flex;align-items:center;gap:5px;margin-top:7px;font-size:10px;color:var(--ink-4)}
+  .cite .line{width:10px;height:1px;background:var(--line);flex:none}
+
+  .dots{display:inline-flex;gap:3px;align-items:center;height:14px}
+  .dots i{width:4px;height:4px;border-radius:50%;background:var(--ink-4);opacity:.45;animation:bl 1.1s infinite}
+  .dots i:nth-child(2){animation-delay:.15s}
+  .dots i:nth-child(3){animation-delay:.3s}
+  @keyframes bl{0%,60%,100%{opacity:.25;transform:translateY(0)}30%{opacity:.9;transform:translateY(-1px)}}
+
+  .sugg{display:flex;flex-wrap:wrap;gap:6px;padding-left:28px}
+  .sugg button{
+    font-size:11.5px;color:var(--ink-2);background:#fff;border:1px solid var(--line);
+    border-radius:var(--r);padding:5px 9px;transition:border-color .13s,background .13s,color .13s;
+  }
+  .sugg button:hover{border-color:var(--accent-line);background:var(--accent-soft);color:var(--accent)}
+
+  .composer-wrap{flex:none;padding:10px 12px 9px;border-top:1px solid var(--line-2);background:#fff}
+  .composer{
+    display:flex;align-items:center;gap:8px;
+    border:1px solid var(--line);border-radius:10px;background:#FAFAF8;
+    padding:0 5px 0 11px;height:40px;transition:border-color .14s,background .14s;
+  }
+  .composer:focus-within{border-color:var(--accent-line);background:#fff}
+  .composer input{
+    flex:1;min-width:0;border:0;background:none;outline:none;
+    font-family:inherit;font-size:12.5px;color:var(--ink);
+  }
+  .composer input::placeholder{color:var(--ink-4)}
+  .send{
+    flex:none;width:30px;height:30px;border-radius:8px;display:grid;place-items:center;
+    background:var(--accent);color:#fff;transition:background .14s;
+  }
+  .send:hover{background:#255846}
+  .meta{display:flex;align-items:center;gap:6px;margin-top:7px;font-size:9.5px;color:var(--ink-4)}
+  .meta .m{font-family:var(--mono);color:var(--ink-3)}
+
+  /* ---------- 注释 ---------- */
+  .notes{
+    max-width:1400px;margin:28px auto 0;display:grid;
+    grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;
+    background:var(--line);border:1px solid var(--line);border-radius:12px;overflow:hidden;
+  }
+  .note{background:#fff;padding:14px 16px 16px}
+  .note h3{font-size:11px;color:var(--ink-4);letter-spacing:.08em;font-weight:600;margin-bottom:7px}
+  .note p{font-size:11.5px;color:var(--ink-3);line-height:1.65}
+  .note p b{color:var(--ink-2);font-weight:600}
+  .note code{font-family:var(--mono);font-size:10.5px;color:var(--accent);background:var(--accent-soft);padding:1px 4px;border-radius:3px}
+
+  @media (max-width:1180px){
+    .notes{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>
+</head>
+<body>
+
+<div class="head">
+  <div>
+    <h1>地点信息窗 → Locus 助手</h1>
+    <p>同一个窗口的两种状态：信息窗放大到 384px，底部一枚 Locus 圆形入口；点击后原地变成对话窗。宽度不变、只变高度，切换时窗口不横跳。文案为示意。</p>
+  </div>
+  <span class="tag">设计稿 v2 · 2026-11-25</span>
+</div>
+
+<div class="board-wrap">
+<div class="board">
+
+  <!-- 01 信息窗 + 底部圆钮（已定方案 B，可点击试用） -->
+  <section class="cell">
+    <div class="cap"><b>01</b> 信息窗 · 方案 B 底部圆钮 <em>点击圆钮试用</em></div>
+    <div class="stage">
+      <div class="river"></div>
+      <div class="card info" id="demoCard">
+        <div class="info-body" id="infoState">
+          <div class="row-top">
+            <span class="chip">购物中心</span>
+            <span class="dist">距我 1.2 km</span>
+            <button class="x" aria-label="关闭">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+            </button>
+          </div>
+          <h2 class="p-title">杭州湖滨银泰 in77</h2>
+          <div class="addr-row">
+            <p class="addr">浙江省杭州市上城区延安路 260 号</p>
+            <span class="sep"></span>
+            <a class="amap-badge" href="#" title="在高德地图中打开"><img src="data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAEAAAABACAYAAACqaXHeAAAVkUlEQVR42uWbaYxk13Xff+fe+16tXb339HTPwtlnxCEtiY4oSiaJyJIYC4gMxx9s2QGcRAFkBoniJJ8iIwGCAEICBAEMCEiALIw+yHYQChYYynYkIpJIWjJDmpTIIcVZezjTs3RP90wv1bW+d08+vFevXvUyG/khRAoooOtVvap7zj3nf/7nf27D/+cPudcbVGOAsMF6oattpxo5g+zwPYoh1KLUYifhtp+IvLf3s47eD4hqrBA5aztAS0Q+eAdcj99GMKUVvzhV16VaxYydDKR8XNTsNsi4IG6n9YVUO6NmT70glWjzb6uqbUXRiKrerwM8qiuqeh043/X+DWPMqnNuUVXXqmF4xy9wt3vzhl6gRM3N+zf3dn3rs574dyK6v7gUzxUUvfP24BmWGapmggKVLe/H3tNot1HVDyScjUgEnOl2u38oqt9udzqXvGqjVCjcewRc9K8RUBi+5a882dXmP2lp/fFIO/ae4jN1wEH3KFUZ3xr+ccxqs/mBOSBvlDXmlDHmG8aYPwEWh4rFu4+AM9FLxBpN1XX57234W093tLHvwwRsmmDLSaP67yycNCL/dq3RmK+Vy1ujZvOF89FfUJTyeNPf+uqGX/79jm58qIwfAAjVahzH/9Crfl2M2bfWbN7eAXP+NSp2V2VNl760obeebmujev8A/f+ME4ji+G/H3v+eE5mob3KC6Ze3Ra5FZ1mMTj/U8Cv/uKPNMfkQGm8keQ6WbpXY+7/f9f7z5TB0jVZrqwPOxaeZsYd2Kf7LHW0c/jAaDnBxVTi7LFuc4L0f8qpPb3Q6B6Mc6BqAhr7BO9GbrPqrR1pa/00l/vAwOUmS9MKK8B9eD/ivr1revbk9NYu9/yWv+mQpCAqNdrtfBa75Fo+EvzR8M57/lY7e/NDkvQDza8KzZwJ+OGdorHkKVcvfONFlO5qiqij8RjuK/lxVL2cOaPs6XWlOKv5Xt7szixi593J0p9e6zfXehdux2usbwrdPBzx3zjK/Kox1uyzjODICh0c9fmdQ/ETk/TB5BzR1FdSUYrqHdjT+fdTk+/0K1UEnqMJSU/iTM45nTwdcWBWabThq29zoWpat5bFSxFRZ8Tv8qI/jIevcRK1cFlVVp6r8uPtNDM4ocSEfLiB3veuqmn5UtsapDrpERG7vlE1GxworbeH5845vvRNw4Zaw3hEcyjFpcfmmsFZzlB0cGvEYYUcHKGCMmQWCCDoO4NPX/w5vTH+nUtdl6e/6HYzvOShbs+ycJpK7rjIYVZp813ZOiXxi+PcvOr75VsDpm0IzErxCKMpxaXHxutKYKKIIQ6FyZMzfMWoNzABO4jhxgM6oedf/sLauy9vuwMDGCLdN0P7nBUVQSa4lqaDprbIFyvMw043hZkt4cd7y394KeOuGpR33d7UgylFazF2K6e4uExsBJXHA6F20aarDPo6t9x4nIlz+UxX/GZGddnDHbl9z0XKHexInyICTvCZMDRQjQtcnOf7KVcs3TwW8es3S9YPhXDTKYW1x8UJMZ7pAx5rM4FpBOTjs7wa3JNcMeemOARby0NkDINlCKNgU+vmo2CIH9D9ntglFBWuETgRXNoTXFyzfesfxF1cc3XgreJaNckBbvHc+IpoI6RRd9hljYHdFGS0q8T2gruO4wKNAlAcz2YK+Azudd4zmQn9TNCiKqqQ7nb6tPeaWIPWlNeGni4b//vOAH1xydHbgYBWr7IvbXD4f0a05utUQzS2yHCjHxv09VxzHz5M1+Z6RuS/VzDjZiomaXk9tkk0BNlDjcxFiU4SeWxFevSp861TI999ztLs784yqU/ZGba6c69AuWPx4AZ/nugplB0dHfb963bUDGrBwE4Ym2WbXZTB8c5Gg+fDXnhMkqw49QBER0ISbKzC3Aq9che+chufPCY2OG6wSmx41p+yO2lw726FlDHa6mOT9pq0uB8qxMZ8Ar96eRA064FnQo4jZtclAzYX6jmCXGCwZuOkm1pUKo6JcXIWXr8B3zyp/dg7WWmkncpuF1gLP7m6HxXMd6pEQHijQCu22IFcrwAMj/RS4Wye4j76BPHACboEo2xifpW2+VPUb5YGIk/Ren0SNM7CwHvLKFcePLsD35pSbG+nnze0XVguSnb9xvstaSyjtD2mV3LYEx1nYX/NUXC7ldJvU3M4Bnw9aXJGiFH2+Hqe7qoNonjM7CzUwoJqWOEFQrPEsN0q89t4Mr108wOuXyiyt610Znu183GbxfMTqOpT2ODpDIdEO5hStcmLMb1vo9A59hZs7+Aq3gifZTZpXKSsbYIQ5cNTUPeTqes9BxihrzQKvXJzhJxf28OaVXSyvl5O7zN3l5FCgzMZtrp/rcmsFyrscOh7SFdmxqSg4OD4Rb0/fcym8nRNcvXZAYkmiNs/S+sZL6gNNQVHyDBZBMEbZaDt+MreXl8/t5efXJllcq/TU/7tG5KpT9sRtrp3tsrICpTGDnQ7ZsBb1O3dbBQvHUwAUNFvz3TjBKfu4ESAzebqe39leSVPTszhjdYLSiiz/5+Is//vdBzi9MM7ieiW9794qctkq++IW82cj1tYgHBLcdEgzcCn52pnTjRaV2aHe2m7vhC0RoE9A1OhnSUZWBoxPQ14Sfo9AN7a8Oreb771ziDOLY9xYr6R8Qe/Z+JJRHvAtLp3pUl8HVxDCyYB2NSC6gzgVGDgy6glMvjClaLUZBXN9SeaAlflXZHXqUenXf0FSQxKg6xkPXg1RLPx0fprvvnWE09fHWd4o4b25L8N73P6gb3HxTMTGBhgHwZglHgvp+DvXscAqHxn3aYjrYKMl22+8quK9x3uPCxsPMZXms++lrJBD+aSed2PL21eneO7NI7x9dYqVZpE4Tn9B7k/yKBjlkG9x4d2IZisJ4WDIYqYLNDB3paQEBo6NxylfkQyvNd2PLfRFeqVeMMbiPh6Xe4guBsn4dUKPhU5sOb0wznM/O8ZPL0+z1gqJvbnP2XLOeFEO+07feCAoG4KZkA1j71qJCi0pA0zZispAuPeI3Oa11tfrMjo+glu90pVbQ4H43YoaSSd6SSrMLY/w7Osf4ZW5WdZbBWL/wYilRVEO+TYXTncz420oBFMBzWJw18aLwK6KMlVOt9pIUgq1T9hS3B4sAQJeqknp7h7xyDAY368AokKzE3Dq6hRnFsZpdIIP1PgHokHjjU3yvjsa3lMrawWOjcUYScq3ZkZuUqdke6lORHAb8/PSMYeEfX1GpwqlIOJvPnSWh2cXef7NI7xycZbFtQpRbO8754ui7Ou0uXS+b7wIuCGLThXp3uMxAWfgxLinz5Eks0F0sKvdUhWGBIhxYWE/M2sp85Uc60u/YN/oKr/75F/x+JHLfPetw5y6OsXSWoX4Hmt9WZSZVpv5uS6NpmYLMSWDmSnQMuaeHWpFOTEep0ivCejJIO4PaJW6VR108a4u2nZoanHPW55+My8IJ2ducHRymVffm+X77x7k3etj3KqXUl6gdzR+V6PN9UubjA+FYDqkFbr7A9KcCtzDDcNWXWMwCnTAIa5+7Zz4gw8R44k1BpFUvUlyyaf0VxWMVT558D0enFng5fN7efncHs4sjFNvFnfk+mViJuptluZj6o2+8WLATQR0aiH3OxLbM+SpBZpFdtKIJivXLWrutiIerrBWlrZAzc5QwWWGZ0qugu+91qR+ThSVAyfhqf1rvHhuiJfmCrxxXWh2Bru9inhG1pvcvBJRb5iBhdgRRzxewN8nmFqBhyeFcjGk4FIN2kgmMWhubih5TFRwxrZbadi6cTlEw3sm5SBVcyhlfP1+2qcEKfvbJ6+9h73D8NFHlM/tV/78PLwwB28tQOyTsB9d67B6Rak3NxlfsehUgdjK+5oG/8K0YbhUoGAlE3A3d9xbHCCgnqZPqj3Oe097oy6xr+CNRVMekJGh9JCBkqRGrB4VgwpEPgm/o2PKgRF4bE/ihJfPK0sXO6xc61LP5Xwv79kV4gv2fZVTAzw4Cdak8wbNzxhy0o0wkCKyRRIbVzquCVIZFPkST2X9v+ZkIu0JIALqFZ92ho9Mw/EJYb+N+cZb3STnc9shRpCJEF916PukFUMF2FdL8z3t2pICoGkfJwMju/w1ANnYENYWxTAKOimo75svtxtypqpRz8vJ5CdxSOSh6JRfmBX2TW3l8jJs8CMuZZzvbyx+eAyqoQy0Ij3g68n6JrNH+jKeapIqUQA3hnEKVEpWvNewGyfTCK89Opz+rYLiiVNAxEOcfqan+XskSZUYpkaUhx8QfvxmbtGhR8eLaPj+Qj+rAKNwtQtrBozpi7PGpHiQiYIyiAEITqi2CC1+TJ1XGLGYTtSuapwdJ0ElKYFeNUV/T0y/S/Tp1LY38IhzOOEMHJhWRkfh1lqCWO7qItoKiE/MoqXwfTshrgovNZSgJYjJTRYlaYklo0ebQBDYEzJbjQlogOMK2FnEF7zt8fC8A7TXP6tmFQGFmJ4TetMfj5dEV4w87JuCY3vgL08BGmPWNjDX17ELt6h9+iCrw8N03gcQ1IY8615SGUIRlR6Vy8mC+RFeHxvGHGFBEbpgpGUpRBVNFRD6aJIXwgeEskw5Hiw1JllMGgV7JpSje9JNiTqIj5B2xIzt8vWnLP/qM8qh8SRa7vVRLglD5WS81tttkdQRCKYnQEs2o86wLSuLAo2F93CIpxMXvDG+Thz1W8m8dJQhqCCaG3H35vraLzS9ewohHJ0RJsdg6XIHoohiJeAffGU/j3ykRGyU0dGYP3xHeH3O0Ghze+0v95isKc5pVvHVJyRoS/enPaF+8IyPQMuq+q/+wVfE3LDz/K/L0mnEellENAGN3rPPn2UTDpuc8N5TE/sDk0RDOzQjHNwtaLuDUc+XfmsPjz02hguEwAjjVeGxE8qvf9pzdFYpBHc3zZkcAXcXlWTgpEDui2PvL9tu3A1mdmMwC9xcA4SuMeIz/bhntPQlsmxaJJoddTHSFx36bEzwXtk/BYdnQTodPvnoKE89NcXwcE/tSX7DWpgeg1/5Rc9Tjyi7xyC4Q280NQLODU5wb38sYtBZbeWsa/h2dWZGTGloVsMLHvHaNSLLGV2QwdmfDNTUfFT0HUHakkrqicDB0d3KJx4q8tu/sZvDB4qoH+QakjqvEMBH9im/9inPJ44qo9WE5W22ywhM1MDZuzhKtq0IS3cj8ueuHf3jTnlsDFNqjuhQKZLYhysq8vLmM3FZGvTbpGzxRiTbec0J66KatagP7lG+9vQuHvloDZ9XpSRhhtmRThFElOEyPH5S+eInleN7lUopJ2YAQ2UoFwZZHZtY3u0eY5aLY0bXf4vfUbEGo6UF2uPXef1auNRVvmOMDMzCTeaIXEnJvOJTFO4jremliCrqlX27LQdnHaFLYseIYE2KMQMG9KfMIkkV+cJfUz77MeWBaQjDZEmTIxAEkh9g3MUpxTTdkvMJz9VMfOMzx89JIsjs3qe+UuSZP15pNyN+Zox9dXCaorm2UjOW1QvjZBMlLTmJgSY3ADb0o6QH1L33Njsvg9LUvjCAhw8oX/iE57ETsGsMpkchcJqTwHY6jjZYARQYMixGyre/+I3i8uNf2Sfee0y1aykFw3roxJr52fXyXAT/2Rjp5mum2TQYl8xoScNdMMb0o8D0DyubnpMyZ2n/mRDrVL8z/RjIRvMJpxirCk+cVJ56RDm+N3FA3l7Zaedzb4QCQ0a/ORXrmeqXEBsYDu09gGlEqJmwWi9X+E9/tNy61eEFMfbZfipIutM95O9HQ16AN2gS2ikHF0lArBc1Nuc0g2AwGEliRLOWNeFjkt/J3BG6A9MwM5GQp4Hxfe9cgurAeYbe+qwRhqz8IBCe+dVpv/x0DVGxLHzhb6mZ8xGWZcJyWY8/3LYf+0b50jrm34gxL5jcVEEAK31yYUh22Zj+8CF5nYBZPuytJBJYljqGlHhqttuSjtYkN5jJxVw6oZLcYay+xJMXuSQDRM1GARXLmzXL15dbC2c//3zLGhIq/+8BUzoCq3utMqK6oE39R8fX3X+ct2fW1PwLY+z3rJGBCtATb7NIQPuUM0V/Z0waDb1okQwnrEkcYk2vEqRRZQwiJpOiJBdtPX6fGSz9oZ/I5njvb5pL8v61Ucu/dF1+/Pt/Ne3HqAxoESa85nS9McH4noK6YlVX1uqU5g1fWw3eWIzNP1OxzxhjNnrrMD0naP+/M/o73wO4HuKmRqfXEiwQjBisGKz0GYbmebCASXsLenq1yGA/oml6ZXql9s8xIJQs8ZjjuzUf/1P73o3vffU7N9qfNYjfOAUvr0A9+R3Haeg24MqjXYYmW7ohu/ytujUnLyMfx7370gPNf72raF4oWvmyqj6u3gciijFC7Pv116S9lKYSmtDPeWsEmxdS0m5StD+tyHhBdtJM++czRLaMe5OUkb4EnjqgYNARqz8Nkf8irfiF518/f6HaHddfPnJTNhpOJ45NaPGlAjSfR3gMBz8ivjnBQuMY0cFJrUaelUuXtHx9RL62P3D//O2lqyek+tyXHyy9WTTRvlrBfT4wfE5hxhgtx15d8l+giSSdjOhMohIltnnQjkG8osngIl2vMbjQSmAQEe3Xds1rqCmvkDwfSZswEQiQKDDaKoresEZ+1PT8z7JwwS505n73Dy43vvibB8VXHa2boRY7IZXJUWxB+eETh3Vpoor83oUFM/cjlZXWTRl+4gRHRmIWT3UNS02ZqCLBBLJEQ96+GOhooSZ/98HO+MxQYUKIi2rUdSK1UVcFYyXyXROLlVi98d5IoioYsc4pKhJ7RTUWgxU1wkKEXG4jER4xNgGRCBVnFBEV9YjxHhU1Il6M9T6KsSGxs6Kq+DC2GphOVAtd2/ruzav1+tJbp3zUbY+LmUGnWsu66EXbdlKrG6+z91OzOvSnu3jmc6rvHRDcyA+mOPRErOdfqrH+InLlScvsQ9bP/6Rhri2sSVVGtTRe5GMH27K2XJdnzpZvNuvLK93KhAxpR8ZqJWmZuuludIx3ZVM0Rggagoohiow3JXEionEkNkF70aglPW3fAWKdEreJXEFtHCrSRoO6xlLwtLwGIV7aFd9YXSIYlbhcDn29o963ytq6sa5Omr5tnY4d7uhUtcBkpWzmuqs6wRiVkTEKrTnaTc/UQye0+hNHvPQ/UPspYBbHZai9aDn4mZKe+z5cfxGJPr7E2N6GbpT2++byWRk2VSxFdKiFX101Q+PT6rQtYVAWYwQtQLmsFKJQo40NEYlEbKiGgseqSBxLO6pbdQ7nLaKBEgoDCotXXLsp3jSwxYKPuqqBNLHFmmorRlyT2p6ixhbaERJSkUbUlJG9cdyhIONDI1obBndetN4VHTlZ1sr8gl5Z81ovH9RyU3Flh9mAP/vrv6yX99YA+L/eStyFvj4fzAAAAABJRU5ErkJggg==" alt=""></a>
+          </div>
+          <p class="tel">0571-8888 6666</p>
+
+          <div class="ai-dock">
+            <button class="big lk" id="openAgent" aria-label="打开 Locus 助手">
+              <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg>
+            </button>
+            <span class="lb"><b>Locus</b> 助手</span>
+          </div>
+
+          <div class="foot">
+            <span class="k">GCJ-02</span>
+            <span class="v">120.16823, 30.25459</span>
+            <button class="cp">复制</button>
+          </div>
+        </div>
+
+        <div id="chatState" style="display:none;height:100%"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Locus 标记 -->
+  <section class="cell">
+    <div class="cap"><b>02</b> Locus 标记 · 字母 L</div>
+    <div class="stage">
+      <div class="river"></div>
+      <div class="spec-in">
+        <div class="spec-hero">
+          <span class="lk" style="width:64px;height:64px">
+            <svg width="40" height="40" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg>
+          </span>
+          <div class="spec-txt">
+            <b>Locus</b>
+            <p>墨底圆 + 白色实心 L。字形在 24 格内高 16、宽 13，圆内占 63%，四周留白均匀。</p>
+          </div>
+        </div>
+
+        <div class="spec-sizes">
+          <div class="sz">
+            <span class="lk" style="width:38px;height:38px"><svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg></span>
+            <span>38</span><em>入口按钮</em>
+          </div>
+          <div class="sz">
+            <span class="lk" style="width:26px;height:26px"><svg width="17" height="17" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg></span>
+            <span>26</span><em>窗内标题</em>
+          </div>
+          <div class="sz">
+            <span class="lk" style="width:20px;height:20px"><svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg></span>
+            <span>20</span><em>对话头像</em>
+          </div>
+          <div class="sz">
+            <span class="lk" style="width:16px;height:16px"><svg width="10.5" height="10.5" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="#fff"/></svg></span>
+            <span>16</span><em>标签行</em>
+          </div>
+        </div>
+
+        <div class="spec-rules">
+          <p><i></i>底色用品牌墨 <code>#1B1F1A</code>，不用纯黑；L 恒为纯白，不加渐变与描边。</p>
+          <p><i></i>与高德徽章区分：高德是<b>浅底彩色方形</b>（地址行的功能符号），Locus 是<b>深底单色圆形</b>（智能体身份）。</p>
+          <p><i></i>只在圆内缩放，不改字形比例；16px 以下不上 L，改用文字入口。</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 对话态 -->
+  <section class="cell">
+    <div class="cap"><b>03</b> Locus 助手窗 · 对话态（384 × 560）</div>
+    <div class="stage">
+      <div class="river"></div>
+      <div class="card chat" id="staticChat"></div>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<div class="notes">
+  <div class="note">
+    <h3>尺寸与切换</h3>
+    <p>信息窗 <b>384px</b>（原 332，宽 52）。对话窗同宽、高 <b>560px</b>，两态<b>只变高不变宽</b>。220ms 高度过渡 + 淡入；返回保留会话，换地点才重置上下文。</p>
+  </div>
+  <div class="note">
+    <h3>入口 · 方案 B</h3>
+    <p>底部居中 <b>38px 圆钮</b> + 标签。<b>已定 B</b>：不如条带抢眼，但信息窗保持安静的排版，入口靠墨色圆标自己被发现；命中区 38px 够用。</p>
+  </div>
+  <div class="note">
+    <h3>Locus 标记</h3>
+    <p><b>墨底圆 + 白色实心 L</b>。不用圆头笔画（小尺寸下发虚），实心 L 在 20px 仍锐利。与高德徽章形成<b>浅底方形 / 深底圆形</b>的对照，一个是地点，一个是助手。</p>
+  </div>
+  <div class="note">
+    <h3>DeepSeek 接入</h3>
+    <p>Key 存 <code>localStorage</code>；浏览器直连 <code>api.deepseek.com</code> 无 CORS，需走本机 <code>8788</code> 代理或云函数转发。流式 SSE，上下文注入 POI 名称/类型/地址/坐标/距离。</p>
+  </div>
+</div>
+
+<!-- 对话态模板 -->
+<template id="tplChat">
+  <div class="chat-body">
+    <div class="chat-head">
+      <button class="icon-btn back" aria-label="返回地点信息">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 6l-6 6 6 6"/></svg>
+      </button>
+      <div class="who">
+        <span class="k"><span class="dot"></span>Locus 助手 · DEEPSEEK</span>
+        <b class="ctx-name">湖滨银泰 in77</b>
+      </div>
+      <div class="head-r">
+        <button class="icon-btn" aria-label="新对话">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+        <button class="icon-btn" aria-label="关闭">
+          <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M18 6L6 18M6 6l12 12"/></svg>
+        </button>
+      </div>
+    </div>
+
+    <div class="ctx">
+      <span class="pill">
+        <svg width="9" height="9" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 21s7-6.1 7-11a7 7 0 10-14 0c0 4.9 7 11 7 11z"/></svg>
+        购物中心 · 距我 1.2 km
+      </span>
+      已带上当前地点
+      <button>查看地点</button>
+    </div>
+
+    <div class="msgs">
+      <div class="msg">
+        <span class="av">
+          <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="currentColor"/></svg>
+        </span>
+        <div class="bd">我在看<strong>湖滨银泰 in77</strong>。想问营业时间、人均、停车，还是怎么过去？也可以直接说场景，比如「带娃逛两小时」。</div>
+      </div>
+
+      <div class="sugg">
+        <button>现在营业吗</button>
+        <button>人均多少</button>
+        <button>停车方便吗</button>
+        <button>怎么坐地铁</button>
+      </div>
+
+      <div class="msg me"><div class="bd">停车方便吗？开车过去。</div></div>
+
+      <div class="msg">
+        <span class="av">
+          <svg width="13" height="13" viewBox="0 0 24 24" aria-hidden="true"><path d="M8.1 4V17.4H18.5V20H5.5V4Z" fill="currentColor"/></svg>
+        </span>
+        <div class="bd">
+          商场自带地下车库，<strong>入口在平海路侧</strong>，周末 11:00 后车位会紧张。我的建议：<br>
+          · 15:00 前到，B2 比 B3 好停<br>
+          · 消费满额可抵部分停车费，出口闸机旁办理<br>
+          · 车位满时可停对面工联 CC，步行 4 分钟
+          <div class="cite"><span class="line"></span>依据：高德地点数据 · 2026-11 更新</div>
+        </div>
+      </div>
+
+      <div class="msg">
+        <span class="av" style="background:transparent"><span class="dots"><i></i><i></i><i></i></span></span>
+      </div>
+    </div>
+
+    <div class="composer-wrap">
+      <form class="composer" onsubmit="return false">
+        <input placeholder="问问这家店…" aria-label="输入问题">
+        <button class="send" aria-label="发送">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 19V5M6 11l6-6 6 6"/></svg>
+        </button>
+      </form>
+      <div class="meta">
+        <span class="m">deepseek-chat</span><span>·</span>
+        <span>回答基于当前地点上下文</span>
+        <span style="margin-left:auto">Enter 发送</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<script>
+  const tpl = document.getElementById('tplChat');
+  const clone = () => tpl.content.firstElementChild.cloneNode(true);
+
+  // 03 静态展示
+  document.getElementById('staticChat').appendChild(clone());
+
+  const card = document.getElementById('demoCard');
+  const info = document.getElementById('infoState');
+  const chat = document.getElementById('chatState');
+
+  document.getElementById('openAgent').addEventListener('click', () => {
+    card.style.height = info.offsetHeight + 'px';
+    chat.appendChild(clone());
+    chat.style.opacity = 0;
+    info.style.display = 'none';
+    chat.style.display = 'block';
+    requestAnimationFrame(() => {
+      card.style.height = '560px';
+      chat.style.transition = 'opacity .18s ease .06s';
+      chat.style.opacity = 1;
+    });
+  });
+
+  card.addEventListener('click', (e) => {
+    if (e.target.closest('.back')) {
+      chat.style.display = 'none';
+      chat.innerHTML = '';
+      info.style.display = 'block';
+      requestAnimationFrame(() => { card.style.height = 'auto'; });
+    }
+  });
+</script>
+</body>
+</html>
