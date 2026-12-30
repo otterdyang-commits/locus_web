@@ -27,6 +27,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { createAoiCounter, readAmapKey, saveAmapKey, clearAmapKey } from './amap-aoi.mjs';
 /* 千舆（aicloud.amap.com）跟 restapi 那套是两套凭证、两套鉴权，单独一个适配层 */
 import { createQianyuClient, saveQianyuKey, clearQianyuKey } from './qianyu-lbs.mjs';
+import { createAmapPoi } from './amap-poi.mjs';
 
 const HOST = '127.0.0.1';
 const PORT = Number(process.env.LOCUS_PORT || 8788);
@@ -160,6 +161,14 @@ let webSearch = null;
 let aoiCounter = createAoiCounter();
 /* 千舆客户端：跟抬头计数同一个道理——存了新 Key 就地换一个，不让用户重启代理 */
 let qianyu = createQianyuClient();
+/* 千舆额度不可用时的兜底：高德 POI 收录计数。必须显式开 LOCUS_AMAP_FALLBACK=1 且同时有 JS Key 与安全密钥才生效；
+   未开启时恒为 null，整条链路与原来完全一致（可随时一行环境变量回退）。 */
+let amapPoi = null;
+try {
+  if (process.env.LOCUS_AMAP_FALLBACK === '1' && process.env.AMAP_JS_KEY && process.env.AMAP_JS_CODE) {
+    amapPoi = createAmapPoi({ key: process.env.AMAP_JS_KEY, jscode: process.env.AMAP_JS_CODE });
+  }
+} catch (e) { console.warn('[amap] POI 兜底未启用：' + (e.message || e)); }
 const aoiLogAt = Object.create(null);   // 失败原因 → 上次打日志的时间（限流）
 try {
   const mod = await import(pathToFileURL(AGENT_HOST_PATH).href);
@@ -189,6 +198,7 @@ try {
     serverPath: MCP_SERVER_PATH,
     webSearch,
     qianyu,
+    amapPoi,
   });
 } catch (e) {
   console.warn('[agent] MCP Host 未加载，代理仍可正常透传：' + (e.message || e));

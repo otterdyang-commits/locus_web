@@ -7660,7 +7660,7 @@ function paintAnswerSources(bd, raw) {
   const bits = [];
   if (source.placeModel) bits.push('土地公资料' + (source.place ? '（' + source.place + '）' : ''));
   if (localN) bits.push('地点工具 ' + localN + ' 次');
-  if (measuredN) bits.push('高德实测 ' + measuredN + ' 次');
+  if (measuredN) bits.push('高德数据 ' + measuredN + ' 次');
   if (web) {
     const sites = source.webSites.split(',').filter(Boolean).slice(0, 3);
     bits.push('联网 ' + web + ' 条' + (sites.length ? '（' + sites.join('、') + '）' : ''));

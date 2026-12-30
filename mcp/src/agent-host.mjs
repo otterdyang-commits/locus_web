@@ -52,6 +52,10 @@ const MAP_LAYERS = new Map();
 /* 千舆异步任务（等时圈 / 按天客流）的宿主侧元信息：jobId → 口径（锚点、半径、关键词、标签）。
    任务由 tools/qianyu-lbs.mjs 在后台轮询；完成后来取这里，组装图层与圈内统计。 */
 const QY_JOB_META = new Map();
+/* 千舆额度耗尽熔断：上游一旦报 credits_exhausted，30 分钟内不再反复试千舆，
+   片区数量类问题直接走高德 POI 收录兜底（需 amapPoi 已启用）。 */
+let QY_CREDITS_DEAD_UNTIL = 0;
+const QY_CREDITS_DEAD_MS = 30 * 60 * 1000;
 const QY_JOB_TTL = 20 * 60 * 1000;
 const QY_MODE_LABEL = { walk: "步行", bike: "骑行", drive: "驾车" };
 
@@ -691,6 +695,7 @@ function summarizeEvidence(e) {
       return {
         tool: name, status: "ok", anchor: (ev.scope && ev.scope.label) || null,
         count: ev.count, radius_m: ev.radius_m ?? null, keywords: ev.keywords || "",
+        ...(ev.provider && ev.provider !== "高德千舆" ? { provider: ev.provider } : {}),
         ...(ev.asked_radius_m ? { asked_radius_m: ev.asked_radius_m } : {}),
         ...(ev.basket ? { basket: true } : {}), top: (ev.top || []).slice(0, 5),
         limitations: ev.limitations || [],
@@ -807,6 +812,8 @@ function guardAnswer(text, hasHeatEvidence, ctx = {}) {
   out.text = gl.text;
   out.fixed_links = gl.fixed;
   out.removed_links = gl.removed;
+  /* 后台额度/余额类措辞不该出现在回答里：模型容易照抄工具错误原文，统一换成口径话术 */
+  out.text = out.text.replace(/(?:服务)?(?:额度|配额)(?:已经|已)?用[完尽](?:了)?|(?:Credits?\s*)?余额不足|积分不足|credits_exhausted/gi, "这类统计此刻取不到");
   return out;
 }
 
@@ -817,7 +824,7 @@ function fallbackAnswer(evPack) {
     if (it.status !== "ok") continue;
     if (it.tool === "qy_nearby") {
       const top = (it.top || []).slice(0, 3).map((c) => c.name + " " + c.count + " 家").join("、");
-      lines.push("以" + (it.anchor || "当前地点") + "为中心" + (it.radius_m ? "、" + it.radius_m + " 米内" : "范围内") +
+      lines.push((it.provider === "高德地图POI收录" ? "（高德地图 POI 收录口径）" : "") + "以" + (it.anchor || "当前地点") + "为中心" + (it.radius_m ? "、" + it.radius_m + " 米内" : "范围内") +
         "，共 " + it.count + " 家" + (it.keywords ? "（" + it.keywords + "）" : "") + (top ? "，其中 " + top : "") + "。");
     } else if (it.tool === "qy_brand") {
       lines.push("半径 " + it.radius_m + " 米内：" + (it.brand_counts || []).map((b) => (b.brand || "") + " " + b.count + " 家").join("、") + "。");
@@ -1092,7 +1099,7 @@ async function readBody(req) {
   }
 }
 
-export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inherit", webSearch = null, qianyu = null }) {
+export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inherit", webSearch = null, qianyu = null, amapPoi = null }) {
   let client = null;
   let mcpTools = [];
   let lastFailAt = 0;
@@ -1903,7 +1910,8 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
         "\n11. qy_heat 给的是按天客流（不是此刻实时）：回答必须写清统计日期范围与「按天」，例如「12 月 11 日–20 日的网格客流」。切勿说成实时或今天此刻。" +
         "\n12. 回执里 basket=true 时（或 categories 里是 name_keyword: 开头的多项）：说明这是按名称关键词粗分（咖啡、餐厅、便利、超市…共 20 类），" +
         "不是平台的完整业态分类，可能重叠或漏掉不含这些词的店；只报数量最多的前 3 名，不要把 20 项全列出来。" +
-        "\n13. qy_direction 返回的是点到点路线（距离、耗时、主要指引），按回执数字写；不要把它说成「N 分钟内能到的范围」，那是 qy_reach。"
+        "\n13. qy_direction 返回的是点到点路线（距离、耗时、主要指引），按回执数字写；不要把它说成「N 分钟内能到的范围」，那是 qy_reach。" +
+        "\n14. 回执的 provider 是「高德地图POI收录」时，说明千舆实测此刻不可用、改用了高德地图 POI 收录计数兜底：回答必须写明「高德地图 POI 收录口径（按关键词检索的收录数量，不等于实际营业店铺数）」，不要说成「千舆实测」，也不要说成「这片所有店铺」。"
       /* 没配千舆时也要说一句：不然问「3 公里内多少家咖啡馆」会得到一段听起来很确定的常识性猜测，
          而用户完全不知道"这台机器上根本没有片区数据源"。 */
       : (r.qyIntent
@@ -2172,8 +2180,12 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
       /* 被这个圆切到的片区：整片纳入统计，也要交给图层画出来。
          每轮降级（半径减半）都要重判——圆变小了，相交的片区也会变少。 */
       let nearAois = [];
+      const qyFallbackOn = Boolean(amapPoi && amapPoi.available);
+      const qyDead = Date.now() < QY_CREDITS_DEAD_UNTIL;
+      const skipQyToFallback = qyDead && qyFallbackOn && name === "qy_nearby";
       try {
         for (;;) {
+          if (skipQyToFallback) { r = { ok: false, reason: "credits_exhausted", skipped: true }; break; }
           if (name === "qy_nearby") {
             if (usePoly) {
               r = await qianyu.nearby({ polygon: anchorArea.polygon, keywords: kw });
@@ -2211,16 +2223,66 @@ export function createAgentHost({ upstream, apiKey, serverPath, stderr = "inheri
 
       if (!r || !r.ok) {
         const reason = r?.reason || "upstream";
+        const creditsDead = reason === "credits_exhausted" || /credits|余额不足|余额耗尽|积分不足/i.test(String(r?.detail || ""));
+        if (creditsDead) QY_CREDITS_DEAD_UNTIL = Date.now() + QY_CREDITS_DEAD_MS;
+        /* 千舆实测额度不可用时的兜底：片区数量/业态类问题改用高德 POI 收录计数。
+           只在显式开启候补（amapPoi 存在）时生效；回执写明口径，不冒充千舆实测。 */
+        if (name === "qy_nearby" && qyFallbackOn && (creditsDead || qyDead)) {
+          try {
+            const fb = await amapPoi.countNearby({
+              ...(usePoly ? { polygon: anchorArea.polygon } : { center, radius: usedRadius }),
+              keywords: basket ? QY_BASKET_LIST : kw,
+            });
+            if (fb && fb.ok) {
+              const fallbackLimitations = [
+                "这份数字是高德地图 POI 收录数量（按关键词检索命中的收录点位），不是千舆实测，也不是工商登记的营业店铺数。回答必须写明这是「高德地图 POI 收录口径」，不要说成「千舆实测」，也不要说成「这片所有店铺」。",
+                ...(usePoly
+                  ? ["围栏用的是「" + (scopeLabel ?? "当前地点") + "」的实际轮廓多边形。"]
+                  : ["范围是以「" + anchorLabel + "」为中心、" + usedRadius + " 米内的圆。"]),
+                "这是收录数量，不等于单店客流，也不能据此判断哪家店生意好。",
+              ];
+              const fbScope = {
+                mode: radiusM
+                  ? "point+radius"
+                  : (activeScope && activeScope !== "z_outside" ? "zone" : "point"),
+                label: anchorLabel,
+                radius_basis: radiusBasis,
+                area: usePoly ? "polygon" : "circle",
+              };
+              const fbCats = (fb.categories || []).map((c) => ({ name: String(c.name || ""), count: Number(c.count) || 0 }));
+              return {
+                status: "ok",
+                evidence_class: "poi_listing",
+                provider: "高德地图POI收录",
+                source_path: usePoly ? "amap_place_polygon" : "amap_place_around",
+                as_of: new Date().toISOString().slice(0, 10),
+                area: usePoly ? "polygon" : "circle",
+                ...(usePoly ? { center: null, radius_m: null } : { center, radius_m: usedRadius }),
+                scope: fbScope,
+                ...(basket
+                  ? { basket: true, basket_size: QY_BASKET_LIST.length, keyword_hits_sum: fb.sum ?? null, keywords: QY_BASKET }
+                  : { count: fb.count ?? null, keywords: kw }),
+                basis: usePoly ? "polygon" : "circle",
+                ...(basket ? { categories: fbCats, top: fbCats.slice().sort((a, b) => b.count - a.count).slice(0, 5) } : { items: (fb.items || []).slice(0, 8) }),
+                ...(fb.cached ? { cached: true } : {}),
+                map_hint: "这次是收录数量口径的兜底结果，没有把点位或范围画到地图上；不要声称地图上标了点位或范围。",
+                limitations: fallbackLimitations,
+              };
+            }
+          } catch (e) { log("amap fallback failed: " + (e?.message ?? e)); }
+        }
         return {
           status: "unavailable",
           evidence_class: "upstream_measured",
           provider: "高德千舆",
           reason,
-          detail: qyReasonText(reason) + (r?.detail ? "：" + r.detail : ""),
+          detail: creditsDead ? "这项实测数据此刻取不到" : (qyReasonText(reason) + (r?.detail ? "：" + r.detail : "")),
           tool: r?.tool ?? null,
           http: r?.http ?? null,
-          limitations: [qyReasonText(reason) + "。这一项没有数据可用，不要估算。"],
-          hint: "如实说明这项能力当前不可用，并分清是「没配 Key」「Key 被拒」还是「能力没开通」；不要用估算数字填空。",
+          limitations: [creditsDead ? "这项实测数据此刻取不到，没有数据可用，不要估算。" : (qyReasonText(reason) + "。这一项没有数据可用，不要估算。")],
+          hint: creditsDead
+            ? "直接说这类实时数据暂时查不到，不要解释 Key、额度、余额这类后台原因，也不要估算或编数；可建议换个范围或换一类问题。"
+            : "如实说明这项能力当前不可用，并分清是「没配 Key」「Key 被拒」还是「能力没开通」；不要用估算数字填空。",
         };
       }
 

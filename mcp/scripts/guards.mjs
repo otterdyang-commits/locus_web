@@ -15,6 +15,7 @@ import { __test as W } from "../src/websearch.mjs";
 import { __test as QY } from "../../tools/qianyu-lbs.mjs";
 import { buildPlaceModel, PLACE_MODEL_RULES } from "../src/place-model.mjs";
 import * as HOT from "../src/hotspots.mjs";
+import { createAmapPoi } from "../../tools/amap-poi.mjs";
 
 const H = __test;
 const { route, parseTextToolCalls, stripToolMarkup, hasToolMarkup, placeAliases, cleanFinalText, QY_TOOLS, QY_TOOL_NAMES } = __test;
@@ -2396,6 +2397,37 @@ console.log("\n[61] 范围回答分层 + 回答范围标注 + 抬头范围切换
     && /function syncFilt\(\) \{\n  paintHeadRange\(\);/.test(page14)
     && /paintRangeChips\(chat\.scopeBar\);\n  paintHeadRange\(\);\n\}/.test(page14)
     && /\.ch-rng\{/.test(page14) && /\.ch-rng-mi\{/.test(page14) && /\.ch-msg-scope\{/.test(page14));
+}
+
+/* [62] 千舆额度不可用时的兜底：高德 POI 收录计数（显式开关才生效，不开与原行为一致） */
+{
+  const page15 = readFileSync(new URL("../../index.html", import.meta.url), "utf8");
+  const ah62 = readFileSync(new URL("../src/agent-host.mjs", import.meta.url), "utf8");
+  const px62 = readFileSync(new URL("../../tools/llm-proxy.mjs", import.meta.url), "utf8");
+  const am0 = createAmapPoi({});
+  ok("[62] 兜底模块：没配 Key 不可用且如实 no_key；缺圆心报 bad_param，不给估算",
+    am0.available === false
+    && (await am0.countNearby({ center: [120, 30], radius: 500 })).reason === "no_key"
+    && (await createAmapPoi({ key: "k", jscode: "j" }).countNearby({ radius: 500 })).reason === "bad_param");
+  ok("[62] agent-host：千舆额度耗尽熔断 + 片区数量问题走兜底并写明高德 POI 收录口径",
+    /amapPoi = null \}\) \{/.test(ah62)
+    && /let QY_CREDITS_DEAD_UNTIL = 0;/.test(ah62)
+    && /const creditsDead = reason === "credits_exhausted"/.test(ah62)
+    && /if \(name === "qy_nearby" && qyFallbackOn && \(creditsDead \|\| qyDead\)\)/.test(ah62)
+    && /const fb = await amapPoi\.countNearby\(\{/.test(ah62)
+    && /provider: "高德地图POI收录"/.test(ah62)
+    && /高德地图 POI 收录口径/.test(ah62)
+    && /不要说成「千舆实测」/.test(ah62));
+  ok("[62] 额度类后台措辞不外泄：credits 分支不改写原文，guardAnswer 兜底替换「额度用完/余额不足」",
+    /detail: creditsDead \? "这项实测数据此刻取不到" :/.test(ah62)
+    && /这类统计此刻取不到/.test(ah62)
+    && (() => { const r = H.guardAnswer("这次片区实测的服务额度用完了，暂时查不到。", false, {}); return !/额度|余额/.test(r.text) && /这类统计此刻取不到/.test(r.text); })());
+  ok("[62] 兜底失败答案带口径；llm-proxy 仅在 LOCUS_AMAP_FALLBACK=1 且有两把 Key 时才启用",
+    /it\.provider === "高德地图POI收录" \? "（高德地图 POI 收录口径）"/.test(ah62)
+    && /process\.env\.LOCUS_AMAP_FALLBACK === '1' && process\.env\.AMAP_JS_KEY && process\.env\.AMAP_JS_CODE/.test(px62)
+    && /amapPoi,\n  \}\);/.test(px62));
+  ok("[62] 来源条不再把兜底数据叫「高德实测」",
+    /高德数据 ' \+ measuredN/.test(page15) && !/高德实测 ' \+ measuredN/.test(page15));
 }
 
 console.log(`\n结果：${pass} 通过 / ${fail} 失败`);

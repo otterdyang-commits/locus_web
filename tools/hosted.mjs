@@ -46,7 +46,7 @@ const html = readFileSync(new URL('../index.html',import.meta.url),'utf8')
  '<style>#btnDiag,#gate .set-sec:not(#srcSection),.ch-model,.ch-set,.sc-reload,#btnReconnect{display:none!important}</style>');
 const bridge=randomBytes(32).toString('hex');
 const workerEnv = { LOCUS_BRIDGE:bridge, LOCUS_PORT:'0', LOCUS_QIANYU_MOCK:'0' };
-for (const k of ['PATH','NODE_EXTRA_CA_CERTS','DEEPSEEK_API_KEY','QIANYU_API_KEY','AMAP_WEB_KEY'])
+for (const k of ['PATH','NODE_EXTRA_CA_CERTS','DEEPSEEK_API_KEY','QIANYU_API_KEY','AMAP_WEB_KEY','LOCUS_AMAP_FALLBACK','AMAP_JS_KEY','AMAP_JS_CODE'])
   if (env[k]) workerEnv[k]=env[k];
 const worker=fork(fileURLToPath(new URL('./llm-proxy.mjs',import.meta.url)),[],{
   env:workerEnv,execArgv:[],stdio:['ignore','ignore','ignore','ipc']
